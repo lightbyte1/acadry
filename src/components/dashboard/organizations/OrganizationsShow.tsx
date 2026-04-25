@@ -1,54 +1,41 @@
 "use client";
-import { useOrganizations } from "@/hooks/queries";
-import React from "react";
-import OrganizationCard from "./OrganizationCard";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Organization } from "@/types/index.t";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
+import { useUserOrganizations } from "@/hooks/queries/orgs";
+import { Fragment } from "react";
+import OrganizationCard from "./OrganizationCard";
 
-function useHasMounted() {
-  const [hasMounted, setHasMounted] = React.useState(false);
-  React.useEffect(() => {
-    setHasMounted(true);
-  }, []);
-  return hasMounted;
+function OrganizationSkeleton() {
+  return (
+    <div className="grid w-full gap-4 max-sm:grid-cols-1 max-md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+      {Array.from({ length: 3 }).map((_, idx) => (
+        <Skeleton key={idx} className="min-h-18 min-w-full flex flex-col p-4" />
+      ))}
+    </div>
+  );
 }
 
 export default function OrganizationsShow() {
-  const hasMounted = useHasMounted();
   const { user } = useDashboard();
-  const { data: organizations, isLoading } = useOrganizations(user?.id);
+  const { data: orgs, isLoading } = useUserOrganizations(user.id);
 
-  // To avoid hydration errors, don't render anything until after mount.
-  if (!hasMounted) {
-    return null;
-  }
-
-  if (isLoading && !organizations) {
-    // Show placeholder skeletons while loading
-    return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {Array.from({ length: 3 }).map((_, idx) => (
-          <Skeleton key={idx} className="min-h-48 min-w-48" />
-        ))}
-      </div>
-    );
-  }
+  if (isLoading) return <OrganizationSkeleton />;
 
   // If there are no organizations
-  if (!organizations || organizations.length === 0) {
+  if (!orgs || orgs.length === 0) {
     return (
-      <div className="text-muted-foreground text-center w-full py-8">
+      <div className="text-muted-foreground text-start w-full py-4">
         No organizations found.
       </div>
     );
   }
 
-  // Render organizations
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-      {organizations.map((org: Organization) => (
-        <OrganizationCard key={org.id} {...org} />
+    <div className="grid w-full gap-4 max-sm:grid-cols-1 max-md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+      {orgs.map((org) => (
+        <Fragment key={org.id}>
+          <OrganizationCard key={org.id} {...org} />
+        </Fragment>
       ))}
     </div>
   );

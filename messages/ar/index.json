@@ -1,0 +1,64 @@
+{
+  "auth": {
+    "title": "ابدأ الآن",
+    "description": "سجل الدخول الآن لبدء بناء منصتك التعليمية بسرعة.",
+    "fields": {
+      "email": {
+        "placeholder": "عنوان البريد الإلكتروني",
+        "requiredMessage": "برجاء إدخال عنوان البريد الإلكتروني",
+        "invalidMessage": "برجاء إدخال عنوان بريد إلكتروني صالح"
+      }
+    },
+    "oauthButtons": {
+      "signIn": "تسجيل الدخول",
+      "continueWithGoogle": "المتابعة مع جوجل",
+      "continueWithApple": "المتابعة مع أبل",
+      "continueWithFacebook": "المتابعة مع فيسبوك",
+      "continueWithPhone": "المتابعة مع الهاتف"
+    },
+    "otp": {
+      "title": "أدخل رمز التحقق",
+      "description": "لقد أرسلنا رمز مكون من 6 أرقام إلى {email}",
+      "invalidMessage": "برجاء إدخال رمز صالح مكون من 6 أرقام",
+      "expiredMessage": "انتهت صلاحية رمز التحقق. برجاء طلب رمز جديد.",
+      "verifyButton": "تحقق من الرمز",
+      "resendButton": "إعادة إرسال الرمز",
+      "resendCodeIn": "إعادة الإرسال خلال {time}",
+      "resendSuccess": "تم إرسال الرمز بنجاح",
+      "resendError": "فشل في إعادة إرسال الرمز"
+    }
+  },
+  "onboarding": {
+    "title": "أكمل ملفك الشخصي",
+    "description": "يرجى تقديم معلوماتك لإكمال عملية التسجيل.",
+    "fields": {
+      "avatar_url": {
+        "label": "رابط الصورة الشخصية",
+        "placeholder": "رابط الصورة الشخصية (اختياري)",
+        "invalidMessage": "يرجى إدخال رابط صالح"
+      },
+      "first_name": {
+        "label": "الاسم الأول",
+        "placeholder": "الاسم الأول",
+        "requiredMessage": "الاسم الأول مطلوب",
+        "minMessage": "يجب أن يكون الاسم الأول على الأقل حرفين"
+      },
+      "last_name": {
+        "label": "اسم العائلة",
+        "placeholder": "اسم العائلة",
+        "requiredMessage": "اسم العائلة مطلوب",
+        "minMessage": "يجب أن يكون اسم العائلة على الأقل حرفين"
+      },
+      "organization_name": {
+        "label": "اسم المؤسسة",
+        "placeholder": "اسم المؤسسة",
+        "requiredMessage": "اسم المؤسسة مطلوب",
+        "minMessage": "يجب أن يكون اسم المؤسسة على الأقل حرفين"
+      }
+    },
+    "submitButton": "متابعة",
+    "optional": "اختياري",
+    "copyright": "© {year} Acadiom. جميع الحقوق محفوظة."
+  }
+}
+                        

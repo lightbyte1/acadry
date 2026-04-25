@@ -1,9 +1,9 @@
 "use client";
 
 import DarkModeToggle from "../shared/DarkModeToggle";
+import Profile from "../shared/Profile";
 import { Separator } from "../ui/separator";
 import { SidebarTrigger } from "../ui/sidebar";
-import Profile from "../shared/Profile";
 import DashboardNotificationsButton from "./DashboardNotificationsButton";
 
 export default function DashboardHeader() {

@@ -15,6 +15,7 @@ import {
   AlertDialogHeader,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Spinner } from "./spinner";
 
 export function ActionButton({
   action,
@@ -49,7 +50,12 @@ export function ActionButton({
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction disabled={isLoading} onClick={performAction}>
-              <LoadingSwap isLoading={isLoading ?? false}>Yes</LoadingSwap>
+              {isLoading && (
+                <>
+                  <Spinner />
+                  Yes
+                </>
+              )}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -66,12 +72,8 @@ export function ActionButton({
         props.onClick?.(e);
       }}
     >
-      <LoadingSwap
-        isLoading={isLoading ?? false}
-        className="inline-flex items-center gap-2"
-      >
-        {props.children}
-      </LoadingSwap>
+      {isLoading && <Spinner className="inline-flex items-center gap-2" />}
+      {props.children}
     </Button>
   );
 }

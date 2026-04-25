@@ -1,24 +1,19 @@
-import { createServerClient } from "@/lib/supabase/server";
-import { Tenant } from "@/types/index.t";
+"use server";
 
-/**
- * Server-side tenant functions
- * ALL database queries for server-side go here
- */
+import { createServerClient } from "@/supabase/server";
+import { Tenant } from "@/types/index.t";
 
 const ALLOWED_ROLES = ["owner", "admin", "teacher", "assistant"];
 
-export async function getTenantsServer(userId: string): Promise<Tenant[]> {
+export async function getUserTenants(userId: string): Promise<Tenant[]> {
   const supabase = await createServerClient();
 
-  // 1. Get tenant IDs where user has an allowed role
   const { data: memberships } = await supabase
     .from("tenant_memberships")
     .select("tenant_id, role")
     .eq("user_id", userId)
     .in("role", ALLOWED_ROLES);
 
-  // 2. Get tenants owned by user
   const { data: ownedTenants } = await supabase
     .from("tenants")
     .select("*")
@@ -27,7 +22,6 @@ export async function getTenantsServer(userId: string): Promise<Tenant[]> {
 
   const tenantIds = new Set<string>();
 
-  // Add membership tenant IDs
   memberships?.forEach((m) => tenantIds.add(m.tenant_id));
 
   // Add owned tenants
@@ -37,7 +31,6 @@ export async function getTenantsServer(userId: string): Promise<Tenant[]> {
     return ownedTenants || [];
   }
 
-  // Fetch all tenants by the collected IDs
   const { data: allTenants } = await supabase
     .from("tenants")
     .select("*")
@@ -47,7 +40,7 @@ export async function getTenantsServer(userId: string): Promise<Tenant[]> {
   return allTenants || ownedTenants || [];
 }
 
-export async function getTenantsByOrganizationIdServer(
+export async function getTenantsByOrganizationId(
   organizationId: string
 ): Promise<Tenant[]> {
   const supabase = await createServerClient();
@@ -64,14 +57,27 @@ export async function getTenantsByOrganizationIdServer(
   return data;
 }
 
-export async function getTenantByIdServer(
-  tenantId: string
-): Promise<Tenant | null> {
+export async function getTenantById(tenantId: string): Promise<Tenant | null> {
   const supabase = await createServerClient();
   const { data, error } = await supabase
     .from("tenants")
     .select("*")
     .eq("id", tenantId)
+    .single();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data;
+}
+
+export async function getTenantBySlug(tenantSlug: string): Promise<Tenant | null> {
+  const supabase = await createServerClient();
+  const { data, error } = await supabase
+    .from("tenants")
+    .select("*")
+    .eq("slug", tenantSlug)
     .single();
 
   if (error || !data) {

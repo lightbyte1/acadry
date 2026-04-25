@@ -1,68 +1,34 @@
 "use client";
 
+import { createContext, useContext, ReactNode } from "react";
 import { User } from "@supabase/supabase-js";
-import { ReactNode, createContext, useContext } from "react";
-import { useProfile, useOrganizations } from "@/hooks/queries";
-import { Organization, UserProfile } from "@/types/index.t";
+import { Organization, Tenant, UserProfile } from "@/types/index.t";
 
 interface DashboardContextType {
-  user: User | null;
-  profile: UserProfile | null;
-  orgs: Organization[];
-  isLoading: boolean;
-  isError: boolean;
+  user: User;
+  profile: UserProfile;
 }
 
-const DashboardContext = createContext<DashboardContextType | undefined>(
-  undefined
-);
+const DashboardContext = createContext<DashboardContextType | null>(null);
 
-interface DashboardProviderProps {
+interface Props {
   children: ReactNode;
-  initialUser: User | null;
-  initialProfile: UserProfile | null;
-  initialOrgs: Organization[] | null;
+  user: User;
+  profile: UserProfile;
 }
 
-export default function DashboardProvider({
-  children,
-  initialUser,
-  initialProfile,
-  initialOrgs,
-}: DashboardProviderProps) {
-  // Use React Query hooks with initial data from SSR
-  // React Query will use initialData and won't refetch if data is fresh
-  const {
-    data: profile,
-    isLoading: isProfileLoading,
-    isError: isProfileError,
-  } = useProfile(initialUser?.id, initialProfile);
-
-  const {
-    data: orgs,
-    isLoading: isOrgsLoading,
-    isError: isOrgsError,
-  } = useOrganizations(initialUser?.id, initialOrgs ?? null);
-
-  const value: DashboardContextType = {
-    user: initialUser,
-    profile: profile ?? null,
-    orgs: orgs ?? [],
-    isLoading: isProfileLoading || isOrgsLoading,
-    isError: isProfileError || isOrgsError,
-  };
-
+export default function DashboardProvider({ children, user, profile }: Props) {
   return (
-    <DashboardContext.Provider value={value}>
+    <DashboardContext.Provider value={{ user, profile }}>
       {children}
     </DashboardContext.Provider>
   );
 }
 
 export function useDashboard() {
-  const context = useContext(DashboardContext);
-  if (!context) {
-    throw new Error("useDashboard must be used within a DashboardProvider");
+  const ctx = useContext(DashboardContext);
+  if (!ctx) {
+    throw new Error("useDashboard must be used within DashboardProvider");
   }
-  return context;
+  return ctx;
 }

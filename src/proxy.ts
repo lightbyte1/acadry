@@ -1,6 +1,6 @@
 import createMiddleware from "next-intl/middleware";
 import { routing } from "@/i18n/routing";
-import { createClient } from "@/lib/supabase/middleware";
+import { createClient } from "@/supabase/middleware";
 import { NextResponse, NextRequest } from "next/server";
 import {
   onboardingProtectedRoutes,

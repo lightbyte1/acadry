@@ -1,5 +1,5 @@
-import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
+import { getRequestConfig } from "next-intl/server";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ requestLocale }) => {
@@ -8,12 +8,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
     ? requested
     : routing.defaultLocale;
 
-  const auth = (await import(`../../messages/${locale}/auth.json`)).default;
-  const onboarding = (await import(`../../messages/${locale}/onboarding.json`))
-    .default;
+  const messages = (await import(`../../messages/${locale}`)).default;
 
   return {
     locale,
-    messages: { auth, onboarding },
+    messages
   };
 });

@@ -1,14 +1,13 @@
 "use client";
 
-import React from "react";
-import {
-  useForm,
-  SubmitHandler,
-  SubmitErrorHandler,
-  FieldErrors,
-} from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import {
+  FieldErrors,
+  SubmitErrorHandler,
+  SubmitHandler,
+  useForm,
+} from "react-hook-form";
 
 import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
 import { ActionButton } from "@/components/ui/action-button";
@@ -19,14 +18,13 @@ import {
   FormContextProvider,
   useFormContext,
 } from "@/components/auth/FormContext";
+import { useIsMobile } from "@/hooks/shared/useMobile";
+import { onboard } from "@/lib/server/auth/onboard";
 import {
   OnboardingFormData,
   useOnboardingSchema,
 } from "@/schemas/onboarding/onboarding.schema";
-import { Card } from "../ui/card";
 import clsx from "clsx";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { onboard } from "@/server/auth/actions/onboard.action";
 import { redirect } from "next/navigation";
 
 function OnboardingForm() {

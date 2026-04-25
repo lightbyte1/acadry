@@ -24,7 +24,7 @@ export default function SignInPage() {
   ];
 
   return (
-    <div className="container-xl pt-48 h-full flex items-center justify-center">
+    <div className="container-xl my-auto h-full flex items-center justify-center">
       <div className="min-w-full flex flex-col space-y-4 items-center justify-center">
         <SignInFlowProvider>
           <MultistepProvider

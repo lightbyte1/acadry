@@ -1,0 +1,63 @@
+{
+  "auth": {
+    "title": "Get Started Now",
+    "description": "Sign in now to quickly start building your own educational platform.",
+    "fields": {
+      "email": {
+        "placeholder": "Email Address",
+        "requiredMessage": "Email Address is required",
+        "invalidMessage": "Please enter a valid email address"
+      }
+    },
+    "oauthButtons": {
+      "signIn": "Sign In",
+      "continueWithGoogle": "Continue with Google",
+      "continueWithApple": "Continue with Apple",
+      "continueWithFacebook": "Continue with Facebook",
+      "continueWithPhone": "Continue with Phone"
+    },
+    "otp": {
+      "title": "Enter Verification Code",
+      "description": "We've sent a 6-digit code to {email}",
+      "invalidMessage": "Please enter a valid 6-digit code",
+      "expiredMessage": "This verification code has expired. Please go back and request a new code.",
+      "verifyButton": "Verify Code",
+      "resendButton": "Resend Code",
+      "resendCodeIn": "Resend code in {time}",
+      "resendSuccess": "Code sent successfully",
+      "resendError": "Failed to resend code"
+    }
+  },
+  "onboarding": {
+    "title": "Complete Your Profile",
+    "description": "Please provide your information to complete the onboarding process.",
+    "fields": {
+      "avatar_url": {
+        "label": "Avatar URL",
+        "placeholder": "Avatar URL (optional)",
+        "invalidMessage": "Please enter a valid URL"
+      },
+      "first_name": {
+        "label": "First Name",
+        "placeholder": "e.g \"Mohammed\"",
+        "requiredMessage": "First name is required",
+        "minMessage": "First name must be at least 2 characters"
+      },
+      "last_name": {
+        "label": "Last Name",
+        "placeholder": "e.g \"Ahmed\"",
+        "requiredMessage": "Last name is required",
+        "minMessage": "Last name must be at least 2 characters"
+      },
+      "organization_name": {
+        "label": "Organization Name",
+        "placeholder": "e.g \"Mohammed's Organization\"",
+        "requiredMessage": "Organization name is required",
+        "minMessage": "Organization name must be at least 2 characters"
+      }
+    },
+    "submitButton": "Continue",
+    "optional": "optional",
+    "copyright": "© {year} Acadiom. All rights reserved."
+  }
+}

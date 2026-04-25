@@ -5,7 +5,7 @@ export const onboardingProtectedRoutes = ["/dashboard"];
 
 // Routes that require authentication only (no full_name needed)
 // User just needs to be logged in, even if onboarding is incomplete
-export const authProtectedRoutes = ["/onboarding"];
+export const authProtectedRoutes = ["/onboardingg"];
 
 // Routes that should NOT be accessible when authenticated
 // Redirect authenticated users away from these routes

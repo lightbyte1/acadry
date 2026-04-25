@@ -1,34 +1,27 @@
 "use client";
 
-import * as React from "react";
 import {
-  Building2,
-  Settings,
-  Users,
-  Calendar,
-  Home,
-  CircleQuestionMark,
-  CreditCard,
-  BuildingIcon,
+    CircleQuestionMark,
+    Home
 } from "lucide-react";
+import * as React from "react";
 
-import { NavMain, type NavigationGroup } from "@/components/nav-main";
+import { NavMain, type NavigationGroup } from "@/components/dashboard/nav-main";
 // import { TeamSwitcher } from "@/components/team-switcher";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarRail,
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarRail,
 } from "@/components/ui/sidebar";
-import PlanUpgrade from "../shared/PlanUpgrade";
+import { useTenant } from "@/contexts/dashboard/TenantContext";
 import Link from "next/link";
-import { useOrganizations, useTenants } from "@/hooks/queries";
-import { useDashboard } from "@/contexts/dashboard/DashboardContext";
-import { useCurrentTenant } from "@/hooks/shared/useCurrentTenant";
+import { useParams } from "next/navigation";
+import PlanUpgrade from "../shared/PlanUpgrade";
 
 export type SidebarGroup = NavigationGroup;
 
@@ -47,8 +40,8 @@ export function DashboardTenantSidebar({
   groups: customGroups,
   ...props
 }: DashboardOverviewSidebarProps) {
-  const { tenant } = useCurrentTenant();
-  console.log(tenant);
+  const { tenantId } = useParams<{ tenantId: string }>();
+  const { tenant } = useTenant();
 
   const groups: SidebarGroup[] = [
     {

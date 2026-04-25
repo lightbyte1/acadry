@@ -1,5 +1,10 @@
-import React from "react";
+"use client"
+import { useDashboard } from "@/contexts/dashboard/DashboardContext";
 
 export default function DashboardRoot() {
-  return <div className="container-md pt-12">SaaSDashboardRoot</div>;
+  const {profile} = useDashboard()
+
+  return <div className="container-7xl py-12">
+    <h3>Welcome {profile.full_name}! 👋</h3>
+  </div>;
 }

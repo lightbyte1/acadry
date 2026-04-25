@@ -1,19 +1,18 @@
 "use client";
 
-import * as React from "react";
 import {
   Building2,
-  Settings,
-  Users,
+  BuildingIcon,
   Calendar,
-  Home,
   CircleQuestionMark,
   CreditCard,
-  BuildingIcon,
+  Home,
+  Settings,
+  Users,
 } from "lucide-react";
+import * as React from "react";
 
-import { NavMain, type NavigationGroup } from "@/components/nav-main";
-// import { TeamSwitcher } from "@/components/team-switcher";
+import { NavMain, type NavigationGroup } from "@/components/dashboard/nav-main";
 import {
   Sidebar,
   SidebarContent,
@@ -24,10 +23,12 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import PlanUpgrade from "../shared/PlanUpgrade";
-import Link from "next/link";
-import { useOrganizations, useTenants } from "@/hooks/queries";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
+import { useUserOrganizations } from "@/hooks/queries/orgs";
+import { useUserTenants } from "@/hooks/queries/tenants";
+import { useLocale } from "next-intl";
+import Link from "next/link";
+import PlanUpgrade from "../shared/PlanUpgrade";
 
 export type SidebarGroup = NavigationGroup;
 
@@ -47,11 +48,15 @@ export function DashboardOverviewSidebar({
   ...props
 }: DashboardOverviewSidebarProps) {
   const { user } = useDashboard();
-  const { data: organizations = [], isLoading: isLoadingOrganizations } =
-    useOrganizations(user?.id);
-  const { data: tenants = [], isLoading: isLoadingTenants } = useTenants(
+  const { data: orgs = [], isLoading: isLoadingOrgs } = useUserOrganizations(
     user?.id
   );
+  const { data: tenants = [], isLoading: isLoadingTenants } = useUserTenants(
+    user?.id
+  );
+  const locale = useLocale()
+
+  console.log(isLoadingOrgs, isLoadingTenants);
 
   // Build navigation groups dynamically based on fetched data
   const groups: SidebarGroup[] = React.useMemo(() => {
@@ -61,10 +66,10 @@ export function DashboardOverviewSidebar({
 
     // Build organizations submenu items
     const organizationItems =
-      organizations && organizations.length > 0
-        ? organizations.map((org) => ({
+      orgs && orgs.length > 0
+        ? orgs.map((org) => ({
             title: org.name,
-            url: `/dashboard/org/${org.id}`,
+            url: `/dashboard/orgs/${org.id}`,
           }))
         : [];
 
@@ -90,10 +95,10 @@ export function DashboardOverviewSidebar({
           {
             title: "Organizations",
             icon: Building2,
-            url: "/dashboard/org",
+            url: "/dashboard/orgs",
             submenuMode: "always",
             items: organizationItems,
-            isLoading: isLoadingOrganizations,
+            isLoading: isLoadingOrgs,
           },
           {
             title: "Team",
@@ -147,16 +152,11 @@ export function DashboardOverviewSidebar({
         ],
       },
     ];
-  }, [
-    customGroups,
-    organizations,
-    tenants,
-    isLoadingOrganizations,
-    isLoadingTenants,
-  ]);
-
+  }, [customGroups, orgs, tenants, isLoadingOrgs, isLoadingTenants]);
   return (
-    <Sidebar
+    <Sidebar 
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      side={locale === "ar" ? "right" : "left"}
       collapsible="icon"
       className="overflow-hidden border-b-0 pt-2"
       {...props}
@@ -188,7 +188,7 @@ export function DashboardOverviewSidebar({
                   <path d="M5.636 5.636a9 9 0 1 0 12.728 12.728a9 9 0 0 0 -12.728 -12.728z"></path>
                   <path d="M16.243 7.757a6 6 0 0 0 -8.486 0"></path>
                 </svg>
-                <span className="text-base font-semibold">acadiom</span>
+                <span className="text-base font-semibold">Acadry</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

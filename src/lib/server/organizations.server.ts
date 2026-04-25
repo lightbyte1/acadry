@@ -1,17 +1,14 @@
-import { createServerClient } from "@/lib/supabase/server";
+"use server";
+
+import { createServerClient } from "@/supabase/server";
 import { Organization } from "@/types/index.t";
 import {
-  getOrganizationWithTenants,
+  getOrganizationWithTenants as getOrganizationWithTenantsService,
   type OrganizationWithTenants,
-} from "@/services/organizations.service";
-import { getTenantsByOrganizationIdServer } from "./tenants.server";
+} from "@/services/organizations.services";
+import { getTenantsByOrganizationId } from "./tenants.server";
 
-/**
- * Server-side organization functions
- * ALL database queries for server-side go here
- */
-
-export async function getOrganizationsServer(
+export async function getUserOrganizations(
   userId: string
 ): Promise<Organization[]> {
   const supabase = await createServerClient();
@@ -28,7 +25,7 @@ export async function getOrganizationsServer(
   return data;
 }
 
-export async function getOrganizationByIdServer(
+export async function getOrganizationById(
   organizationId: string
 ): Promise<Organization | null> {
   const supabase = await createServerClient();
@@ -45,12 +42,12 @@ export async function getOrganizationByIdServer(
   return data;
 }
 
-export async function getOrganizationWithTenantsServer(
+export async function getOrganizationWithTenants(
   organizationId: string
 ): Promise<OrganizationWithTenants | null> {
-  return getOrganizationWithTenants(
-    getOrganizationByIdServer,
-    getTenantsByOrganizationIdServer,
+  return getOrganizationWithTenantsService(
+    getOrganizationById,
+    getTenantsByOrganizationId,
     organizationId
   );
 }

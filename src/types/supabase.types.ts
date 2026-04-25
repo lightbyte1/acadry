@@ -39,46 +39,67 @@ export type Database = {
   };
   public: {
     Tables: {
+      organization_memberships: {
+        Row: {
+          created_at: string | null;
+          id: string;
+          organization_id: string;
+          role: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string | null;
+          id?: string;
+          organization_id: string;
+          role: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string | null;
+          id?: string;
+          organization_id?: string;
+          role?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "organization_memberships_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          }
+        ];
+      };
       organizations: {
         Row: {
           created_at: string | null;
-          description: string | null;
           id: string;
           members_count: number;
           name: string;
           owner_id: string;
-          tenant_id: string | null;
+          tenants_count: number;
           updated_at: string | null;
         };
         Insert: {
           created_at?: string | null;
-          description?: string | null;
           id?: string;
           members_count?: number;
           name: string;
           owner_id: string;
-          tenant_id?: string | null;
+          tenants_count?: number;
           updated_at?: string | null;
         };
         Update: {
           created_at?: string | null;
-          description?: string | null;
           id?: string;
           members_count?: number;
           name?: string;
           owner_id?: string;
-          tenant_id?: string | null;
+          tenants_count?: number;
           updated_at?: string | null;
         };
-        Relationships: [
-          {
-            foreignKeyName: "organizations_tenant_id_fkey";
-            columns: ["tenant_id"];
-            isOneToOne: false;
-            referencedRelation: "tenants";
-            referencedColumns: ["id"];
-          }
-        ];
+        Relationships: [];
       };
       tenant_memberships: {
         Row: {
@@ -117,8 +138,8 @@ export type Database = {
           id: string;
           members_count: number;
           name: string;
-          organization_id: string | null;
-          owner_id: string | null;
+          organization_id: string;
+          owner_id: string;
           plan: string | null;
           slug: string;
           status: string | null;
@@ -130,8 +151,8 @@ export type Database = {
           id?: string;
           members_count?: number;
           name: string;
-          organization_id?: string | null;
-          owner_id?: string | null;
+          organization_id: string;
+          owner_id: string;
           plan?: string | null;
           slug: string;
           status?: string | null;
@@ -143,8 +164,8 @@ export type Database = {
           id?: string;
           members_count?: number;
           name?: string;
-          organization_id?: string | null;
-          owner_id?: string | null;
+          organization_id?: string;
+          owner_id?: string;
           plan?: string | null;
           slug?: string;
           status?: string | null;
@@ -191,7 +212,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      create_organization_with_owner: {
+        Args: { org_name: string };
+        Returns: string;
+      };
     };
     Enums: {
       [_ in never]: never;

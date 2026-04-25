@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { createServerClient } from "@/lib/supabase/server";
+import { createServerClient } from "@/supabase/server";
 
 const RESEND_COOLDOWN_SECONDS = 60;
 const RESEND_COOKIE_NAME = "otp_next_allowed_at";

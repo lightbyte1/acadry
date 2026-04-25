@@ -24,7 +24,7 @@ import {
 import { SignInFormData, useSignInSchema } from "@/schemas/auth/sign-in.schema";
 import useMultistep from "@/hooks/shared/useMultistep";
 import { useSignInFlowContext } from "@/contexts/auth/SignInFlowContext";
-import { signIn } from "../../server/auth/actions/signIn.action";
+import { signIn } from "@/lib/server/auth/signIn";
 
 function EmailForm() {
   const translations = useTranslations("auth");
@@ -62,6 +62,7 @@ function EmailForm() {
         <Input
           placeholder={translations("fields.email.placeholder")}
           aria-invalid={!!errors.email}
+          disabled={form.formState.isSubmitting}
           {...register("email")}
         />
         {errors.email && (

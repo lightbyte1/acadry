@@ -1,9 +1,11 @@
-import { createServerClient } from "@/lib/supabase/server";
+"use server";
+
+import { createServerClient } from "@/supabase/server";
 import { UserProfile } from "@/types/index.t";
 
 /**
- * Server-side profile functions
- * ALL database queries for server-side go here
+ * Shared server-side profile actions
+ * Used across multiple server components/pages
  */
 
 export type ProfileUpdate = {
@@ -11,7 +13,7 @@ export type ProfileUpdate = {
   avatar_url?: string | null;
 };
 
-export async function getProfileServer(
+export async function getUserProfile(
   userId: string
 ): Promise<UserProfile | null> {
   const supabase = await createServerClient();
@@ -28,7 +30,7 @@ export async function getProfileServer(
   return data;
 }
 
-export async function updateProfileServer(
+export async function updateProfile(
   userId: string,
   updates: ProfileUpdate
 ): Promise<UserProfile> {

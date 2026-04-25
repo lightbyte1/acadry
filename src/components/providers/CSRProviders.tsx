@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import QueryProvider from "./QueryProvider";
+import { QueryProvider } from "./QueryProvider";
 
 export default function CSRProviders({
   children,
@@ -10,15 +10,13 @@ export default function CSRProviders({
   children: React.ReactNode;
 }) {
   return (
-    <QueryProvider>
-      <NextThemesProvider
-        attribute="class"
-        defaultTheme="light"
-        enableSystem
-        disableTransitionOnChange
-      >
-        {children}
-      </NextThemesProvider>
-    </QueryProvider>
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="theme"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <QueryProvider>{children}</QueryProvider>
+    </NextThemesProvider>
   );
 }

@@ -1,13 +1,12 @@
 "use client";
 
-import React from "react";
-import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { SubmitHandler, useForm } from "react-hook-form";
 
-import Heading from "@/components/shared/Heading";
 import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
+import Heading from "@/components/shared/Heading";
 import { ActionButton } from "@/components/ui/action-button";
 import {
   InputOTP,
@@ -15,15 +14,15 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 
-import { OtpFormData, useOtpSchema } from "@/schemas/auth/otp.schema";
 import {
   FormContextProvider,
   useFormContext,
 } from "@/components/auth/FormContext";
-import { useSignInFlowContext } from "@/contexts/auth/SignInFlowContext";
-import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { Button } from "@/components/ui/button";
-import { verifyOtp } from "@/server/auth/actions/signIn.action";
+import { useSignInFlowContext } from "@/contexts/auth/SignInFlowContext";
+import { verifyOtp } from "@/lib/server/auth/signIn";
+import { OtpFormData, useOtpSchema } from "@/schemas/auth/otp.schema";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useRouter } from "next/navigation";
 
 function OtpForm() {
@@ -179,10 +178,20 @@ export default function OtpStep() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center space-y-4 w-full">
+    <div className="flex flex-col items-center space-y-12 w-full">
+      <div className="flex flex-col items-center space-y-6">
+        <Heading
+          title={translations("otp.title")}
+          description={translations("otp.description", { email: targetEmail })}
+          placement="center"
+          />
+        <FormContextProvider form={form}>
+          <OtpForm />
+        </FormContextProvider>
+      </div>
       <Button
         size="sm"
-        variant="outline"
+        variant="link"
         disabled={isCounting}
         className="max-w-fit"
         onClick={handleResend}
@@ -195,14 +204,6 @@ export default function OtpStep() {
           translations("otp.resendButton")
         )}
       </Button>
-      <Heading
-        title={translations("otp.title")}
-        description={translations("otp.description", { email: targetEmail })}
-        placement="center"
-      />
-      <FormContextProvider form={form}>
-        <OtpForm />
-      </FormContextProvider>
     </div>
   );
 }

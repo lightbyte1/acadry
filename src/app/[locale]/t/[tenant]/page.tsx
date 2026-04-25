@@ -1,5 +1,4 @@
-import { createServerClient } from "@/lib/supabase/server";
-import React from "react";
+import { getTenantBySlug } from "@/lib/server/tenants.server";
 
 export default async function TenantPage({
   params,
@@ -7,5 +6,8 @@ export default async function TenantPage({
   params: { tenant: string };
 }) {
   const { tenant } = await params;
-  return <div>TenantPage {tenant}</div>;
+
+  const data = await getTenantBySlug(tenant);
+
+  return <div>TenantPage {data?.name}</div>;
 }

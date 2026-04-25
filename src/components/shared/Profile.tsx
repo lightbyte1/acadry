@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { Button } from "../ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Spinner } from "@/components/ui/spinner";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
+import React from "react";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Button } from "../ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 export default function Profile() {
   const { profile, user } = useDashboard();
@@ -27,10 +28,11 @@ export default function Profile() {
             alt={profile.full_name || "User"}
           />
           <AvatarFallback className="bg-sidebar-primary text-xs text-sidebar-primary-foreground">
-            {profile.full_name
+            {/* {profile.full_name
               ?.split(" ")
               .map((name) => name[0])
-              .join("")}
+              .join("")} */}
+            <Spinner />
           </AvatarFallback>
         </Avatar>
       </Button>
