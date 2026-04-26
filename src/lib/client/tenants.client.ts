@@ -16,7 +16,9 @@ export async function fetchUserTenants(userId: string): Promise<Tenant[]> {
   return data;
 }
 
-export async function fetchOrgTenants(organizationId: string): Promise<Tenant[]> {
+export async function fetchOrgTenants(
+  organizationId: string
+): Promise<Tenant[]> {
   const supabase = await createClient();
 
   const { data, error } = await supabase

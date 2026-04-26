@@ -4,22 +4,21 @@ import { Input } from "@/components/ui/input";
 import { ArrowDownAZ, ArrowUpZA, Plus, Search } from "lucide-react";
 
 export default function OrganizationsPage() {
-  
   return (
-    <div className="flex flex-col gap-6 container-7xl py-12">
+    <div className="container-7xl flex flex-col gap-6 py-12">
       <h3>Your Organizations</h3>
       <div className="flex flex-col gap-4">
-        <div className="flex w-full justify-between flex-col-reverse sm:flex-row gap-4 items-start sm:items-center">
+        <div className="flex w-full flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="relative flex-1 max-sm:min-w-full">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 size-5 text-muted-foreground my-auto" />
+            <Search className="text-muted-foreground absolute top-1/2 left-2 my-auto size-5 -translate-y-1/2" />
             <Input
               className="min-w-full pl-8"
               size="sm"
               placeholder="Search for organizations"
             />
           </div>
-          <div className="flex items-center flex-row-reverse sm:flex-row justify-between sm:justify-end w-full gap-2 flex-1">
-            <div className="flex gap-2 items-center">
+          <div className="flex w-full flex-1 flex-row-reverse items-center justify-between gap-2 sm:flex-row sm:justify-end">
+            <div className="flex items-center gap-2">
               <Button
                 size="icon-sm"
                 variant="ghost"
@@ -42,7 +41,7 @@ export default function OrganizationsPage() {
               <Plus />
               New Organization
             </Button>
-            <Button size="icon" className="max-[320px]:flex hidden">
+            <Button size="icon" className="hidden max-[320px]:flex">
               <Plus />
             </Button>
           </div>

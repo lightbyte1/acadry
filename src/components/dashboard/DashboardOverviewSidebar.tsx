@@ -32,8 +32,9 @@ import PlanUpgrade from "../shared/PlanUpgrade";
 
 export type SidebarGroup = NavigationGroup;
 
-export interface DashboardOverviewSidebarProps
-  extends React.ComponentProps<typeof Sidebar> {
+export interface DashboardOverviewSidebarProps extends React.ComponentProps<
+  typeof Sidebar
+> {
   groups?: SidebarGroup[];
   teams?: {
     name: string;
@@ -54,7 +55,7 @@ export function DashboardOverviewSidebar({
   const { data: tenants = [], isLoading: isLoadingTenants } = useUserTenants(
     user?.id
   );
-  const locale = useLocale()
+  const locale = useLocale();
 
   console.log(isLoadingOrgs, isLoadingTenants);
 
@@ -85,7 +86,7 @@ export function DashboardOverviewSidebar({
     return [
       {
         title: "Overview",
-        homeUrl: "/dashboard",
+        homdUrl: "/dashboard",
         items: [
           {
             title: "Home",
@@ -154,7 +155,7 @@ export function DashboardOverviewSidebar({
     ];
   }, [customGroups, orgs, tenants, isLoadingOrgs, isLoadingTenants]);
   return (
-    <Sidebar 
+    <Sidebar
       dir={locale === "ar" ? "rtl" : "ltr"}
       side={locale === "ar" ? "right" : "left"}
       collapsible="icon"

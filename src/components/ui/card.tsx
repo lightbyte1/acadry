@@ -13,15 +13,15 @@ function Card({ className, hoverable, href, children, ...props }: CardProps) {
     <div
       data-slot="card"
       className={cn(
-        "relative overflow-hidden bg-card text-card-foreground flex flex-col gap-4 rounded-xl border py-4 shadow-sm w-fit max-w-sm",
+        "bg-card text-card-foreground relative flex w-fit max-w-sm flex-col gap-4 overflow-hidden rounded-xl border p-6 shadow-sm",
         hoverable &&
-          "cursor-pointer transition hover:border-ring dark:hover:border-ring/50",
+          "hover:border-ring dark:hover:border-ring/50 cursor-pointer transition",
         className
       )}
       {...props}
     >
       {href && (
-        <Link className="absolute top-0 left-0 w-full h-full" href={href} />
+        <Link className="absolute top-0 left-0 z-0 h-full w-full" href={href} />
       )}
       {children}
     </div>
@@ -33,7 +33,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "@container/card-header grid auto-rows-min items-start gap-2 px-4 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-4",
+        "@container/card-header grid min-w-full auto-rows-min items-start gap-2 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-4",
         className
       )}
       {...props}
@@ -45,7 +45,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("leading-none font-semibold text-md", className)}
+      className={cn("text-md leading-none font-semibold", className)}
       {...props}
     />
   );
@@ -78,7 +78,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
-      className={cn("px-4", className)}
+      className={cn("pt-4", className)}
       {...props}
     />
   );
@@ -95,6 +95,11 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 export {
-  Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
 };
-

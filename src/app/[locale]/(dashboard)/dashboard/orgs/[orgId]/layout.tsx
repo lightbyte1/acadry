@@ -11,11 +11,9 @@ export default async function OrgLayout({
   const { orgId } = await params;
   const org = await getOrganizationById(orgId);
 
-  if (org) {
+  if (!org) {
     return <div>No organization found</div>;
   }
 
-  return <OrgProvider org={org} >
-    {children}
-  </OrgProvider>;
+  return <OrgProvider org={org}>{children}</OrgProvider>;
 }

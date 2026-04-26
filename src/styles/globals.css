@@ -153,9 +153,9 @@
   --sidebar-ring: oklch(0.708 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
-  --color-1: #7B2FFF;
-  --color-2: #0066FF;
-  --color-3: #FF2D2D;
+  --color-1: #7b2fff;
+  --color-2: #0066ff;
+  --color-3: #ff2d2d;
 }
 
 .dark {
@@ -190,9 +190,9 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-  --color-1: #7B2FFF;
-  --color-2: #0066FF;
-  --color-3: #FF2D2D;
+  --color-1: #7b2fff;
+  --color-2: #0066ff;
+  --color-3: #ff2d2d;
 }
 
 .scroll-container {
@@ -232,13 +232,14 @@
 .glow {
   /* Button with brightening border */
   border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.08),
+  box-shadow:
+    inset 0 0 8px rgba(255, 255, 255, 0.08),
     0 0 15px rgba(255, 255, 255, 0.05);
 }
 
 @layer base {
   * {
-    @apply font-sans border-border outline-ring/50 selection:bg-primary selection:text-primary-foreground
+    @apply border-border outline-ring/50 selection:bg-primary selection:text-primary-foreground font-sans;
   }
   body {
     @apply bg-background text-foreground;
@@ -251,7 +252,7 @@
 @layer base {
   /* Typography Defaults */
   h1 {
-    @apply scroll-m-20 text-4xl md:text-5xl font-medium tracking-tight text-balance;
+    @apply scroll-m-20 text-4xl font-medium tracking-tight text-balance md:text-5xl;
   }
 
   h2 {
@@ -311,9 +312,9 @@
   }
 
   /* Link styles */
-  /* a {
-    @apply text-primary text-sm font-medium underline-offset-4;
-  } */
+  a {
+    @apply hover:text-primary font-medium underline-offset-4;
+  }
 
   .nav-link {
     @apply text-muted-foreground hover:text-foreground font-normal no-underline transition-colors;

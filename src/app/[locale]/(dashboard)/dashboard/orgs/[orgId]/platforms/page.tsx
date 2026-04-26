@@ -5,24 +5,24 @@ import { useOrg } from "@/contexts/dashboard/OrgContext";
 import { ArrowDownAZ, ArrowUpZA, Plus, Search } from "lucide-react";
 
 export default function PlatformsPage() {
-  const {org} = useOrg()
-  
+  const { org } = useOrg();
+
   return (
-    <div className="flex flex-col gap-6 container-7xl py-12">
+    <div className="container-7xl flex flex-col gap-6 py-12">
       <h3>Your Platforms</h3>
       <div className="flex flex-col gap-4">
-        <div className="flex w-full justify-between flex-col sm:flex-row gap-4 items-start sm:items-center">
+        <div className="flex w-full flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="relative">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 size-5 text-muted-foreground my-auto" />
+            <Search className="text-muted-foreground absolute top-1/2 left-2 my-auto size-5 -translate-y-1/2" />
 
             <Input
-              className="w-full sm:max-w-xs pl-8"
+              className="w-full pl-8 sm:max-w-xs"
               size="sm"
               placeholder="Search for platforms"
             />
           </div>
-          <div className="flex items-center justify-between sm:justify-start flex-row-reverse w-full gap-2">
-            <div className="flex gap-2 items-center">
+          <div className="flex w-full flex-row-reverse items-center justify-between gap-2 sm:justify-start">
+            <div className="flex items-center gap-2">
               <Button
                 size="icon-sm"
                 variant="ghost"
@@ -45,12 +45,12 @@ export default function PlatformsPage() {
               <Plus />
               Create Platform
             </Button>
-            <Button size="icon" className="max-[320px]:flex hidden">
+            <Button size="icon" className="hidden max-[320px]:flex">
               <Plus />
             </Button>
           </div>
         </div>
-        <TenantsShow orgId={org!.id} />
+        <TenantsShow orgId={org.id} />
       </div>
     </div>
   );

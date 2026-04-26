@@ -1,48 +1,82 @@
-import { Badge } from "@/components/ui/badge";
+import StatusText from "@/components/shared/StatusText";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
-  CardTitle
+  CardTitle,
 } from "@/components/ui/card";
 import { Tenant } from "@/types/index.t";
-import { Building2, UserRound } from "lucide-react";
+import { EllipsisVertical, Link as LinkIcon } from "lucide-react";
+import Link from "next/link";
 
 export default function TenantCard({
   id,
   name,
   status,
   members_count,
-  plan
+  organization_id,
+  custom_domain,
+  slug,
 }: Tenant) {
+  const tenantDomain =
+    custom_domain || `${slug}.${process.env.NEXT_PUBLIC_ROOT_DOMAIN}`;
+  const formatedStatus = status
+    ? status.charAt(0).toUpperCase() + status.slice(1)
+    : status;
+
   return (
     <Card
       hoverable
-      href={`/dashboard/platforms/${id}`}
-      className="col-span-1 transition-shadow min-w-full gap-2!"
+      href={`/dashboard/orgs/${organization_id}/platforms/${id}`}
+      className="col-span-1 min-w-full gap-2! px-6 transition-shadow"
     >
-      <CardHeader className="flex w-full items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-full max-w-fit bg-accent">
-            <Building2 size={20} className="text-accent-foreground" />
+      <CardHeader>
+        <div className="flex w-full items-center justify-between">
+          <div className="flex w-full items-center gap-4">
+            {/* <div className="flex w-full items-center justify-between"> */}
+            <Avatar className="min-h-8 min-w-8 rounded-full">
+              <AvatarFallback className="bg-gradient-to-tl from-[var(--color-1)] via-[var(--color-2)] to-[var(--color-3)]" />
+            </Avatar>
+
+            {/* </div> */}
+            <div className="flex flex-col gap-1">
+              <CardTitle className="text-sm">{name} </CardTitle>
+              <CardDescription className="text-xs">
+                {members_count} Member · 3 Courses
+              </CardDescription>
+            </div>
           </div>
-          <CardTitle>{name}</CardTitle>
-          <CardDescription>
-          </CardDescription>
+          <Button variant="ghost">
+            <EllipsisVertical className="size-4" />
+          </Button>
         </div>
-        <div className="flex items-center gap-2">
-          <Badge variant="outline"><UserRound /> {members_count}</Badge>
-          <Badge className="bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300">{status}</Badge>
-        </div>  
       </CardHeader>
-
-      <CardContent>
+      <CardContent className="flex w-full items-center justify-between">
+        <Link
+          href={tenantDomain}
+          className="hover:text-primary text-muted-foreground relative z-50 flex items-center gap-1 text-xs transition-colors"
+        >
+          <LinkIcon className="size-4" /> {tenantDomain}
+        </Link>
+        {status && (
+          <StatusText
+            status={
+              status === "active"
+                ? "success"
+                : status === "suspended"
+                  ? "suspended"
+                  : status === "Inactive"
+                    ? "danger"
+                    : "muted"
+            }
+          >
+            {formatedStatus}
+          </StatusText>
+        )}
       </CardContent>
-
-      <CardFooter>
-      </CardFooter>
     </Card>
   );
 }
