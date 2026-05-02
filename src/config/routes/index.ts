@@ -1,17 +1,30 @@
-// SaaS-specific route protection configuration
-// Routes that require authentication AND onboarding completion (full_name)
-// User must be authenticated and have completed onboarding
+// ─── SAAS ROUTES (acadry.com) ────────────────────────────
+
+// Require auth + completed onboarding (full_name exists in saas_profiles)
 export const onboardingProtectedRoutes = ["/dashboard"];
 
-// Routes that require authentication only (no full_name needed)
-// User just needs to be logged in, even if onboarding is incomplete
-export const authProtectedRoutes = ["/onboardingg"];
+// Require auth only — no onboarding needed
+// Redirect away if onboarding IS complete
+export const authProtectedRoutes = ["/onboarding"];
 
-// Routes that should NOT be accessible when authenticated
-// Redirect authenticated users away from these routes
+// Must NOT be accessible when authenticated
+// Redirect authenticated users away
 export const nonAuthRoutes = ["/sign-in", "/sign-up"];
 
-// Helper function to check if pathname matches any route pattern
+// ─── PLATFORM ROUTES (subdomain context) ─────────────────
+
+// Require auth + tenant_profile on this platform
+export const platformProtectedRoutes = ["/dashboard", "/learn", "/profile"];
+
+// Require auth only — no tenant profile needed
+// Redirect away if tenant profile IS complete
+export const platformAuthRoutes = ["/onboarding"];
+
+// Must NOT be accessible when authenticated on platform
+export const platformNonAuthRoutes = ["/sign-in"];
+
+// ─── HELPER ──────────────────────────────────────────────
+
 export function matchesRoute(
   pathname: string,
   routes: string[],

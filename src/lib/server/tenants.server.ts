@@ -9,7 +9,7 @@ export async function getUserTenants(userId: string): Promise<Tenant[]> {
   const supabase = await createServerClient();
 
   const { data: memberships } = await supabase
-    .from("tenant_memberships")
+    .from("tenant_profiles")
     .select("tenant_id, role")
     .eq("user_id", userId)
     .in("role", ALLOWED_ROLES);
@@ -72,7 +72,9 @@ export async function getTenantById(tenantId: string): Promise<Tenant | null> {
   return data;
 }
 
-export async function getTenantBySlug(tenantSlug: string): Promise<Tenant | null> {
+export async function getTenantBySlug(
+  tenantSlug: string
+): Promise<Tenant | null> {
   const supabase = await createServerClient();
   const { data, error } = await supabase
     .from("tenants")

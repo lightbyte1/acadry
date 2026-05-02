@@ -1,14 +1,16 @@
-import createMiddleware from "next-intl/middleware";
+import {
+  authProtectedRoutes,
+  matchesRoute,
+  nonAuthRoutes,
+  onboardingProtectedRoutes,
+  platformAuthRoutes,
+  platformNonAuthRoutes,
+  platformProtectedRoutes,
+} from "@/config/routes";
 import { routing } from "@/i18n/routing";
 import { createClient } from "@/supabase/middleware";
-import { NextResponse, NextRequest } from "next/server";
-import {
-  onboardingProtectedRoutes,
-  authProtectedRoutes,
-  nonAuthRoutes,
-  matchesRoute,
-} from "@/config/routes";
-// Middleware uses its own Supabase client, so we query directly here
+import createMiddleware from "next-intl/middleware";
+import { NextRequest, NextResponse } from "next/server";
 import { rootDomain } from "./lib/utils";
 
 function extractSubdomain(request: NextRequest): string | null {
@@ -16,32 +18,26 @@ function extractSubdomain(request: NextRequest): string | null {
   const host = request.headers.get("host") || "";
   const hostname = host.split(":")[0];
 
-  // Local development environment
+  // Local development
   if (url.includes("localhost") || url.includes("127.0.0.1")) {
-    // Try to extract subdomain from the full URL
     const fullUrlMatch = url.match(/http:\/\/([^.]+)\.localhost/);
     if (fullUrlMatch && fullUrlMatch[1]) {
       return fullUrlMatch[1];
     }
-
-    // Fallback to host header approach
     if (hostname.includes(".localhost")) {
       return hostname.split(".")[0];
     }
-
     return null;
   }
 
-  // Production environment
+  // Production
   const rootDomainFormatted = rootDomain.split(":")[0];
 
-  // Handle preview deployment URLs (tenant---branch-name.vercel.app)
   if (hostname.includes("---") && hostname.endsWith(".vercel.app")) {
     const parts = hostname.split("---");
     return parts.length > 0 ? parts[0] : null;
   }
 
-  // Regular subdomain detection
   const isSubdomain =
     hostname !== rootDomainFormatted &&
     hostname !== `www.${rootDomainFormatted}` &&
@@ -63,22 +59,125 @@ export async function proxy(request: NextRequest) {
     return intlResponse;
   }
 
+  // ─── PLATFORM CONTEXT ──────────────────────────────────
   if (subdomain) {
-    return NextResponse.rewrite(
-      new URL(
-        `${pathname.replace(
-          /^\/([^/]+)/,
-          (_: string, locale: string) => `/${locale}/t/${subdomain}`
-        )}`,
-        request.url
-      )
+    // Fetch tenant once — reuse everywhere
+    const { data: tenantData } = await supabase
+      .from("tenants")
+      .select("id, status")
+      .eq("slug", subdomain)
+      .single();
+
+    // Tenant doesn't exist or is not active
+    if (!tenantData || tenantData.status !== "active") {
+      return NextResponse.rewrite(new URL("/404", request.url));
+    }
+
+    const rewrittenUrl = new URL(
+      `${pathname.replace(
+        /^\/([^/]+)/,
+        (_: string, locale: string) => `/${locale}/t/${subdomain}`
+      )}`,
+      request.url
     );
+
+    const isPlatformProtectedRoute = matchesRoute(
+      pathname,
+      platformProtectedRoutes,
+      routing.locales
+    );
+
+    const isPlatformAuthRoute = matchesRoute(
+      pathname,
+      platformAuthRoutes,
+      routing.locales
+    );
+
+    const isPlatformNonAuthRoute = matchesRoute(
+      pathname,
+      platformNonAuthRoutes,
+      routing.locales
+    );
+
+    // Public routes — pass through freely
+    if (
+      !isPlatformProtectedRoute &&
+      !isPlatformAuthRoute &&
+      !isPlatformNonAuthRoute
+    ) {
+      return NextResponse.rewrite(rewrittenUrl);
+    }
+
+    // Need user for all remaining checks
+    const user = (await supabase.auth.getUser()).data.user;
+
+    // Helper — get tenant profile once
+    const getTenantProfile = async () => {
+      if (!user) return null;
+      const { data } = await supabase
+        .from("tenant_profiles")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("tenant_id", tenantData.id)
+        .single();
+      return data ?? null;
+    };
+
+    // Platform sign-in page
+    // Redirect away if already has profile here
+    if (isPlatformNonAuthRoute) {
+      if (user) {
+        const tenantProfile = await getTenantProfile();
+        if (tenantProfile) {
+          return NextResponse.redirect(new URL("/dashboard", request.url));
+        }
+      }
+      return NextResponse.rewrite(rewrittenUrl);
+    }
+
+    // Platform onboarding page
+    // Require auth — redirect away if profile already exists
+    if (isPlatformAuthRoute) {
+      if (!user) {
+        return NextResponse.redirect(new URL("/sign-in", request.url));
+      }
+      const tenantProfile = await getTenantProfile();
+      if (tenantProfile) {
+        return NextResponse.redirect(new URL("/dashboard", request.url));
+      }
+      return NextResponse.rewrite(rewrittenUrl);
+    }
+
+    // Platform protected routes (dashboard, learn, profile)
+    // Require auth + active tenant profile
+    if (isPlatformProtectedRoute) {
+      if (!user) {
+        return NextResponse.redirect(new URL("/sign-in", request.url));
+      }
+
+      const tenantProfile = await getTenantProfile();
+
+      if (!tenantProfile) {
+        return NextResponse.redirect(new URL("/onboarding", request.url));
+      }
+
+      if (
+        tenantProfile.status === "suspended" ||
+        tenantProfile.status === "banned"
+      ) {
+        return NextResponse.redirect(new URL("/suspended", request.url));
+      }
+
+      return NextResponse.rewrite(rewrittenUrl);
+    }
+
+    // Fallback — rewrite to platform
+    return NextResponse.rewrite(rewrittenUrl);
   }
 
-  // Get user
+  // ─── SAAS CONTEXT ──────────────────────────────────────
   const user = (await supabase.auth.getUser()).data.user;
 
-  // Check route types
   const isOnboardingProtected = matchesRoute(
     pathname,
     onboardingProtectedRoutes,
@@ -91,40 +190,44 @@ export async function proxy(request: NextRequest) {
   );
   const isNonAuthRoute = matchesRoute(pathname, nonAuthRoutes, routing.locales);
 
-  // Helper to get profile in middleware (uses middleware's supabase client)
-  const getProfile = async (userId: string) => {
-    const { data, error } = await supabase
-      .from("users")
+  // Helper — get saas profile
+  const getSaasProfile = async () => {
+    if (!user) return null;
+    const { data } = await supabase
+      .from("saas_profiles")
       .select("*")
-      .eq("id", userId)
+      .eq("id", user.id)
       .single();
-    return error || !data ? null : data;
+    return data ?? null;
   };
 
-  // Non-auth routes: redirect if authenticated
+  // Sign-in / sign-up pages
+  // Redirect away if already authenticated
   if (isNonAuthRoute && user) {
-    const profile = await getProfile(user.id);
+    const profile = await getSaasProfile();
     const redirectUrl = profile?.full_name ? "/dashboard" : "/onboarding";
     return NextResponse.redirect(new URL(redirectUrl, request.url));
   }
 
-  // Onboarding-protected routes: require auth + onboarding
+  // Dashboard and other saas protected routes
+  // Require auth + completed onboarding
   if (isOnboardingProtected) {
     if (!user) {
       return NextResponse.redirect(new URL("/sign-in", request.url));
     }
-    const profile = await getProfile(user.id);
+    const profile = await getSaasProfile();
     if (!profile?.full_name) {
       return NextResponse.redirect(new URL("/onboarding", request.url));
     }
   }
 
-  // Auth-protected routes: require auth only
+  // Onboarding route
+  // Require auth — redirect away if onboarding already complete
   if (isAuthProtected) {
     if (!user) {
       return NextResponse.redirect(new URL("/sign-in", request.url));
     }
-    const profile = await getProfile(user.id);
+    const profile = await getSaasProfile();
     if (profile?.full_name) {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { SignInFormData } from "../../../schemas/auth/sign-in.schema";
-import { useFormContext } from "../FormContext";
+import { createClient } from "@/supabase/client";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 function GoogleIcon() {
   return (
@@ -42,50 +42,39 @@ function GoogleIcon() {
 }
 
 export default function GoogleOauthButton() {
-  //   const supabase = useSupabase();
-  //   const [isLoading, setIsLoading] = useState(false);
+  const supabase = createClient();
+  const [isLoading, setIsLoading] = useState(false);
 
-  //   const handleGoogleSignIn = async () => {
-  //     try {
-  //       setIsLoading(true);
+  const handleGoogleSignIn = async () => {
+    try {
+      setIsLoading(true);
 
-  //       const redirectTo = `${window.location.origin}/en/auth/callback`;
+      const redirectTo = `${window.location.origin}/en/auth/callback`;
 
-  //       const { error } = await supabase.auth.signInWithOAuth({
-  //         provider: 'google',
-  //         options: {
-  //           redirectTo,
-  //         },
-  //       });
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo,
+        },
+      });
 
-  //       if (error) {
-  //         addToast({
-  //           color: 'danger',
-  //           title: 'Something went wrong!',
-  //           description: error.message,
-  //           timeout: 15000,
-  //         });
-  //         console.error('OAuth sign-in error:', error.message);
-  //       }
-  //     } catch (error: any) {
-  //       addToast({
-  //         color: 'danger',
-  //         title: 'An unexpected error occurred during sign-in',
-  //         description: error.message,
-  //       });
-  //       console.error('Unexpected sign-in error:', error);
-  //     } finally {
-  //       setIsLoading(false);
-  //     }
-  //   };
+      if (error) {
+        console.error("OAuth sign-in error:", error.message);
+      }
+    } catch (error: any) {
+      console.error("Unexpected sign-in error:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
   const translations = useTranslations("auth.oauthButtons");
-  const form = useFormContext<SignInFormData>();
 
   return (
     <Button
       variant="outline"
-      className="w-full flex items-center justify-center gap-4"
-      disabled={form.formState.isSubmitting}
+      className="flex w-full items-center justify-center gap-4"
+      disabled={isLoading}
+      onClick={handleGoogleSignIn}
       type="button"
     >
       <GoogleIcon /> <span>{translations("continueWithGoogle")}</span>

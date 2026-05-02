@@ -1,5 +1,5 @@
+import { getSaasProfile } from "@/lib/server/profile.server";
 import { createServerClient } from "@/supabase/server";
-import { getUserProfile } from "@/lib/server/profile.server";
 
 export async function getInitialAuthState() {
   try {
@@ -10,8 +10,7 @@ export async function getInitialAuthState() {
       return { user: null, profile: null };
     }
 
-    // Get full profile using the new service
-    const profile = await getUserProfile(data.user.id);
+    const profile = await getSaasProfile(data.user.id);
 
     return {
       user: data.user,

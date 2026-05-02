@@ -1,15 +1,18 @@
+import { cn } from "@/lib/utils";
 import clsx from "clsx";
 import { ReactNode } from "react";
 
 export default function StatusText({
   children,
   status,
+  className,
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   status: "success" | "suspended" | "danger" | "muted";
+  className?: string;
 }) {
   return (
-    <p className="mt-0 flex items-center gap-2">
+    <>
       <span
         className={clsx("size-2 rounded-full", {
           "bg-success": status === "success",
@@ -18,7 +21,11 @@ export default function StatusText({
           "bg-muted": status === "muted",
         })}
       />
-      <small>{children}</small>
-    </p>
+      {children && (
+        <p className={cn("mt-0 flex items-center gap-2", className)}>
+          <small>{children}</small>
+        </p>
+      )}
+    </>
   );
 }

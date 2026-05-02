@@ -2,12 +2,16 @@
 
 import { Spinner } from "@/components/ui/spinner";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
+import { signOut } from "@/lib/server/auth/signOut";
+import { useParams } from "next/navigation";
 import React from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 export default function Profile() {
+  const params = useParams();
+  const locale = typeof params.locale === "string" ? params.locale : undefined;
   const { profile, user } = useDashboard();
   const [mounted, setMounted] = React.useState(false);
 
@@ -27,7 +31,7 @@ export default function Profile() {
             src={profile.avatar_url || undefined}
             alt={profile.full_name || "User"}
           />
-          <AvatarFallback className="bg-sidebar-primary text-xs text-sidebar-primary-foreground">
+          <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
             {/* {profile.full_name
               ?.split(" ")
               .map((name) => name[0])
@@ -48,10 +52,10 @@ export default function Profile() {
               src={profile.avatar_url || undefined}
               alt={profile.full_name || "User"}
             />
-            <AvatarFallback className="bg-sidebar-primary text-xs text-sidebar-primary-foreground">
+            <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
               {profile.full_name
                 ?.split(" ")
-                .map((name) => name[0])
+                .map((name: string) => name[0])
                 .join("")}
             </AvatarFallback>
           </Avatar>
@@ -62,7 +66,14 @@ export default function Profile() {
           <span className="text-sm font-medium">
             {profile.full_name || "User"}
           </span>
-          <span className="text-sm text-muted-foreground">{user.email}</span>
+          <span className="text-muted-foreground text-sm">{user.email}</span>
+          <Button
+            variant="destructive"
+            className="w-full"
+            onClick={() => signOut(locale)}
+          >
+            Sign out
+          </Button>
         </div>
       </PopoverContent>
     </Popover>

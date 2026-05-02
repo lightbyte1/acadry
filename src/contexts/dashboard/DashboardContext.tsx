@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, ReactNode } from "react";
+import { SaaSUserProfile as UserProfile } from "@/types/index.t";
 import { User } from "@supabase/supabase-js";
-import { Organization, Tenant, UserProfile } from "@/types/index.t";
+import { createContext, ReactNode, useContext } from "react";
 
 interface DashboardContextType {
   user: User;

@@ -1,6 +1,6 @@
 "use client";
 
-import { UserProfile } from "@/types/index.t";
+import { SaaSUserProfile as UserProfile } from "@/types/index.t";
 import { User } from "@supabase/supabase-js";
 import { createContext, Dispatch, ReactNode, useState } from "react";
 
