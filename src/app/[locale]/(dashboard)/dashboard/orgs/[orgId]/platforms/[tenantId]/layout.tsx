@@ -18,5 +18,9 @@ export default async function TenantLayout({
     redirect("/dashboard");
   }
 
-  return <TenantProvider tenant={tenant}>{children}</TenantProvider>;
+  return (
+    <TenantProvider tenant={tenant}>
+      <div className="container-7xl py-12">{children}</div>
+    </TenantProvider>
+  );
 }

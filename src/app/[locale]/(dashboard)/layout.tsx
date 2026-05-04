@@ -10,7 +10,6 @@ export default async function Layout({
 }: {
   children: React.ReactNode;
 }) {
-  // Fetch initial data server-side
   const { user, profile } = await getInitialAuthState();
   if (!user || !profile || !user.id) {
     redirect("/sign-in");
