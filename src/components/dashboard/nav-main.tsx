@@ -2,6 +2,7 @@
 
 import { ChevronRight, type LucideIcon } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import {
   Collapsible,
   CollapsibleContent,
@@ -35,6 +36,7 @@ export type NavigationItem = {
   submenuMode?: "always" | "collapsible";
   items?: NavigationSubItem[];
   isLoading?: boolean;
+  badge?: string;
 };
 
 export type NavigationGroup = {
@@ -95,30 +97,39 @@ function NavItem({ item }: { item: NavigationItem }) {
   const active = isActive(pathname, item.url);
   const hasSubItems = item.items && item.items.length > 0;
 
-  // Always visible submenu
+  const content = (
+    <>
+      <item.icon />
+      <span>{item.title}</span>
+      {item.badge && (
+        <Badge
+          variant="outline"
+          className="text-muted-foreground ml-auto h-4 px-1.5 py-0 text-[10px] font-normal"
+        >
+          {item.badge}
+        </Badge>
+      )}
+    </>
+  );
+
   if (item.submenuMode === "always") {
     return (
       <SidebarMenuItem>
         <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
-          <Link href={item.url}>
-            <item.icon />
-            <span>{item.title}</span>
-          </Link>
+          <Link href={item.url}>{content}</Link>
         </SidebarMenuButton>
         <SubItems items={item.items ?? []} isLoading={item.isLoading} />
       </SidebarMenuItem>
     );
   }
 
-  // Collapsible submenu
   if (hasSubItems) {
     return (
       <Collapsible asChild defaultOpen={active} className="group/collapsible">
         <SidebarMenuItem>
           <CollapsibleTrigger asChild>
             <SidebarMenuButton tooltip={item.title} isActive={active}>
-              <item.icon />
-              <span>{item.title}</span>
+              {content}
               <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
             </SidebarMenuButton>
           </CollapsibleTrigger>
@@ -130,14 +141,10 @@ function NavItem({ item }: { item: NavigationItem }) {
     );
   }
 
-  // Simple item
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
-        <Link href={item.url}>
-          <item.icon />
-          <span>{item.title}</span>
-        </Link>
+        <Link href={item.url}>{content}</Link>
       </SidebarMenuButton>
     </SidebarMenuItem>
   );

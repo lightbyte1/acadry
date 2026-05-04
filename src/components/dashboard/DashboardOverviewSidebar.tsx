@@ -61,15 +61,6 @@ export function DashboardOverviewSidebar(
             items: orgs.map((org) => ({
               title: org.name,
               url: `/${locale}/dashboard/orgs/${org.id}`,
-              // Nested tenants under each org
-              items: isLoadingTenants
-                ? []
-                : tenants
-                    .filter((t) => t.organization_id === org.id)
-                    .map((t) => ({
-                      title: t.name,
-                      url: `/${locale}/dashboard/orgs/${org.id}/platforms/${t.id}`,
-                    })),
             })),
           },
           {

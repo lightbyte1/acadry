@@ -1,83 +1,113 @@
 "use client";
 
 import {
-    CircleQuestionMark,
-    Home
+  BookOpen,
+  CircleQuestionMark,
+  CreditCard,
+  LayoutDashboard,
+  Palette,
+  Settings,
+  Users,
 } from "lucide-react";
 import * as React from "react";
 
 import { NavMain, type NavigationGroup } from "@/components/dashboard/nav-main";
-// import { TeamSwitcher } from "@/components/team-switcher";
 import {
-    Sidebar,
-    SidebarContent,
-    SidebarFooter,
-    SidebarHeader,
-    SidebarMenu,
-    SidebarMenuButton,
-    SidebarMenuItem,
-    SidebarRail,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
 } from "@/components/ui/sidebar";
-import { useTenant } from "@/contexts/dashboard/TenantContext";
+import { useOrgTenantById } from "@/hooks/queries/tenants";
+import { useLocale } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import PlanUpgrade from "../shared/PlanUpgrade";
 
-export type SidebarGroup = NavigationGroup;
+export function DashboardTenantSidebar(
+  props: React.ComponentProps<typeof Sidebar>
+) {
+  const { tenantId, orgId } = useParams<{
+    tenantId: string;
+    orgId: string;
+  }>();
+  const locale = useLocale();
 
-export interface DashboardOverviewSidebarProps
-  extends React.ComponentProps<typeof Sidebar> {
-  groups?: SidebarGroup[];
-  teams?: {
-    name: string;
-    logo: React.ElementType;
-    plan: string;
-    url: string;
-  }[];
-}
+  const { data: tenant, isLoading } = useOrgTenantById(tenantId);
 
-export function DashboardTenantSidebar({
-  groups: customGroups,
-  ...props
-}: DashboardOverviewSidebarProps) {
-  const { tenantId } = useParams<{ tenantId: string }>();
-  const { tenant } = useTenant();
+  const base = `/dashboard/orgs/${orgId}/platforms/${tenantId}`;
 
-  const groups: SidebarGroup[] = [
-    {
-      title: "Overview",
-      homeUrl: "/dashboard",
-      items: [
-        {
-          title: "Home",
-          icon: Home,
-          url: `/dashboard/platforms/${tenant?.id}`,
-        },
-      ],
-    },
-    {
-      title: "Support",
-      homeUrl: "/support",
-      items: [
-        {
-          title: "Help",
-          icon: CircleQuestionMark,
-          url: "/help",
-        },
-      ],
-    },
-  ];
+  const groups: NavigationGroup[] = React.useMemo(
+    () => [
+      {
+        title: "Platform",
+        homeUrl: base,
+        items: [
+          {
+            title: "Overview",
+            icon: LayoutDashboard,
+            url: base,
+          },
+          {
+            title: "Courses",
+            icon: BookOpen,
+            url: `${base}/courses`,
+            badge: "Soon",
+          },
+          {
+            title: "Students",
+            icon: Users,
+            url: `${base}/students`,
+            badge: "Soon",
+          },
+          {
+            title: "Payments",
+            icon: CreditCard,
+            url: `${base}/payments`,
+            badge: "Soon",
+          },
+          {
+            title: "Appearance",
+            icon: Palette,
+            url: `${base}/appearance`,
+            badge: "Soon",
+          },
+          {
+            title: "Settings",
+            icon: Settings,
+            url: `${base}/settings`,
+            badge: "Soon",
+          },
+        ],
+      },
+      {
+        title: "Support",
+        homeUrl: `${base}/help`,
+        items: [
+          {
+            title: "Help",
+            icon: CircleQuestionMark,
+            url: `${base}/help`,
+            badge: "Soon",
+          },
+        ],
+      },
+    ],
+    [base]
+  );
 
   return (
     <Sidebar
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      side={locale === "ar" ? "right" : "left"}
       collapsible="icon"
       className="overflow-hidden border-b-0 pt-2"
       {...props}
     >
-      {/* <SidebarHeader className=" justify-center flex items-center">
-        <TeamSwitcher teams={teams} />
-      </SidebarHeader> */}
-
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -85,7 +115,7 @@ export function DashboardTenantSidebar({
               asChild
               className="data-[slot=sidebar-menu-button]:!p-1.5"
             >
-              <Link href="#">
+              <Link href="/dashboard">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -96,12 +126,12 @@ export function DashboardTenantSidebar({
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="tabler-icon tabler-icon-inner-shadow-top !size-5"
+                  className="!size-5"
                 >
-                  <path d="M5.636 5.636a9 9 0 1 0 12.728 12.728a9 9 0 0 0 -12.728 -12.728z"></path>
-                  <path d="M16.243 7.757a6 6 0 0 0 -8.486 0"></path>
+                  <path d="M5.636 5.636a9 9 0 1 0 12.728 12.728a9 9 0 0 0 -12.728 -12.728z" />
+                  <path d="M16.243 7.757a6 6 0 0 0 -8.486 0" />
                 </svg>
-                <span className="text-base font-semibold">acadiom</span>
+                <span className="text-base font-semibold">Acadry</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -112,8 +142,8 @@ export function DashboardTenantSidebar({
         className="scroll-container p-0"
         style={{ overscrollBehavior: "contain" }}
       >
-        {groups.map((group, index) => (
-          <NavMain key={index} group={group} />
+        {groups.map((group) => (
+          <NavMain key={group.title} group={group} />
         ))}
       </SidebarContent>
 
