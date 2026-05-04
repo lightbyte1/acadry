@@ -33,16 +33,19 @@ export async function fetchOrgTenants(
   return data;
 }
 
-export async function fetchOrgTenantById(tenantId: string): Promise<Tenant[]> {
+export async function fetchOrgTenantById(
+  tenantId: string
+): Promise<Tenant | null> {
   const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("tenants")
     .select("*")
-    .eq("id", tenantId);
+    .eq("id", tenantId)
+    .single();
 
   if (error || !data) {
-    return [];
+    return null;
   }
 
   return data;

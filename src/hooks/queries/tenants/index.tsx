@@ -19,9 +19,10 @@ export function useOrgTenants(organizationId: string) {
   });
 }
 
-export function useOrgTenantById(tenantId: string) {
+export function useOrgTenantById(tenantId: string | undefined) {
   return useQuery({
-    queryKey: ["organizationTenant", tenantId],
-    queryFn: () => fetchOrgTenantById(tenantId),
+    queryKey: ["tenant", tenantId],
+    queryFn: () => fetchOrgTenantById(tenantId!),
+    enabled: !!tenantId,
   });
 }
