@@ -18,7 +18,6 @@ export function PlatformNameStep() {
   const {
     register,
     trigger,
-    watch,
     setValue,
     formState: { errors },
   } = useFormContext<CreateTenantFormData>();

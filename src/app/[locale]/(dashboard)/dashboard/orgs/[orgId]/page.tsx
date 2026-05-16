@@ -19,7 +19,6 @@ export default function OrgPage() {
               <Search className="text-muted-foreground absolute top-1/2 left-2 my-auto size-5 -translate-y-1/2" />
               <Input
                 className="min-w-full pl-8"
-                size="sm"
                 placeholder="Search for platforms"
               />
             </div>
