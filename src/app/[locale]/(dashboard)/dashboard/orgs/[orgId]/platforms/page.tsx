@@ -16,12 +16,11 @@ export default async function PlatformsPage({
       <h3>Your Platforms</h3>
       <div className="flex flex-col gap-4">
         <div className="flex w-full flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="relative">
+          <div className="relative w-full">
             <Search className="text-muted-foreground absolute top-1/2 left-2 my-auto size-5 -translate-y-1/2" />
 
             <Input
               className="w-full pl-8 sm:max-w-xs"
-              size="sm"
               placeholder="Search for platforms"
             />
           </div>
