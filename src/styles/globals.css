@@ -269,7 +269,7 @@
   }
 
   p {
-    @apply leading-7 [&:not(:first-child)]:mt-2 md:[&:not(:first-child)]:mt-4;
+    @apply leading-7;
   }
 
   blockquote {
@@ -310,7 +310,7 @@
 
   /* Link styles */
   a {
-    @apply hover:text-primary font-medium underline-offset-4;
+    @apply hover:text-primary font-medium underline-offset-4 hover:underline;
   }
 
   .nav-link {

@@ -80,7 +80,9 @@ export default function DashboardHeader() {
                   {isLoadingTenant ? (
                     <Skeleton className="h-3 w-32" />
                   ) : (
-                    <BreadcrumbPage>{tenant?.name}</BreadcrumbPage>
+                    <BreadcrumbPage className="font-medium">
+                      {tenant?.name}
+                    </BreadcrumbPage>
                   )}
                 </BreadcrumbItem>
               </>

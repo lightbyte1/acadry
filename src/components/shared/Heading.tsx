@@ -1,7 +1,5 @@
-import { cn } from "@/lib/utils";
+import Logo from "@/components/shared/Logo";
 import clsx from "clsx";
-import Image from "next/image";
-import React from "react";
 
 export default function Heading({
   title,
@@ -30,20 +28,10 @@ export default function Heading({
         titleClassName
       )}
     >
-      {hasLogo && (
-        <div className="flex items-center gap-2">
-          <Image
-            src="/dark-logo.png"
-            className="invert-100"
-            alt="logo"
-            width={128}
-            height={128}
-          />
-        </div>
-      )}
+      {hasLogo && <Logo />}
       <h1
         className={clsx(
-          "",
+          "mt-4 font-medium",
           size === "sm" && "text-xl md:text-2xl",
           size === "md" && "text-3xl md:text-4xl",
           size === "lg" && "text-4xl md:text-5xl",
@@ -57,7 +45,7 @@ export default function Heading({
       </h1>
       <p
         className={clsx(
-          "lead",
+          "lead mt-2",
           size === "sm" && "text-base",
           size === "md" && "text-lg",
           size === "lg" && "text-xl",

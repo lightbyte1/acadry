@@ -59,5 +59,75 @@
     "submitButton": "Continue",
     "optional": "optional",
     "copyright": "© {year} Acadiom. All rights reserved."
+  },
+  "platformCreation": {
+    "nameStep": {
+      "title": "Give your platform a name",
+      "description": "Choose a name for your academy. This will be visible to your students.",
+      "continue": "Next",
+      "cancel": "Cancel"
+    },
+    "slugStep": {
+      "title": "Pick your academy’s link",
+      "description": "Students will use this address to access your platform. Must be unique.",
+      "continue": "Next",
+      "back": "Back"
+    },
+    "categoryStep": {
+      "title": "What’s your main subject?",
+      "description": "This helps us recommend you to students in your field.",
+      "continue": "Next",
+      "back": "Back"
+    },
+    "doneStep": {
+      "title": "You’re all set!",
+      "description": "Your platform is now set up. Start inviting your first students.",
+      "dashboard": "Go to Dashboard",
+      "copy": "Copy",
+      "copied": "Copied ✓",
+      "finish": "Go to your Dashboard"
+    },
+    "validation": {
+      "nameMin": "Platform name must be at least 3 characters",
+      "slugMin": "Subdomain must be at least 3 characters",
+      "slugMax": "Subdomain too long",
+      "slugPattern": "Use lowercase letters, numbers, and hyphens only",
+      "subjectRequired": "Please select a subject"
+    },
+    "fields": {
+      "name": {
+        "label": "Platform name",
+        "placeholder": "Mahmoud Elhelely Academy"
+      },
+      "slug": {
+        "label": "Slug",
+        "placeholder": "Enter your academy slug e.g \"mohammed\""
+      },
+      "subject": {
+        "label": "Subject",
+        "placeholder": "Select a subject"
+      }
+    },
+    "slugCheck": {
+      "checking": "Checking...",
+      "available": "Available",
+      "taken": "Already taken"
+    },
+    "cancel": "Cancel",
+    "back": "Back",
+    "create": "Create",
+    "continue": "Continue",
+    "subjects": {
+      "mathematics": "Mathematics",
+      "physics": "Physics",
+      "chemistry": "Chemistry",
+      "biology": "Biology",
+      "arabicLanguage": "Arabic Language",
+      "englishLanguage": "English Language",
+      "history": "History",
+      "geography": "Geography",
+      "computerScience": "Computer Science",
+      "other": "Other"
+    }
   }
 }

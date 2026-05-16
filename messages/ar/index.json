@@ -59,6 +59,66 @@
     "submitButton": "متابعة",
     "optional": "اختياري",
     "copyright": "© {year} Acadiom. جميع الحقوق محفوظة."
+  },
+  "platformCreation": {
+    "info": {
+      "title": "أنشئ منصتك",
+      "description": "سمّ أكاديميتك، اختر نطاقاً فرعياً للطلاب، وحدد المادة."
+    },
+    "steps": {
+      "platformInfo": "معلومات المنصة",
+      "done": "تم"
+    },
+    "validation": {
+      "nameMin": "يجب أن يكون اسم المنصة 3 أحرف على الأقل",
+      "slugMin": "يجب أن يكون النطاق الفرعي 3 أحرف على الأقل",
+      "slugMax": "النطاق الفرعي طويل جداً",
+      "slugPattern": "يُسمح فقط بالأحرف الصغيرة والأرقام والشرطات",
+      "subjectRequired": "يرجى اختيار مادة"
+    },
+    "fields": {
+      "name": {
+        "label": "اسم المنصة",
+        "placeholder": "أكاديمية محمود الحليلي"
+      },
+      "slug": {
+        "label": "النطاق الفرعي",
+        "placeholder": "mahmoud-elhelely"
+      },
+      "subject": {
+        "label": "المادة",
+        "placeholder": "اختر مادة"
+      }
+    },
+    "slugCheck": {
+      "checking": "جاري التحقق...",
+      "available": "متاح",
+      "taken": "مستخدم بالفعل"
+    },
+    "back": "رجوع",
+    "continue": "متابعة",
+    "subjects": {
+      "mathematics": "الرياضيات",
+      "physics": "الفيزياء",
+      "chemistry": "الكيمياء",
+      "biology": "الأحياء",
+      "arabicLanguage": "اللغة العربية",
+      "englishLanguage": "اللغة الإنجليزية",
+      "history": "التاريخ",
+      "geography": "الجغرافيا",
+      "computerScience": "علوم الحاسب",
+      "other": "أخرى"
+    },
+    "done": {
+      "title": "منصتك جاهزة الان!",
+      "subtitle": "شارك الرابط مع الطلاب وابدأ بناء أكاديميتك.",
+      "copy": "نسخ",
+      "copied": "تم النسخ ✓",
+      "goToDashboard": "الانتقال إلى لوحة المنصة",
+      "createAnother": "إنشاء منصة أخرى",
+      "missing": "تعذر تحميل المنصة الجديدة. عد وحاول مرة أخرى.",
+      "missingDescription": "ارجع إلى الخطوة السابقة وأعد إرسال النموذج.",
+      "backToForm": "العودة إلى النموذج"
+    }
   }
 }
-                        

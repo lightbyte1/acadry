@@ -1,6 +1,6 @@
-import OnboardingLayout from "@/components/layouts/OnboardingLayout";
+import CenterlizedPage from "@/components/layouts/CenterlizedPage";
 import React from "react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <OnboardingLayout>{children}</OnboardingLayout>;
+  return <CenterlizedPage>{children}</CenterlizedPage>;
 }

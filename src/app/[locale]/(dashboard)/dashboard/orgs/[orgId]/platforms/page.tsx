@@ -1,11 +1,15 @@
 import TenantsShow from "@/components/dashboard/tenants/OrgTenantsShow";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useOrg } from "@/contexts/dashboard/OrgContext";
+import { Link } from "@/i18n/navigation";
 import { ArrowDownAZ, ArrowUpZA, Plus, Search } from "lucide-react";
 
-export default function PlatformsPage() {
-  const { org } = useOrg();
+export default async function PlatformsPage({
+  params,
+}: {
+  params: Promise<{ orgId: string }>;
+}) {
+  const { orgId } = await params;
 
   return (
     <div className="container-7xl flex flex-col gap-6 py-12">
@@ -41,7 +45,11 @@ export default function PlatformsPage() {
               </Button>
             </div>
 
-            <Button size="sm" className="max-[320px]:hidden">
+            <Button size="sm" className="relative max-[320px]:hidden">
+              <Link
+                href={`/dashboard/orgs/${orgId}/platforms/new`}
+                className="absolute inset-0"
+              />
               <Plus />
               Create Platform
             </Button>
@@ -50,7 +58,7 @@ export default function PlatformsPage() {
             </Button>
           </div>
         </div>
-        <TenantsShow orgId={org.id} />
+        <TenantsShow orgId={orgId} />
       </div>
     </div>
   );

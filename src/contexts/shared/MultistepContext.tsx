@@ -43,8 +43,7 @@ export interface MultistepActions {
 }
 
 export interface MultistepContextValue
-  extends MultistepState,
-    MultistepActions {}
+  extends MultistepState, MultistepActions {}
 
 export const MultistepContext = createContext<MultistepContextValue | null>(
   null
@@ -69,6 +68,9 @@ interface MultistepProviderProps {
   enableValidation?: boolean;
   allowSkipping?: boolean;
   className?: string;
+  animated?:
+    | boolean
+    | { duration?: number; classNameNext?: string; classNameBack?: string };
 }
 
 export default function MultistepProvider({
@@ -80,16 +82,36 @@ export default function MultistepProvider({
   enableValidation = true,
   allowSkipping = false,
   className,
+  animated = true,
 }: MultistepProviderProps) {
   const [state, setState] = useState<MultistepState>({
     currentStep: 0,
     totalSteps: steps.length,
     completedSteps: new Set(),
-    isTransitioning: false,
+    isTransitioning: true,
     isNextTransitioning: false,
     isBackTransitioning: false,
     stepConfigs,
   });
+
+  // For animation effect
+  const [animation, setAnimation] = useState<null | "next" | "back">(null);
+
+  const animationOptions =
+    typeof animated === "object" && animated !== null ? animated : {};
+
+  const animationDuration =
+    typeof animated === "object" && animated.duration ? animated.duration : 350;
+
+  const animClassNext =
+    typeof animated === "object" && animated.classNameNext
+      ? animated.classNameNext
+      : "multistep-animate-next";
+
+  const animClassBack =
+    typeof animated === "object" && animated.classNameBack
+      ? animated.classNameBack
+      : "multistep-animate-back";
 
   const isValidStep = useCallback(
     (step: number): boolean => {
@@ -165,7 +187,15 @@ export default function MultistepProvider({
         isBackTransitioning: isMovingBackward,
       }));
 
-      await new Promise((resolve) => setTimeout(resolve, 250));
+      // Animation effect: set animation state for next or back
+      if (animated) {
+        setAnimation(
+          isMovingForward ? "next" : isMovingBackward ? "back" : null
+        );
+        await new Promise((resolve) => setTimeout(resolve, animationDuration));
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
 
       if (isMovingForward) {
         setState((prev) => ({
@@ -187,6 +217,14 @@ export default function MultistepProvider({
       }
 
       onStepChange?.(step, previousStep);
+
+      // Remove animation state after render
+      if (animated) {
+        setTimeout(() => {
+          setAnimation(null);
+        }, 20); // set to 20ms: enough for a render
+      }
+
       return true;
     },
     [
@@ -196,6 +234,8 @@ export default function MultistepProvider({
       isValidStep,
       onStepChange,
       onError,
+      animated,
+      animationDuration,
     ]
   );
 
@@ -335,9 +375,26 @@ export default function MultistepProvider({
     ]
   );
 
+  // Animation effect: determine animation class based on direction
+  let wrapperClassName = className || "";
+  if (animated && animation) {
+    if (animation === "next") wrapperClassName += ` ${animClassNext}`;
+    if (animation === "back") wrapperClassName += ` ${animClassBack}`;
+  }
+
   return (
     <MultistepContext.Provider value={contextValue}>
-      <div className={className} data-current-step={state.currentStep}>
+      <div
+        className={wrapperClassName}
+        data-current-step={state.currentStep}
+        style={
+          animated
+            ? {
+                transition: `all ${animationDuration}ms cubic-bezier(.4,0,.2,1)`,
+              }
+            : undefined
+        }
+      >
         {steps[state.currentStep]}
       </div>
     </MultistepContext.Provider>
