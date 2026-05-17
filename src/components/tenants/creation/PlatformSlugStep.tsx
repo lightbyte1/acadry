@@ -14,7 +14,6 @@ type SlugStatus = "idle" | "checking" | "available" | "taken";
 
 export function PlatformSlugStep() {
   const t = useTranslations("platformCreation");
-  const multistep = useMultistep({ validateOnChange: false });
   const {
     register,
     watch,
@@ -24,6 +23,7 @@ export function PlatformSlugStep() {
     formState: { errors },
   } = useFormContext<CreateTenantFormData>();
   const [isLoading, setIsLoading] = useState(false);
+  const { nextStep, previousStep } = useMultistep();
 
   const slug = watch("slug") ?? "";
   const slugManuallyEdited = useRef(false);
@@ -71,7 +71,7 @@ export function PlatformSlugStep() {
         return;
       }
     }
-    await multistep.nextStep();
+    await nextStep();
   };
 
   // Single message below input
@@ -95,7 +95,7 @@ export function PlatformSlugStep() {
     <StepShell
       title={t("slugStep.title")}
       description={t("slugStep.description")}
-      onBack={() => multistep.previousStep()}
+      onBack={() => previousStep()}
       backLabel={t("back")}
       onContinue={handleContinue}
       continueLabel={t("continue")}

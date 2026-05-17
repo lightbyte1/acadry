@@ -1,3 +1,5 @@
+"use client";
+
 import {
   createContext,
   ReactNode,
@@ -5,8 +7,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+
+// ─── Types ───────────────────────────────────────────────
 
 export interface StepConfig {
   id: string;
@@ -17,17 +22,14 @@ export interface StepConfig {
   validationFn?: () => boolean | Promise<boolean>;
 }
 
-export interface MultistepState {
+export interface MultistepContextValue {
   currentStep: number;
   totalSteps: number;
   completedSteps: Set<number>;
   isTransitioning: boolean;
-  isNextTransitioning: boolean;
-  isBackTransitioning: boolean;
   stepConfigs: StepConfig[];
-}
-
-export interface MultistepActions {
+  canGoNext: boolean;
+  canGoPrevious: boolean;
   goToStep: (step: number) => Promise<boolean>;
   nextStep: () => Promise<boolean>;
   previousStep: () => Promise<boolean>;
@@ -36,28 +38,25 @@ export interface MultistepActions {
   markStepCompleted: (step: number) => void;
   markStepIncomplete: (step: number) => void;
   resetSteps: () => void;
-  canGoNext: boolean;
-  canGoPrevious: boolean;
   isStepCompleted: (step: number) => boolean;
   isStepValid: (step: number) => Promise<boolean>;
 }
 
-export interface MultistepContextValue
-  extends MultistepState, MultistepActions {}
+// ─── Context ─────────────────────────────────────────────
 
-export const MultistepContext = createContext<MultistepContextValue | null>(
-  null
-);
+const MultistepContext = createContext<MultistepContextValue | null>(null);
 
 export function useMultistepContext(): MultistepContextValue {
-  const context = useContext(MultistepContext);
-  if (!context) {
+  const ctx = useContext(MultistepContext);
+  if (!ctx) {
     throw new Error(
       "useMultistepContext must be used within a MultistepProvider"
     );
   }
-  return context;
+  return ctx;
 }
+
+// ─── Provider ────────────────────────────────────────────
 
 interface MultistepProviderProps {
   steps: ReactNode[];
@@ -67,10 +66,9 @@ interface MultistepProviderProps {
   onError?: (error: Error) => void;
   enableValidation?: boolean;
   allowSkipping?: boolean;
+  animated?: boolean;
+  animationDuration?: number;
   className?: string;
-  animated?:
-    | boolean
-    | { duration?: number; classNameNext?: string; classNameBack?: string };
 }
 
 export default function MultistepProvider({
@@ -81,270 +79,185 @@ export default function MultistepProvider({
   onError,
   enableValidation = true,
   allowSkipping = false,
+  animated = false,
+  animationDuration = 250,
   className,
-  animated = true,
 }: MultistepProviderProps) {
-  const [state, setState] = useState<MultistepState>({
-    currentStep: 0,
-    totalSteps: steps.length,
-    completedSteps: new Set(),
-    isTransitioning: true,
-    isNextTransitioning: false,
-    isBackTransitioning: false,
-    stepConfigs,
-  });
+  const [currentStep, setCurrentStep] = useState(0);
+  const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [animState, setAnimState] = useState<
+    "idle" | "exit-next" | "exit-back" | "enter-next" | "enter-back"
+  >("idle");
+  const animating = useRef(false);
 
-  // For animation effect
-  const [animation, setAnimation] = useState<null | "next" | "back">(null);
-
-  const animationOptions =
-    typeof animated === "object" && animated !== null ? animated : {};
-
-  const animationDuration =
-    typeof animated === "object" && animated.duration ? animated.duration : 350;
-
-  const animClassNext =
-    typeof animated === "object" && animated.classNameNext
-      ? animated.classNameNext
-      : "multistep-animate-next";
-
-  const animClassBack =
-    typeof animated === "object" && animated.classNameBack
-      ? animated.classNameBack
-      : "multistep-animate-back";
+  const totalSteps = steps.length;
 
   const isValidStep = useCallback(
-    (step: number): boolean => {
-      return step >= 0 && step < state.totalSteps;
-    },
-    [state.totalSteps]
+    (step: number) => step >= 0 && step < totalSteps,
+    [totalSteps]
   );
 
   const canNavigateToStep = useCallback(
     async (targetStep: number): Promise<boolean> => {
-      if (!isValidStep(targetStep)) {
-        return false;
-      }
+      if (!isValidStep(targetStep)) return false;
+      if (!enableValidation) return true;
 
-      if (!enableValidation) {
-        return true;
-      }
-
-      if (!allowSkipping && targetStep > state.currentStep) {
-        for (let i = 0; i < state.currentStep; i++) {
-          if (!state.completedSteps.has(i)) {
-            return false;
-          }
+      if (!allowSkipping && targetStep > currentStep) {
+        for (let i = 0; i < currentStep; i++) {
+          if (!completedSteps.has(i)) return false;
         }
       }
 
-      if (state.currentStep !== targetStep) {
-        const currentStepConfig = state.stepConfigs[state.currentStep];
-        if (currentStepConfig?.validationFn) {
-          try {
-            const isValid = await currentStepConfig.validationFn();
-            if (!isValid) {
-              return false;
-            }
-          } catch (error) {
-            onError?.(error as Error);
-            return false;
-          }
+      const config = stepConfigs[currentStep];
+      if (config?.validationFn) {
+        try {
+          return await config.validationFn();
+        } catch (err) {
+          onError?.(err as Error);
+          return false;
         }
       }
 
       return true;
     },
-    [state, enableValidation, allowSkipping, isValidStep, onError]
+    [
+      currentStep,
+      completedSteps,
+      stepConfigs,
+      enableValidation,
+      allowSkipping,
+      isValidStep,
+      onError,
+    ]
   );
 
   const goToStep = useCallback(
     async (step: number): Promise<boolean> => {
-      if (!isValidStep(step)) {
-        onError?.(
-          new Error(
-            `Invalid step: ${step}. Must be between 0 and ${
-              state.totalSteps - 1
-            }`
-          )
-        );
-        return false;
-      }
+      if (!isValidStep(step)) return false;
+      if (animating.current) return false;
 
       const canNavigate = await canNavigateToStep(step);
-      if (!canNavigate) {
-        return false;
-      }
+      if (!canNavigate) return false;
 
-      const previousStep = state.currentStep;
-      const isMovingForward = step > previousStep;
-      const isMovingBackward = step < previousStep;
+      const prev = currentStep;
+      const forward = step > prev;
 
-      setState((prev) => ({
-        ...prev,
-        isTransitioning: true,
-        isNextTransitioning: isMovingForward,
-        isBackTransitioning: isMovingBackward,
-      }));
-
-      // Animation effect: set animation state for next or back
       if (animated) {
-        setAnimation(
-          isMovingForward ? "next" : isMovingBackward ? "back" : null
-        );
-        await new Promise((resolve) => setTimeout(resolve, animationDuration));
+        animating.current = true;
+        setIsTransitioning(true);
+
+        // Phase 1 — exit
+        setAnimState(forward ? "exit-next" : "exit-back");
+        await new Promise((r) => setTimeout(r, animationDuration));
+
+        // Phase 2 — swap
+        setCurrentStep(step);
+        setCompletedSteps((cs) => (forward ? new Set([...cs, prev]) : cs));
+
+        // Phase 3 — enter
+        setAnimState(forward ? "enter-next" : "enter-back");
+        await new Promise((r) => setTimeout(r, animationDuration));
+
+        // Phase 4 — settle
+        setAnimState("idle");
+        setIsTransitioning(false);
+        animating.current = false;
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 250));
+        setIsTransitioning(true);
+        setCurrentStep(step);
+        setCompletedSteps((cs) => (forward ? new Set([...cs, prev]) : cs));
+        setIsTransitioning(false);
       }
 
-      if (isMovingForward) {
-        setState((prev) => ({
-          ...prev,
-          currentStep: step,
-          isTransitioning: false,
-          isNextTransitioning: false,
-          isBackTransitioning: false,
-          completedSteps: new Set([...prev.completedSteps, previousStep]),
-        }));
-      } else {
-        setState((prev) => ({
-          ...prev,
-          currentStep: step,
-          isTransitioning: false,
-          isNextTransitioning: false,
-          isBackTransitioning: false,
-        }));
-      }
-
-      onStepChange?.(step, previousStep);
-
-      // Remove animation state after render
-      if (animated) {
-        setTimeout(() => {
-          setAnimation(null);
-        }, 20); // set to 20ms: enough for a render
-      }
-
+      onStepChange?.(step, prev);
       return true;
     },
     [
-      state.currentStep,
-      state.totalSteps,
+      currentStep,
+      animated,
+      animationDuration,
       canNavigateToStep,
       isValidStep,
       onStepChange,
-      onError,
-      animated,
-      animationDuration,
     ]
   );
 
   const nextStep = useCallback(async (): Promise<boolean> => {
-    if (state.currentStep >= state.totalSteps - 1) {
+    if (currentStep >= totalSteps - 1) {
       onComplete?.();
       return false;
     }
-    return goToStep(state.currentStep + 1);
-  }, [state.currentStep, state.totalSteps, goToStep, onComplete]);
+    return goToStep(currentStep + 1);
+  }, [currentStep, totalSteps, goToStep, onComplete]);
 
   const previousStep = useCallback(async (): Promise<boolean> => {
-    if (state.currentStep <= 0) {
-      return false;
-    }
-    return goToStep(state.currentStep - 1);
-  }, [state.currentStep, goToStep]);
+    if (currentStep <= 0) return false;
+    return goToStep(currentStep - 1);
+  }, [currentStep, goToStep]);
 
-  const goToFirstStep = useCallback(() => {
-    goToStep(0);
-  }, [goToStep]);
-
-  const goToLastStep = useCallback(() => {
-    goToStep(state.totalSteps - 1);
-  }, [goToStep, state.totalSteps]);
-
-  const markStepCompleted = useCallback(
-    (step: number) => {
-      if (isValidStep(step)) {
-        setState((prev) => ({
-          ...prev,
-          completedSteps: new Set([...prev.completedSteps, step]),
-        }));
-      }
-    },
-    [isValidStep]
+  const goToFirstStep = useCallback(() => goToStep(0), [goToStep]);
+  const goToLastStep = useCallback(
+    () => goToStep(totalSteps - 1),
+    [goToStep, totalSteps]
   );
 
-  const markStepIncomplete = useCallback(
-    (step: number) => {
-      if (isValidStep(step)) {
-        setState((prev) => {
-          const newCompletedSteps = new Set(prev.completedSteps);
-          newCompletedSteps.delete(step);
-          return {
-            ...prev,
-            completedSteps: newCompletedSteps,
-          };
-        });
-      }
-    },
-    [isValidStep]
-  );
-
-  const resetSteps = useCallback(() => {
-    setState((prev) => ({
-      ...prev,
-      currentStep: 0,
-      completedSteps: new Set(),
-      isTransitioning: false,
-      isNextTransitioning: false,
-      isBackTransitioning: false,
-    }));
+  const markStepCompleted = useCallback((step: number) => {
+    setCompletedSteps((cs) => new Set([...cs, step]));
   }, []);
 
-  const canGoNext = useMemo(() => {
-    return state.currentStep < state.totalSteps - 1;
-  }, [state.currentStep, state.totalSteps]);
+  const markStepIncomplete = useCallback((step: number) => {
+    setCompletedSteps((cs) => {
+      const next = new Set(cs);
+      next.delete(step);
+      return next;
+    });
+  }, []);
 
-  const canGoPrevious = useMemo(() => {
-    return state.currentStep > 0;
-  }, [state.currentStep]);
+  const resetSteps = useCallback(() => {
+    setCurrentStep(0);
+    setCompletedSteps(new Set());
+    setIsTransitioning(false);
+    setAnimState("idle");
+    animating.current = false;
+  }, []);
 
   const isStepCompleted = useCallback(
-    (step: number) => {
-      return state.completedSteps.has(step);
-    },
-    [state.completedSteps]
+    (step: number) => completedSteps.has(step),
+    [completedSteps]
   );
 
   const isStepValid = useCallback(
     async (step: number): Promise<boolean> => {
-      if (!isValidStep(step)) {
-        return false;
-      }
-
-      const stepConfig = state.stepConfigs[step];
-      if (!stepConfig?.validationFn) {
-        return true;
-      }
-
+      if (!isValidStep(step)) return false;
+      const config = stepConfigs[step];
+      if (!config?.validationFn) return true;
       try {
-        return await stepConfig.validationFn();
+        return await config.validationFn();
       } catch {
         return false;
       }
     },
-    [state.stepConfigs, isValidStep]
+    [stepConfigs, isValidStep]
   );
 
+  // Auto mark previous step completed when step advances
   useEffect(() => {
-    if (state.currentStep > 0) {
-      markStepCompleted(state.currentStep - 1);
-    }
-  }, [state.currentStep, markStepCompleted]);
+    if (currentStep > 0) markStepCompleted(currentStep - 1);
+  }, [currentStep, markStepCompleted]);
 
-  const contextValue: MultistepContextValue = useMemo(
+  const canGoNext = currentStep < totalSteps - 1;
+  const canGoPrevious = currentStep > 0;
+
+  const contextValue = useMemo<MultistepContextValue>(
     () => ({
-      ...state,
+      currentStep,
+      totalSteps,
+      completedSteps,
+      isTransitioning,
+      stepConfigs,
+      canGoNext,
+      canGoPrevious,
       goToStep,
       nextStep,
       previousStep,
@@ -353,13 +266,17 @@ export default function MultistepProvider({
       markStepCompleted,
       markStepIncomplete,
       resetSteps,
-      canGoNext,
-      canGoPrevious,
       isStepCompleted,
       isStepValid,
     }),
     [
-      state,
+      currentStep,
+      totalSteps,
+      completedSteps,
+      isTransitioning,
+      stepConfigs,
+      canGoNext,
+      canGoPrevious,
       goToStep,
       nextStep,
       previousStep,
@@ -368,34 +285,56 @@ export default function MultistepProvider({
       markStepCompleted,
       markStepIncomplete,
       resetSteps,
-      canGoNext,
-      canGoPrevious,
       isStepCompleted,
       isStepValid,
     ]
   );
 
-  // Animation effect: determine animation class based on direction
-  let wrapperClassName = className || "";
-  if (animated && animation) {
-    if (animation === "next") wrapperClassName += ` ${animClassNext}`;
-    if (animation === "back") wrapperClassName += ` ${animClassBack}`;
-  }
+  // Animation styles
+  const animStyles: Record<string, React.CSSProperties> = {
+    idle: { opacity: 1, transform: "translateX(0)" },
+    "exit-next": {
+      opacity: 0,
+      transform: "translateX(-20px)",
+      transition: `opacity ${animationDuration}ms ease, transform ${animationDuration}ms ease`,
+    },
+    "exit-back": {
+      opacity: 0,
+      transform: "translateX(20px)",
+      transition: `opacity ${animationDuration}ms ease, transform ${animationDuration}ms ease`,
+    },
+    "enter-next": {
+      opacity: 1,
+      transform: "translateX(0)",
+      animation: `multistep-enter-next ${animationDuration}ms ease forwards`,
+    },
+    "enter-back": {
+      opacity: 1,
+      transform: "translateX(0)",
+      animation: `multistep-enter-back ${animationDuration}ms ease forwards`,
+    },
+  };
 
   return (
     <MultistepContext.Provider value={contextValue}>
+      {animated && (
+        <style>{`
+          @keyframes multistep-enter-next {
+            from { opacity: 0; transform: translateX(20px); }
+            to   { opacity: 1; transform: translateX(0); }
+          }
+          @keyframes multistep-enter-back {
+            from { opacity: 0; transform: translateX(-20px); }
+            to   { opacity: 1; transform: translateX(0); }
+          }
+        `}</style>
+      )}
       <div
-        className={wrapperClassName}
-        data-current-step={state.currentStep}
-        style={
-          animated
-            ? {
-                transition: `all ${animationDuration}ms cubic-bezier(.4,0,.2,1)`,
-              }
-            : undefined
-        }
+        className={className}
+        data-current-step={currentStep}
+        style={animated ? animStyles[animState] : undefined}
       >
-        {steps[state.currentStep]}
+        {steps[currentStep]}
       </div>
     </MultistepContext.Provider>
   );

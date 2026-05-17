@@ -22,7 +22,7 @@ export default function OrgTenantsShow({ orgId }: { orgId: string }) {
   // If there are no organizations
   if (!tenants || tenants.length === 0) {
     return (
-      <div className="text-muted-foreground w-full py-4 text-start">
+      <div className="text-muted-foreground w-full text-start">
         No platforms found.
       </div>
     );

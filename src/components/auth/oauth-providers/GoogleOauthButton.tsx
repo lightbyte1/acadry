@@ -1,3 +1,4 @@
+import { useFormContext } from "@/components/auth/FormContext";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/supabase/client";
 import { useTranslations } from "next-intl";
@@ -44,6 +45,9 @@ function GoogleIcon() {
 export default function GoogleOauthButton() {
   const supabase = createClient();
   const [isLoading, setIsLoading] = useState(false);
+  const {
+    formState: { isSubmitting },
+  } = useFormContext();
 
   const handleGoogleSignIn = async () => {
     try {
@@ -73,7 +77,7 @@ export default function GoogleOauthButton() {
     <Button
       variant="outline"
       className="flex w-full items-center justify-center gap-4"
-      disabled={isLoading}
+      disabled={isLoading || isSubmitting}
       onClick={handleGoogleSignIn}
       type="button"
     >

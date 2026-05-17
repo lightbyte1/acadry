@@ -1,8 +1,9 @@
 "use client";
 
-import { Spinner } from "@/components/ui/spinner";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
 import { signOut } from "@/lib/server/auth/signOut";
+import { SaaSUserProfile } from "@/types/index.t";
+import clsx from "clsx";
 import { useParams } from "next/navigation";
 import React from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
@@ -26,19 +27,7 @@ export default function Profile() {
   if (!mounted) {
     return (
       <Button variant="ghost" size="icon" disabled>
-        <Avatar>
-          <AvatarImage
-            src={profile.avatar_url || undefined}
-            alt={profile.full_name || "User"}
-          />
-          <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
-            {/* {profile.full_name
-              ?.split(" ")
-              .map((name) => name[0])
-              .join("")} */}
-            <Spinner />
-          </AvatarFallback>
-        </Avatar>
+        <AvatarImageCircle profile={profile} />
       </Button>
     );
   }
@@ -47,35 +36,60 @@ export default function Profile() {
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon">
-          <Avatar>
-            <AvatarImage
-              src={profile.avatar_url || undefined}
-              alt={profile.full_name || "User"}
-            />
-            <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
-              {profile.full_name
-                ?.split(" ")
-                .map((name: string) => name[0])
-                .join("")}
-            </AvatarFallback>
-          </Avatar>
+          <AvatarImageCircle profile={profile} />
         </Button>
       </PopoverTrigger>
       <PopoverContent>
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium">
-            {profile.full_name || "User"}
-          </span>
-          <span className="text-muted-foreground text-sm">{user.email}</span>
+        <div className="flex flex-col gap-4">
+          <div className="flex items-start gap-4">
+            <AvatarImageCircle profile={profile} size="md" />
+            <div className="flex flex-col">
+              <span className="text-sm font-medium">
+                {profile.full_name || "User"}
+              </span>
+              <small className="text-muted-foreground text-xs">
+                {user.email}
+              </small>
+            </div>
+          </div>
           <Button
-            variant="destructive"
-            className="w-full"
+            className="w-full border border-red-800 bg-red-900 text-red-400 hover:border-red-700 hover:bg-red-900 hover:text-red-500"
             onClick={() => signOut(locale)}
+            size="sm"
           >
             Sign out
           </Button>
         </div>
       </PopoverContent>
     </Popover>
+  );
+}
+
+function AvatarImageCircle({
+  profile,
+  size = "sm",
+}: {
+  profile: SaaSUserProfile;
+  size?: "sm" | "md" | "lg";
+}) {
+  return (
+    <Avatar
+      className={clsx({
+        "h-8 w-8": size === "sm",
+        "h-10 w-10": size === "md",
+        "h-12 w-12": size === "lg",
+      })}
+    >
+      <AvatarImage
+        src={profile.avatar_url || undefined}
+        alt={profile.full_name || "User"}
+      />
+      <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
+        {profile.full_name
+          ?.split(" ")
+          .map((name: string) => name[0])
+          .join("")}
+      </AvatarFallback>
+    </Avatar>
   );
 }

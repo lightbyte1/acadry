@@ -13,7 +13,6 @@ import { StepShell } from "./StepShell";
 export function PlatformNameStep() {
   const t = useTranslations("platformCreation");
   const router = useRouter();
-  const multistep = useMultistep({ validateOnChange: false });
   const [isLoading, setIsLoading] = useState(false);
   const {
     register,
@@ -21,11 +20,12 @@ export function PlatformNameStep() {
     setValue,
     formState: { errors },
   } = useFormContext<CreateTenantFormData>();
+  const { nextStep } = useMultistep();
 
   const handleContinue = async () => {
     setIsLoading(true);
     const valid = await trigger("name");
-    if (valid) await multistep.nextStep();
+    if (valid) await nextStep();
   };
 
   return (

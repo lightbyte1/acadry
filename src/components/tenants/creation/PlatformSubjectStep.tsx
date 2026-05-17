@@ -32,8 +32,8 @@ export function PlatformSubjectStep({
 }) {
   const t = useTranslations("platformCreation");
   const tCategories = useTranslations("platformCreation.categoryStep");
-  const multistep = useMultistep({ validateOnChange: false });
   const form = useFormContext<CreateTenantFormData>();
+  const { nextStep, previousStep } = useMultistep();
   const {
     control,
     handleSubmit,
@@ -50,7 +50,7 @@ export function PlatformSubjectStep({
         return;
       }
       onSuccess(result.data);
-      await multistep.nextStep();
+      await nextStep();
     })();
   };
 
@@ -58,7 +58,7 @@ export function PlatformSubjectStep({
     <StepShell
       title={t("categoryStep.title")}
       description={t("categoryStep.description")}
-      onBack={() => multistep.previousStep()}
+      onBack={() => previousStep()}
       backLabel={t("back")}
       onContinue={handleContinue}
       continueLabel={t("create")}

@@ -28,13 +28,13 @@ import { SignInFormData, useSignInSchema } from "@/schemas/auth/sign-in.schema";
 function EmailForm() {
   const translations = useTranslations("auth");
   const form = useFormContext<SignInFormData>();
-  const multistep = useMultistep();
   const { setTargetEmail } = useSignInFlowContext();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = form;
+  const { nextStep } = useMultistep();
 
   const onSubmit: SubmitHandler<SignInFormData> = async (data) => {
     const { error } = await signIn(data.email, "saas");
@@ -43,7 +43,7 @@ function EmailForm() {
       return;
     }
     setTargetEmail(data.email);
-    await multistep.nextStep();
+    await nextStep();
   };
 
   const onError: SubmitErrorHandler<SignInFormData> = (
