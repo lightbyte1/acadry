@@ -18,7 +18,6 @@ import {
   FormContextProvider,
   useFormContext,
 } from "@/components/auth/FormContext";
-import { useIsMobile } from "@/hooks/shared/useMobile";
 import { onboard } from "@/lib/server/auth/onboard";
 import {
   OnboardingFormData,
@@ -33,17 +32,14 @@ function OnboardingForm() {
   const {
     register,
     handleSubmit,
-    setValue,
-    watch,
     setError,
-    clearErrors,
     formState: { errors },
   } = form;
-  const isMobile = useIsMobile();
 
   const onSubmit: SubmitHandler<OnboardingFormData> = async (data) => {
     console.log("Onboarding data:", data);
     const result = await onboard(data);
+    console.log(result);
     if (result.error) {
       setError("root", { message: result.message });
     } else {
@@ -60,11 +56,11 @@ function OnboardingForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit, onError)}
-      className="flex flex-col space-y-6 w-full"
+      className="flex w-full flex-col space-y-6"
     >
       <div
         className={clsx(
-          "w-full md:max-w-full max-md:bg-background max-md:border-0 md:p-6 max-w-2xl mx-auto bg-card flex flex-col gap-6 rounded-xl"
+          "max-md:bg-background bg-card mx-auto flex w-full max-w-2xl flex-col gap-6 rounded-xl max-md:border-0 md:max-w-full md:p-6"
         )}
       >
         <div className="flex flex-col space-y-2">
@@ -89,8 +85,8 @@ function OnboardingForm() {
           )}
         </div>
 
-        <div className="flex flex-col md:flex-row gap-6 md:gap-2 items-center">
-          <div className="flex flex-col space-y-2 w-full">
+        <div className="flex flex-col items-center gap-6 md:flex-row md:gap-2">
+          <div className="flex w-full flex-col space-y-2">
             <Label
               htmlFor="first_name"
               className={clsx({ "text-destructive": !!errors.first_name })}
@@ -112,7 +108,7 @@ function OnboardingForm() {
             )}
           </div>
 
-          <div className="flex flex-col space-y-2 w-full">
+          <div className="flex w-full flex-col space-y-2">
             <Label
               htmlFor="last_name"
               className={clsx({ "text-destructive": !!errors.last_name })}
@@ -162,7 +158,7 @@ export default function OnboardingStep() {
   });
 
   return (
-    <div className="flex flex-col space-y-6 w-full">
+    <div className="flex w-full flex-col space-y-6">
       <FormContextProvider form={form}>
         <OnboardingForm />
       </FormContextProvider>
