@@ -1,11 +1,11 @@
-import DashboardLayout from "@/components/layouts/DashboardLayout";
+import DashboardLayout from "@/components/tenant/layouts/DashboardLayout";
 import DashboardProvider from "@/contexts/dashboard/DashboardContext";
 
 import { getInitialAuthState } from "@/lib/server/auth/getInitialAuthState";
 import { redirect } from "next/navigation";
 import React from "react";
 
-export default async function Layout({
+export default async function DashboardRootLayout({
   children,
 }: {
   children: React.ReactNode;

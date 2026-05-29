@@ -53,6 +53,7 @@ function OtpForm() {
         router.push("/dashboard"); // or wherever you want to redirect after login
       }
     } catch (error) {
+      console.log(error);
       setErrorMessage("An unexpected error occurred. Please try again.");
     }
   };
@@ -67,16 +68,16 @@ function OtpForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col space-y-6 w-full"
+      className="flex w-full flex-col space-y-6"
     >
-      <div className="flex flex-col items-center min-w-full space-y-2">
+      <div className="flex min-w-full flex-col items-center space-y-2">
         <InputOTP
           pattern={REGEXP_ONLY_DIGITS}
           maxLength={6}
           value={otpValue}
           onChange={handleOtpChange}
         >
-          <InputOTPGroup className="min-w-full flex justify-between gap-2 items-center">
+          <InputOTPGroup className="flex min-w-full items-center justify-between gap-2">
             {[...Array(6)].map((_, index) => (
               <InputOTPSlot key={index} index={index} />
             ))}
@@ -178,13 +179,13 @@ export default function OtpStep() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center space-y-12 w-full">
+    <div className="flex w-full flex-col items-center space-y-12">
       <div className="flex flex-col items-center space-y-6">
         <Heading
           title={translations("otp.title")}
           description={translations("otp.description", { email: targetEmail })}
           placement="center"
-          />
+        />
         <FormContextProvider form={form}>
           <OtpForm />
         </FormContextProvider>

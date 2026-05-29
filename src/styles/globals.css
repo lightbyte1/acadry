@@ -314,7 +314,7 @@
   }
 
   .nav-link {
-    @apply text-muted-foreground hover:text-foreground font-normal no-underline transition-colors;
+    @apply text-muted-foreground text-sm font-normal no-underline transition-colors;
   }
 
   /* Lead paragraph style - can be applied with a class */

@@ -1,4 +1,4 @@
-import OrganizationsShow from "@/components/dashboard/organizations/OrganizationsShow";
+import OrganizationsShow from "@/components/tenant/organizations/OrganizationsShow";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowDownAZ, ArrowUpZA, Plus, Search } from "lucide-react";

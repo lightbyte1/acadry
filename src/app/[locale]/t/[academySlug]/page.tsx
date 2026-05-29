@@ -3,11 +3,11 @@ import { getTenantBySlug } from "@/lib/server/tenants.server";
 export default async function TenantPage({
   params,
 }: {
-  params: { tenant: string };
+  params: { academySlug: string };
 }) {
-  const { tenant } = await params;
+  const { academySlug } = await params;
 
-  const data = await getTenantBySlug(tenant);
+  const data = await getTenantBySlug(academySlug);
   console.log(data);
 
   return <div>TenantPage {data?.name}</div>;

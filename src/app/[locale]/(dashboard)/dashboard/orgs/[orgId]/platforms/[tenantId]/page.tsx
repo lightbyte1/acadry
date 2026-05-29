@@ -1,14 +1,21 @@
+import Heading from "@/components/shared/Heading";
+import { getInitialAuthState } from "@/lib/server/auth/getInitialAuthState";
+
 export default async function TenantPage({
   params,
 }: {
   params: Promise<{ tenantId: string }>;
 }) {
   const { tenantId } = await params;
+  const { profile } = await getInitialAuthState();
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">Tenant Overview</h1>
-      <p className="text-muted-foreground">Tenant ID: {tenantId}</p>
+      <Heading
+        title={`Welcome back ${profile?.full_name}!`}
+        description="Here’s a quick overview of your platform and latest activity."
+        size="sm"
+      />
     </div>
   );
 }

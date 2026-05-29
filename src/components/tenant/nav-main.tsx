@@ -19,7 +19,8 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { Skeleton } from "../ui/skeleton";
 
@@ -92,14 +93,21 @@ function SubItems({
   );
 }
 
-function NavItem({ item }: { item: NavigationItem }) {
+export function NavItem({
+  item,
+  className,
+}: {
+  item: NavigationItem;
+  className?: string;
+}) {
   const pathname = usePathname();
   const active = isActive(pathname, item.url);
   const hasSubItems = item.items && item.items.length > 0;
+  const Icon = item.icon;
 
   const content = (
     <>
-      <item.icon />
+      <Icon />
       <span>{item.title}</span>
       {item.badge && (
         <Badge
@@ -116,7 +124,9 @@ function NavItem({ item }: { item: NavigationItem }) {
     return (
       <SidebarMenuItem>
         <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
-          <Link href={item.url}>{content}</Link>
+          <Link href={item.url} className={cn("", className)}>
+            {content}
+          </Link>
         </SidebarMenuButton>
         <SubItems items={item.items ?? []} isLoading={item.isLoading} />
       </SidebarMenuItem>
@@ -128,7 +138,11 @@ function NavItem({ item }: { item: NavigationItem }) {
       <Collapsible asChild defaultOpen={active} className="group/collapsible">
         <SidebarMenuItem>
           <CollapsibleTrigger asChild>
-            <SidebarMenuButton tooltip={item.title} isActive={active}>
+            <SidebarMenuButton
+              tooltip={item.title}
+              isActive={active}
+              className={cn("", className)}
+            >
               {content}
               <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
             </SidebarMenuButton>
@@ -144,7 +158,9 @@ function NavItem({ item }: { item: NavigationItem }) {
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
-        <Link href={item.url}>{content}</Link>
+        <Link href={item.url} className={cn("", className)}>
+          {content}
+        </Link>
       </SidebarMenuButton>
     </SidebarMenuItem>
   );

@@ -1,13 +1,11 @@
 "use client";
 
-import React from "react";
-
-import MultistepProvider from "@/contexts/shared/MultistepContext";
-import { SignInFlowProvider } from "@/contexts/auth/SignInFlowContext";
 import EmailStep from "@/components/auth/EmailStep";
 import OtpStep from "@/components/auth/OtpStep";
+import { SignInFlowProvider } from "@/contexts/auth/SignInFlowContext";
+import MultistepProvider from "@/contexts/shared/MultistepContext";
 
-export default function SignInPage() {
+export default function StudioSignInPage() {
   const steps = [<EmailStep key="email-step" />, <OtpStep key="otp-step" />];
 
   const stepConfigs = [
@@ -24,8 +22,8 @@ export default function SignInPage() {
   ];
 
   return (
-    <div className="container-xl my-auto h-full flex items-center justify-center">
-      <div className="min-w-full flex flex-col space-y-4 items-center justify-center">
+    <div className="container-xl my-auto flex h-full items-center justify-center">
+      <div className="flex min-w-full flex-col items-center justify-center space-y-4">
         <SignInFlowProvider>
           <MultistepProvider
             className="min-w-full"

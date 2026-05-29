@@ -1,7 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import Logo from "@/components/shared/Logo";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const navigationLinks = [
   {
@@ -28,15 +27,9 @@ const navigationLinks = [
 
 export default function HomeHeader() {
   return (
-    <header className="container-md min-h-16 flex items-center justify-between max-h-16">
+    <header className="container-7xl flex max-h-16 min-h-16 w-full items-center justify-between">
       <div className="flex items-center">
-        <Image
-          src="/logo.svg"
-          alt="logo"
-          width={24}
-          height={24}
-          suppressHydrationWarning
-        />
+        <Logo />
       </div>
       <div className="flex items-center gap-8">
         {navigationLinks.map((link) => (

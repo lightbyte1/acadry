@@ -4,6 +4,7 @@ import OrganizationTenantsShow from "@/components/dashboard/tenants/OrgTenantsSh
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useOrg } from "@/contexts/dashboard/OrgContext";
+import { Link } from "@/i18n/navigation";
 import { ArrowDownAZ, ArrowUpZA, Plus, Search } from "lucide-react";
 
 export default function OrgPage() {
@@ -42,9 +43,13 @@ export default function OrgPage() {
                 </Button>
               </div>
 
-              <Button size="sm" className="max-[320px]:hidden">
+              <Button size="sm" className="relative max-[320px]:hidden">
+                <Link
+                  href={`/dashboard/orgs/${org.id}/platforms/new`}
+                  className="absolute inset-0"
+                />
                 <Plus />
-                New Platform
+                Create Platform
               </Button>
               <Button size="icon" className="hidden max-[320px]:flex">
                 <Plus />

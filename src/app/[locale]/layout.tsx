@@ -1,4 +1,4 @@
-import CSRProviders from "@/components/providers/CSRProviders";
+import CSRProviders from "@/components/shared/providers/CSRProviders";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
 import { GeistSans } from "geist/font/sans";
@@ -37,9 +37,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
     >
-      <body
-        className={`${GeistSans.className} antialiased`}
-      >
+      <body className={`${GeistSans.className} antialiased`}>
         <CSRProviders>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
         </CSRProviders>

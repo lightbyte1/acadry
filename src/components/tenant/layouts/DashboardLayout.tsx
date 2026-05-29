@@ -3,10 +3,10 @@
 import { useRouteType } from "@/hooks/shared/useRouteType";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
-import DashboardHeader from "../dashboard/DashboardHeader";
-import { DashboardOverviewSidebar } from "../dashboard/DashboardOverviewSidebar";
-import { DashboardTenantSidebar } from "../dashboard/DashboardTenantSidebar";
-import { SidebarProvider } from "../ui/sidebar";
+import { SidebarProvider } from "../../ui/sidebar";
+import DashboardHeader from "../DashboardHeader";
+import { DashboardOverviewSidebar } from "../DashboardOverviewSidebar";
+import { DashboardTenantSidebar } from "../DashboardTenantSidebar";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const routeType = useRouteType();

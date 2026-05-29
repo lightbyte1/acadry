@@ -1,11 +1,11 @@
 "use client";
 
 import { FormContextProvider } from "@/components/auth/FormContext";
-import CenterlizedPage from "@/components/layouts/CenterlizedPage";
-import PlatformDoneStep from "@/components/tenants/creation/PlatformDoneStep";
-import { PlatformNameStep } from "@/components/tenants/creation/PlatformNameStep";
-import { PlatformSlugStep } from "@/components/tenants/creation/PlatformSlugStep";
-import { PlatformSubjectStep } from "@/components/tenants/creation/PlatformSubjectStep";
+import CenterlizedPage from "@/components/shared/layouts/CenterlizedPage";
+import PlatformDoneStep from "@/components/tenant/platforms/creation/PlatformDoneStep";
+import { PlatformNameStep } from "@/components/tenant/platforms/creation/PlatformNameStep";
+import { PlatformSlugStep } from "@/components/tenant/platforms/creation/PlatformSlugStep";
+import { PlatformSubjectStep } from "@/components/tenant/platforms/creation/PlatformSubjectStep";
 import MultistepProvider from "@/contexts/shared/MultistepContext";
 import {
   CreateTenantFormData,

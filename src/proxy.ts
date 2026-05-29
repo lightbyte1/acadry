@@ -8,6 +8,8 @@ import {
   platformProtectedRoutes,
 } from "@/config/routes";
 import { routing } from "@/i18n/routing";
+import { getAcademyAuthState } from "@/services/auth/getAcademyAuthState.services";
+import { getStudioAuthState } from "@/services/auth/getStudioAuthState.services";
 import { createClient } from "@/supabase/middleware";
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
@@ -18,19 +20,13 @@ function extractSubdomain(request: NextRequest): string | null {
   const host = request.headers.get("host") || "";
   const hostname = host.split(":")[0];
 
-  // Local development
   if (url.includes("localhost") || url.includes("127.0.0.1")) {
     const fullUrlMatch = url.match(/http:\/\/([^.]+)\.localhost/);
-    if (fullUrlMatch && fullUrlMatch[1]) {
-      return fullUrlMatch[1];
-    }
-    if (hostname.includes(".localhost")) {
-      return hostname.split(".")[0];
-    }
+    if (fullUrlMatch && fullUrlMatch[1]) return fullUrlMatch[1];
+    if (hostname.includes(".localhost")) return hostname.split(".")[0];
     return null;
   }
 
-  // Production
   const rootDomainFormatted = rootDomain.split(":")[0];
 
   if (hostname.includes("---") && hostname.endsWith(".vercel.app")) {
@@ -55,24 +51,10 @@ export async function proxy(request: NextRequest) {
 
   // Run i18n middleware first
   const intlResponse = intlMiddleware(request);
-  if (intlResponse?.status === 307) {
-    return intlResponse;
-  }
+  if (intlResponse?.status === 307) return intlResponse;
 
-  // ─── PLATFORM CONTEXT ──────────────────────────────────
+  // ─── ACADEMY CONTEXT (subdomain) ───────────────────────
   if (subdomain) {
-    // Fetch tenant once — reuse everywhere
-    const { data: tenantData } = await supabase
-      .from("tenants")
-      .select("id, status")
-      .eq("slug", subdomain)
-      .single();
-
-    // Tenant doesn't exist or is not active
-    if (!tenantData || tenantData.status !== "active") {
-      return NextResponse.rewrite(new URL("/404", request.url));
-    }
-
     const rewrittenUrl = new URL(
       `${pathname.replace(
         /^\/([^/]+)/,
@@ -86,20 +68,18 @@ export async function proxy(request: NextRequest) {
       platformProtectedRoutes,
       routing.locales
     );
-
     const isPlatformAuthRoute = matchesRoute(
       pathname,
       platformAuthRoutes,
       routing.locales
     );
-
     const isPlatformNonAuthRoute = matchesRoute(
       pathname,
       platformNonAuthRoutes,
       routing.locales
     );
 
-    // Public routes — pass through freely
+    // Public routes — no auth needed, pass through
     if (
       !isPlatformProtectedRoute &&
       !isPlatformAuthRoute &&
@@ -108,76 +88,52 @@ export async function proxy(request: NextRequest) {
       return NextResponse.rewrite(rewrittenUrl);
     }
 
-    // Need user for all remaining checks
-    const user = (await supabase.auth.getUser()).data.user;
+    // All protected routes need academy state
+    const state = await getAcademyAuthState(supabase, subdomain);
 
-    // Helper — get tenant profile once
-    const getTenantProfile = async () => {
-      if (!user) return null;
-      const { data } = await supabase
-        .from("tenant_profiles")
-        .select("*")
-        .eq("user_id", user.id)
-        .eq("tenant_id", tenantData.id)
-        .single();
-      return data ?? null;
-    };
-
-    // Platform sign-in page
-    // Redirect away if already has profile here
-    if (isPlatformNonAuthRoute) {
-      if (user) {
-        const tenantProfile = await getTenantProfile();
-        if (tenantProfile) {
-          return NextResponse.redirect(new URL("/dashboard", request.url));
-        }
-      }
-      return NextResponse.rewrite(rewrittenUrl);
+    // Tenant doesn't exist or inactive
+    if (state.status === "tenant_not_found") {
+      return NextResponse.rewrite(new URL("/404", request.url));
     }
 
-    // Platform onboarding page
-    // Require auth — redirect away if profile already exists
-    if (isPlatformAuthRoute) {
-      if (!user) {
-        return NextResponse.redirect(new URL("/sign-in", request.url));
-      }
-      const tenantProfile = await getTenantProfile();
-      if (tenantProfile) {
+    // Sign-in page — redirect away if already has profile
+    if (isPlatformNonAuthRoute) {
+      if (state.status === "ready" || state.status === "suspended") {
         return NextResponse.redirect(new URL("/dashboard", request.url));
       }
       return NextResponse.rewrite(rewrittenUrl);
     }
 
-    // Platform protected routes (dashboard, learn, profile)
-    // Require auth + active tenant profile
-    if (isPlatformProtectedRoute) {
-      if (!user) {
+    // Onboarding page — require auth, redirect away if profile exists
+    if (isPlatformAuthRoute) {
+      if (state.status === "not_authenticated") {
         return NextResponse.redirect(new URL("/sign-in", request.url));
       }
-
-      const tenantProfile = await getTenantProfile();
-
-      if (!tenantProfile) {
-        return NextResponse.redirect(new URL("/onboarding", request.url));
+      if (state.status === "ready") {
+        return NextResponse.redirect(new URL("/dashboard", request.url));
       }
-
-      if (
-        tenantProfile.status === "suspended" ||
-        tenantProfile.status === "banned"
-      ) {
-        return NextResponse.redirect(new URL("/suspended", request.url));
-      }
-
       return NextResponse.rewrite(rewrittenUrl);
     }
 
-    // Fallback — rewrite to platform
+    // Protected routes — require auth + profile
+    if (isPlatformProtectedRoute) {
+      if (state.status === "not_authenticated") {
+        return NextResponse.redirect(new URL("/sign-in", request.url));
+      }
+      if (state.status === "needs_onboarding") {
+        return NextResponse.redirect(new URL("/onboarding", request.url));
+      }
+      if (state.status === "suspended") {
+        return NextResponse.redirect(new URL("/suspended", request.url));
+      }
+      return NextResponse.rewrite(rewrittenUrl);
+    }
+
+    // Fallback
     return NextResponse.rewrite(rewrittenUrl);
   }
 
-  // ─── SAAS CONTEXT ──────────────────────────────────────
-  const user = (await supabase.auth.getUser()).data.user;
-
+  // ─── STUDIO CONTEXT (main domain) ──────────────────────
   const isOnboardingProtected = matchesRoute(
     pathname,
     onboardingProtectedRoutes,
@@ -190,47 +146,45 @@ export async function proxy(request: NextRequest) {
   );
   const isNonAuthRoute = matchesRoute(pathname, nonAuthRoutes, routing.locales);
 
-  // Helper — get saas profile
-  const getSaasProfile = async () => {
-    if (!user) return null;
-    const { data } = await supabase
-      .from("saas_profiles")
-      .select("*")
-      .eq("id", user.id)
-      .single();
-    return data ?? null;
-  };
-
-  // Sign-in / sign-up pages
-  // Redirect away if already authenticated
-  if (isNonAuthRoute && user) {
-    const profile = await getSaasProfile();
-    const redirectUrl = profile?.full_name ? "/dashboard" : "/onboarding";
-    return NextResponse.redirect(new URL(redirectUrl, request.url));
+  // Public studio routes — pass through
+  if (!isOnboardingProtected && !isAuthProtected && !isNonAuthRoute) {
+    return intlResponse || response;
   }
 
-  // Dashboard and other saas protected routes
-  // Require auth + completed onboarding
-  if (isOnboardingProtected) {
-    if (!user) {
-      return NextResponse.redirect(new URL("/sign-in", request.url));
-    }
-    const profile = await getSaasProfile();
-    if (!profile?.full_name) {
-      return NextResponse.redirect(new URL("/onboarding", request.url));
-    }
-  }
+  // All protected routes need studio state
+  const studioState = await getStudioAuthState(supabase);
 
-  // Onboarding route
-  // Require auth — redirect away if onboarding already complete
-  if (isAuthProtected) {
-    if (!user) {
-      return NextResponse.redirect(new URL("/sign-in", request.url));
-    }
-    const profile = await getSaasProfile();
-    if (profile?.full_name) {
+  // Sign-in / sign-up — redirect away if authenticated
+  if (isNonAuthRoute) {
+    if (studioState.status === "ready") {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
+    if (studioState.status === "needs_onboarding") {
+      return NextResponse.redirect(new URL("/onboarding", request.url));
+    }
+    return intlResponse || response;
+  }
+
+  // Onboarding — require auth, redirect away if complete
+  if (isAuthProtected) {
+    if (studioState.status === "not_authenticated") {
+      return NextResponse.redirect(new URL("/sign-in", request.url));
+    }
+    if (studioState.status === "ready") {
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
+    return intlResponse || response;
+  }
+
+  // Dashboard + protected routes — require auth + onboarding
+  if (isOnboardingProtected) {
+    if (studioState.status === "not_authenticated") {
+      return NextResponse.redirect(new URL("/sign-in", request.url));
+    }
+    if (studioState.status === "needs_onboarding") {
+      return NextResponse.redirect(new URL("/onboarding", request.url));
+    }
+    return intlResponse || response;
   }
 
   return intlResponse || response;

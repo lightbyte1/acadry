@@ -4,6 +4,7 @@ import { useDashboard } from "@/contexts/dashboard/DashboardContext";
 import { signOut } from "@/lib/server/auth/signOut";
 import { SaaSUserProfile } from "@/types/index.t";
 import clsx from "clsx";
+import { LogOut } from "lucide-react";
 import { useParams } from "next/navigation";
 import React from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
@@ -53,10 +54,11 @@ export default function Profile() {
             </div>
           </div>
           <Button
-            className="w-full border border-red-800 bg-red-900 text-red-400 hover:border-red-700 hover:bg-red-900 hover:text-red-500"
+            className="w-full border border-red-800 bg-red-900 text-red-400 hover:border-red-700 hover:bg-red-900 hover:text-red-600"
             onClick={() => signOut(locale)}
             size="sm"
           >
+            <LogOut />
             Sign out
           </Button>
         </div>

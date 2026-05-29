@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import * as React from "react";
 
-import { NavMain, type NavigationGroup } from "@/components/dashboard/nav-main";
+import { NavMain, type NavigationGroup } from "@/components/tenant/nav-main";
 import {
   Sidebar,
   SidebarContent,
@@ -105,7 +105,7 @@ export function DashboardTenantSidebar(
       dir={locale === "ar" ? "rtl" : "ltr"}
       side={locale === "ar" ? "right" : "left"}
       collapsible="icon"
-      className="overflow-hidden border-b-0 pt-2"
+      className="flex! h-full flex-1! flex-col! justify-between! overflow-hidden border-b-0 pt-2"
       {...props}
     >
       <SidebarHeader>
@@ -139,7 +139,7 @@ export function DashboardTenantSidebar(
       </SidebarHeader>
 
       <SidebarContent
-        className="scroll-container p-0"
+        className="scroll-container min-h-fit grow-0 p-0"
         style={{ overscrollBehavior: "contain" }}
       >
         {groups.map((group) => (

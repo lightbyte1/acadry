@@ -1,7 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { createServerClient } from "@/supabase/server";
+import { cookies } from "next/headers";
 
 const RESEND_COOLDOWN_SECONDS = 60;
 const RESEND_COOKIE_NAME = "otp_next_allowed_at";
@@ -48,6 +48,9 @@ export async function verifyOtp(email: string, token: string) {
     email,
     token: token.trim(),
     type: "email",
+    options: {
+      redirectTo: "/api/auth/callback",
+    },
   });
 
   if (error) {
