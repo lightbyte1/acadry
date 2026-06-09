@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import * as React from "react";
 
-import { NavItem } from "@/components/tenant/nav-main";
+import { NavItem } from "@/components/ui/nav-main";
 import {
   Sidebar,
   SidebarContent,

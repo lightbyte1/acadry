@@ -1,6 +1,6 @@
 "use server";
 
-import { OnboardingFormData } from "@/schemas/onboarding/onboarding.schema";
+import { OnboardingFormData } from "@/schemas/studio/studio-onboarding.schema";
 import { createServerClient } from "@/supabase/server";
 
 export async function onboard(data: OnboardingFormData) {
@@ -22,9 +22,7 @@ export async function onboard(data: OnboardingFormData) {
   }
 
   // Build full_name
-  const fullName = data.last_name
-    ? `${data.first_name} ${data.last_name}`.trim()
-    : data.first_name;
+  const fullName = data.full_name;
   console.log("[onboard] Built fullName:", fullName);
 
   // Upsert saas_profile

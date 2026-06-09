@@ -1,6 +1,6 @@
 "use server";
 
-import type { CreateTenantFormData } from "@/schemas/tenants/create-tenant.schema";
+import type { CreateTenantFormData } from "@/schemas/studio/create-tenant.schema";
 import { createServerClient } from "@/supabase/server";
 import type { Database } from "@/types/supabase.types";
 
@@ -40,7 +40,10 @@ export async function createTenant(orgId: string, data: CreateTenantFormData) {
     });
 
   if (profileError) {
-    return { error: true as const, message: "Failed to create platform profile" };
+    return {
+      error: true as const,
+      message: "Failed to create platform profile",
+    };
   }
 
   return { error: false as const, data: tenant as TenantRow };

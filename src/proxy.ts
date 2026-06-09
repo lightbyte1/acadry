@@ -90,6 +90,7 @@ export async function proxy(request: NextRequest) {
 
     // All protected routes need academy state
     const state = await getAcademyAuthState(supabase, subdomain);
+    console.log(state, subdomain);
 
     // Tenant doesn't exist or inactive
     if (state.status === "tenant_not_found") {

@@ -17,12 +17,12 @@ import { Label } from "@/components/ui/label";
 import {
   FormContextProvider,
   useFormContext,
-} from "@/components/auth/FormContext";
+} from "@/components/shared/auth/FormContext";
 import { onboard } from "@/lib/server/auth/onboard";
 import {
   OnboardingFormData,
   useOnboardingSchema,
-} from "@/schemas/onboarding/onboarding.schema";
+} from "@/schemas/studio/studio-onboarding.schema";
 import clsx from "clsx";
 import { redirect } from "next/navigation";
 
@@ -88,44 +88,22 @@ function OnboardingForm() {
         <div className="flex flex-col items-center gap-6 md:flex-row md:gap-2">
           <div className="flex w-full flex-col space-y-2">
             <Label
-              htmlFor="first_name"
-              className={clsx({ "text-destructive": !!errors.first_name })}
+              htmlFor="full_name"
+              className={clsx({ "text-destructive": !!errors.full_name })}
             >
-              {translations("fields.first_name.label")}
+              {translations("fields.full_name.label")}
             </Label>
             <Input
-              id="first_name"
-              placeholder={translations("fields.first_name.placeholder")}
-              aria-invalid={!!errors.first_name}
-              {...register("first_name")}
+              id="full_name"
+              placeholder={translations("fields.full_name.placeholder")}
+              aria-invalid={!!errors.full_name}
+              {...register("full_name")}
             />
-            {errors.first_name && (
+            {errors.full_name && (
               <AnimatedErrorMessage>
-                {typeof errors.first_name.message === "string"
-                  ? errors.first_name.message
-                  : translations("fields.first_name.requiredMessage")}
-              </AnimatedErrorMessage>
-            )}
-          </div>
-
-          <div className="flex w-full flex-col space-y-2">
-            <Label
-              htmlFor="last_name"
-              className={clsx({ "text-destructive": !!errors.last_name })}
-            >
-              {translations("fields.last_name.label")}
-            </Label>
-            <Input
-              id="last_name"
-              placeholder={translations("fields.last_name.placeholder")}
-              aria-invalid={!!errors.last_name}
-              {...register("last_name")}
-            />
-            {errors.last_name && (
-              <AnimatedErrorMessage>
-                {typeof errors.last_name.message === "string"
-                  ? errors.last_name.message
-                  : translations("fields.last_name.requiredMessage")}
+                {typeof errors.full_name.message === "string"
+                  ? errors.full_name.message
+                  : translations("fields.full_name.requiredMessage")}
               </AnimatedErrorMessage>
             )}
           </div>
@@ -151,8 +129,7 @@ export default function OnboardingStep() {
   const form = useForm<OnboardingFormData>({
     resolver: zodResolver(useOnboardingSchema()),
     defaultValues: {
-      first_name: "",
-      last_name: "",
+      full_name: "",
       organization_name: "",
     },
   });

@@ -1,5 +1,5 @@
 import DarkModeToggle from "@/components/shared/DarkModeToggle";
-import DashboardNotificationsButton from "@/components/tenant/DashboardNotificationsButton";
+import DashboardNotificationsButton from "@/components/shared/DashboardNotificationsButton";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export default function TenantHeader() {

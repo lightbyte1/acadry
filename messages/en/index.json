@@ -37,17 +37,11 @@
         "placeholder": "Avatar URL (optional)",
         "invalidMessage": "Please enter a valid URL"
       },
-      "first_name": {
-        "label": "First Name",
-        "placeholder": "e.g \"Mohammed\"",
-        "requiredMessage": "First name is required",
-        "minMessage": "First name must be at least 2 characters"
-      },
-      "last_name": {
-        "label": "Last Name",
-        "placeholder": "e.g \"Ahmed\"",
-        "requiredMessage": "Last name is required",
-        "minMessage": "Last name must be at least 2 characters"
+      "full_name": {
+        "label": "Full Name",
+        "placeholder": "e.g \"Mohammed Ahmed\"",
+        "requiredMessage": "This feild is required",
+        "minMessage": "Full name must be at least 2 characters"
       },
       "organization_name": {
         "label": "Organization Name",
