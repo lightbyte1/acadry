@@ -2,11 +2,9 @@
 
 import {
   BookOpen,
-  ChevronsUpDown,
   ClipboardList,
   HelpCircle,
   Home,
-  LogOut,
   MessageSquare,
   Settings,
   Video,
@@ -23,102 +21,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-  SidebarSeparator,
 } from "@/components/ui/sidebar";
-import { useAcademy } from "@/contexts/academy/AcademyContext";
-import { signOut } from "@/lib/server/auth/signOut";
+import { SidebarUserNav } from "@/components/shared/Profile";
 import { useLocale } from "next-intl";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-
-import { AvatarImageCircle } from "@/components/shared/Profile";
-import { Button } from "@/components/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-
-function SidebarUserNav() {
-  const params = useParams();
-  const locale = typeof params.locale === "string" ? params.locale : undefined;
-  const { user, profile } = useAcademy();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!profile || !user) return null;
-
-  if (!mounted) {
-    return (
-      <SidebarMenuButton size="lg" disabled>
-        <AvatarImageCircle profile={profile} />
-        <div className="grid flex-1 text-left text-sm leading-tight">
-          <span className="truncate font-semibold">
-            {profile.full_name || "User"}
-          </span>
-        </div>
-      </SidebarMenuButton>
-    );
-  }
-
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <SidebarMenuButton size="lg">
-          <AvatarImageCircle profile={profile} />
-          <div className="grid flex-1 text-left text-sm leading-tight">
-            <span className="truncate font-medium">
-              {profile.full_name || "User"}
-            </span>
-          </div>
-          <ChevronsUpDown />
-        </SidebarMenuButton>
-      </PopoverTrigger>
-      <PopoverContent side="top" align="start" className="w-64">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-start gap-3">
-            <AvatarImageCircle profile={profile} size="md" />
-            <div className="flex flex-col gap-1">
-              <span className="pt-0! text-sm font-medium">
-                {profile.full_name || "User"}
-              </span>
-              <small className="text-muted-foreground pt-0! text-xs">
-                {user.email}
-              </small>
-            </div>
-          </div>
-          <SidebarSeparator />
-          <Link
-            href="/dashboard/settings"
-            className="hover:bg-accent flex items-center gap-2 rounded-md px-2 py-1.5 text-sm"
-          >
-            <Settings className="size-4" />
-            Settings
-          </Link>
-          <Link
-            href="/dashboard/help"
-            className="hover:bg-accent flex items-center gap-2 rounded-md px-2 py-1.5 text-sm"
-          >
-            <HelpCircle className="size-4" />
-            Help
-          </Link>
-          <SidebarSeparator />
-          <Button
-            className="w-full border border-red-800 bg-red-900 text-red-400 hover:border-red-700 hover:bg-red-900 hover:text-red-600"
-            onClick={() => signOut(locale)}
-            size="sm"
-          >
-            <LogOut />
-            Sign out
-          </Button>
-        </div>
-      </PopoverContent>
-    </Popover>
-  );
-}
 
 export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
   const locale = useLocale();
