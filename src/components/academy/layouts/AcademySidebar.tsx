@@ -62,22 +62,6 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
           },
         ],
       },
-      {
-        title: "Settings",
-        homeUrl: "/dashboard/settings",
-        items: [
-          {
-            title: "Settings",
-            icon: Settings,
-            url: "/dashboard/settings",
-          },
-          {
-            title: "Help",
-            icon: HelpCircle,
-            url: "/dashboard/help",
-          },
-        ],
-      },
     ],
     []
   );
