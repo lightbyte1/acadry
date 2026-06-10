@@ -54,8 +54,23 @@
         "placeholder": "اسم المؤسسة",
         "requiredMessage": "اسم المؤسسة مطلوب",
         "minMessage": "يجب أن يكون اسم المؤسسة على الأقل حرفين"
+      },
+      "full_name": {
+        "label": "الاسم الكامل",
+        "placeholder": "الاسم الكامل",
+        "requiredMessage": "الاسم الكامل مطلوب",
+        "minMessage": "يجب أن يكون الاسم الكامل على الأقل حرفين"
       }
     },
+    "nameStep": {
+      "title": "ما اسمك؟",
+      "description": "أدخل اسمك الكامل لتخصيص تجربتك."
+    },
+    "avatarStep": {
+      "title": "أضف صورة شخصية",
+      "description": "قم بتحميل صورة شخصية لتخصيص تجربتك."
+    },
+    "back": "رجوع",
     "submitButton": "متابعة",
     "optional": "اختياري",
     "copyright": "© {year} Acadiom. جميع الحقوق محفوظة."

@@ -50,6 +50,15 @@
         "minMessage": "Organization name must be at least 2 characters"
       }
     },
+    "nameStep": {
+      "title": "Complete Your Profile",
+      "description": "Add your name and picture to personalize your experience."
+    },
+    "avatarStep": {
+      "title": "Add a profile picture",
+      "description": "Upload a profile picture to personalize your experience."
+    },
+    "back": "Back",
     "submitButton": "Continue",
     "optional": "optional",
     "copyright": "© {year} Acadry. All rights reserved."

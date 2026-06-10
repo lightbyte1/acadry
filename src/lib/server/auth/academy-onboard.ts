@@ -1,10 +1,12 @@
 "use server";
 
 import { createServerClient } from "@/supabase/server";
+import { uploadAvatar } from "@/lib/server/storage.server";
 
 export async function academyOnboard(
   fullName: string,
-  academySlug: string
+  academySlug: string,
+  avatarBase64?: string
 ) {
   if (!fullName || !academySlug) {
     return { error: true, message: "Missing required fields" };
@@ -31,12 +33,22 @@ export async function academyOnboard(
     return { error: true, message: "Academy not found" };
   }
 
+  let avatarUrl: string | null = null;
+  if (avatarBase64) {
+    try {
+      avatarUrl = await uploadAvatar(user.id, tenant.id, avatarBase64);
+    } catch {
+      return { error: true, message: "Failed to upload avatar" };
+    }
+  }
+
   const { error: profileError } = await supabase
     .from("tenant_profiles")
     .insert({
       user_id: user.id,
       tenant_id: tenant.id,
       full_name: fullName,
+      avatar_url: avatarUrl,
       role: "member",
       status: "active",
     });

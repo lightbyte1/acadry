@@ -11,8 +11,6 @@ export type SaasProfileUpdate = {
 export type TenantProfileUpdate = {
   full_name?: string;
   avatar_url?: string | null;
-  bio?: string | null;
-  username?: string | null;
 };
 
 // ─── SAAS PROFILES ───────────────────────────────────────

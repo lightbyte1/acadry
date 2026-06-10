@@ -1,21 +1,21 @@
 "use client";
 
-import React, { useRef, useState, useCallback, useEffect } from "react";
-import { Upload, X, RotateCw, Loader2, Pencil, Trash } from "lucide-react";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
   DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { Slider } from "@/components/ui/slider";
-import { cn } from "@/lib/utils";
-import Cropper from "react-easy-crop";
 import { getCroppedImg } from "@/lib/cropImage";
+import { cn } from "@/lib/utils";
+import { Loader2, Pencil, RotateCw, Upload, X } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import Cropper from "react-easy-crop";
 
 type ImageArea = { x: number; y: number; width: number; height: number };
 
@@ -168,52 +168,53 @@ export default function AvatarUploader({
 
   return (
     <>
-      <div className={cn("flex items-center gap-4", className)}>
+      <div className={cn("flex flex-col items-center gap-4", className)}>
         <div
-          className={cn(
-            "relative group cursor-pointer",
-            isDragging && "opacity-70"
-          )}
+          className={cn("relative", isDragging && "opacity-70")}
           onDrop={handleDrop}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
+          // keep onClick for whole div so clicking any part will open file picker
           onClick={handleClick}
         >
-          <Avatar className="size-32 border-2 border-border">
-            {preview ? (
-              <>
-                <AvatarImage src={preview} alt="Avatar preview" />
-                <AvatarFallback>{getInitials()}</AvatarFallback>
-              </>
-            ) : (
-              <AvatarFallback className="bg-muted">
-                <Upload className="size-8 text-muted-foreground" />
-              </AvatarFallback>
-            )}
-          </Avatar>
-          {/* {preview && (
+          <div className="group relative overflow-hidden rounded-full">
+            <Avatar className="border-border z-0 size-32 cursor-pointer border-2">
+              {preview ? (
+                <>
+                  <AvatarImage src={preview} alt="Avatar preview" />
+                  <AvatarFallback>{getInitials()}</AvatarFallback>
+                </>
+              ) : (
+                <AvatarFallback className="bg-muted">
+                  <Upload className="text-muted-foreground size-8" />
+                </AvatarFallback>
+              )}
+            </Avatar>
+            {/* Pencil button: hover only when group (avatar) is hovered */}
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
+              <Pencil className="size-6 text-white" />
+            </div>
+          </div>
+          {preview && (
             <Button
               type="button"
               variant="destructive"
               size="icon"
-              className="absolute -top-2 -right-2 size-6 rounded-full"
+              className="absolute top-1 right-1 z-20 size-6 rounded-full"
               onClick={handleRemove}
             >
               <X className="size-3" />
             </Button>
-          )} */}
-          <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 rounded-full transition-opacity">
-            <Pencil className="size-6 text-white" />
-          </div>
+          )}
         </div>
 
-        <div className="flex flex-col justify-center items-center">
-          <div className="flex gap-2 items-center">
+        <div className="flex flex-col items-center justify-center">
+          <div className="flex items-center gap-2">
             <Button type="button" variant="ghost" onClick={handleClick}>
               <Upload className="size-4" />
               {preview ? "Change Avatar" : "Upload Avatar"}
             </Button>
-            <Button
+            {/* <Button
               type="button"
               variant="destructive"
               onClick={handleRemove}
@@ -221,11 +222,11 @@ export default function AvatarUploader({
             >
               <Trash className="size-4" />
               Remove Avatar
-            </Button>
+            </Button> */}
           </div>
-          <p className="text-xs text-muted-foreground text-start self-start mt-2">
+          {/* <p className="text-muted-foreground mt-2 self-start text-start text-xs">
             PNG, JPG up to 5MB
-          </p>
+          </p> */}
         </div>
 
         <input
@@ -242,7 +243,7 @@ export default function AvatarUploader({
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-2xl text-center">
+            <DialogTitle className="text-center text-2xl">
               Crop your image
             </DialogTitle>
             <DialogDescription className="text-center">

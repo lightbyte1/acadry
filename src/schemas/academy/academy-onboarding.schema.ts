@@ -9,6 +9,7 @@ export function useAcademyOnboardingSchema() {
       .string()
       .min(1, translations("fields.full_name.requiredMessage"))
       .min(2, translations("fields.full_name.minMessage")),
+    avatar_url: z.string().optional(),
   });
 }
 
