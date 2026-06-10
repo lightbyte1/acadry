@@ -1,4 +1,5 @@
 import CSRProviders from "@/components/shared/providers/CSRProviders";
+import { Toaster } from "@/components/ui/sonner";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
 import { GeistSans } from "geist/font/sans";
@@ -41,6 +42,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <CSRProviders>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
         </CSRProviders>
+        <Toaster />
       </body>
     </html>
   );

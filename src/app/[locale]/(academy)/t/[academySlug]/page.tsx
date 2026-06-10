@@ -1,4 +1,5 @@
 import { getTenantBySlug } from "@/lib/server/tenants.server";
+import { notFound } from "next/navigation";
 
 export default async function TenantPage({
   params,
@@ -8,7 +9,10 @@ export default async function TenantPage({
   const { academySlug } = await params;
 
   const data = await getTenantBySlug(academySlug);
-  console.log(data);
 
-  return <div>TenantPage {data?.name}</div>;
+  if (!data) {
+    notFound();
+  }
+
+  return <div>TenantPage {data.name}</div>;
 }

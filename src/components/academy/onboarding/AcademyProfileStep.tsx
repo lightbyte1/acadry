@@ -1,7 +1,7 @@
 "use client";
 
-import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
 import { useFormContext } from "@/components/shared/auth/FormContext";
+import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
 import AvatarUploader from "@/components/shared/AvatarUploader";
 import { StepShell } from "@/components/studio/platforms/creation/StepShell";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,7 @@ import { academyOnboard } from "@/lib/server/auth/academy-onboard";
 import { AcademyOnboardingFormData } from "@/schemas/academy/academy-onboarding.schema";
 import { useTranslations } from "next-intl";
 import { redirect, useParams } from "next/navigation";
+import { toast } from "sonner";
 import { useState } from "react";
 
 async function blobUrlToBase64(blobUrl: string): Promise<string> {
@@ -26,7 +27,6 @@ export function AcademyProfileStep() {
   const t = useTranslations("onboarding");
   const { academySlug } = useParams<{ academySlug: string }>();
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -39,7 +39,6 @@ export function AcademyProfileStep() {
 
   const onValidSubmit = async (data: AcademyOnboardingFormData) => {
     setIsLoading(true);
-    setError(null);
 
     let avatarBase64: string | undefined;
     if (data.avatar_url && data.avatar_url.startsWith("blob:")) {
@@ -49,7 +48,7 @@ export function AcademyProfileStep() {
     const result = await academyOnboard(data.full_name, academySlug, avatarBase64);
 
     if (result.error) {
-      setError(result.message);
+      toast.error(result.message);
       setIsLoading(false);
     } else {
       redirect("/dashboard");
@@ -87,7 +86,6 @@ export function AcademyProfileStep() {
             </AnimatedErrorMessage>
           )}
         </div>
-        {error && <AnimatedErrorMessage>{error}</AnimatedErrorMessage>}
       </div>
     </StepShell>
   );

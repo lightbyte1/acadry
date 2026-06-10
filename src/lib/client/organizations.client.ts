@@ -12,8 +12,6 @@ export async function fetchUserOrganizations(
     .eq("owner_id", userId)
     .order("name", { ascending: true });
 
-  console.log(data);
-
   if (error || !data) {
     return [];
   }

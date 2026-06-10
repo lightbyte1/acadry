@@ -29,12 +29,8 @@ export default function AcademySignInPage() {
             className="min-w-full"
             steps={steps}
             stepConfigs={stepConfigs}
-            onComplete={() => {
-              console.log("Sign-in process completed!");
-            }}
-            onError={(error) => {
-              console.error("Multistep error:", error);
-            }}
+            onComplete={() => {}}
+            onError={() => {}}
           />
         </SignInFlowProvider>
       </div>

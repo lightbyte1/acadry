@@ -19,6 +19,7 @@ import {
 import type { Database } from "@/types/supabase.types";
 import { useTranslations } from "next-intl";
 import { Controller } from "react-hook-form";
+import { toast } from "sonner";
 import { StepShell } from "./StepShell";
 
 type TenantRow = Database["public"]["Tables"]["tenants"]["Row"];
@@ -37,7 +38,6 @@ export function PlatformSubjectStep({
   const {
     control,
     handleSubmit,
-    setError,
     watch,
     formState: { errors, isSubmitting },
   } = form;
@@ -46,7 +46,7 @@ export function PlatformSubjectStep({
     await handleSubmit(async (data) => {
       const result = await createTenant(orgId, data);
       if (result.error) {
-        setError("root", { message: result.message });
+        toast.error(result.message);
         return;
       }
       onSuccess(result.data);
@@ -92,9 +92,7 @@ export function PlatformSubjectStep({
       {errors.subject?.message && (
         <AnimatedErrorMessage>{errors.subject.message}</AnimatedErrorMessage>
       )}
-      {errors.root?.message && (
-        <AnimatedErrorMessage>{errors.root.message}</AnimatedErrorMessage>
-      )}
+      {errors.root?.message && toast.error(errors.root.message)}
     </StepShell>
   );
 }

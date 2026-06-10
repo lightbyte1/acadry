@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { createClient } from "@/supabase/client";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { toast } from "sonner";
 
 function GoogleIcon() {
   return (
@@ -63,10 +64,10 @@ export default function GoogleOauthButton() {
       });
 
       if (error) {
-        console.error("OAuth sign-in error:", error.message);
+        toast.error(error.message);
       }
-    } catch (error: any) {
-      console.error("Unexpected sign-in error:", error);
+    } catch {
+      toast.error("An unexpected error occurred during sign-in.");
     } finally {
       setIsLoading(false);
     }

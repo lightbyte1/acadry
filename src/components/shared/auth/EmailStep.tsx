@@ -3,8 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import {
-  FieldErrors,
-  SubmitErrorHandler,
   SubmitHandler,
   useForm,
 } from "react-hook-form";
@@ -14,6 +12,7 @@ import Heading from "@/components/shared/Heading";
 import { ActionButton } from "@/components/ui/action-button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { toast } from "sonner";
 
 import {
   FormContextProvider,
@@ -42,22 +41,16 @@ function EmailForm() {
   const onSubmit: SubmitHandler<SignInFormData> = async (data) => {
     const { error } = await signIn(data.email, "saas");
     if (error) {
-      console.error("Failed to sign in:", error);
+      toast.error("Failed to send verification code. Please try again.");
       return;
     }
     setTargetEmail(data.email);
     await nextStep();
   };
 
-  const onError: SubmitErrorHandler<SignInFormData> = (
-    errors: FieldErrors<SignInFormData>
-  ) => {
-    console.log("Form errors:", errors);
-  };
-
   return (
     <form
-      onSubmit={handleSubmit(onSubmit, onError)}
+      onSubmit={handleSubmit(onSubmit)}
       className="flex w-full flex-col space-y-4"
     >
       <div className="flex flex-col">

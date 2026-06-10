@@ -18,8 +18,6 @@ export async function POST(request: Request) {
     const supabase = await createServerClient();
     const { error } = await supabase.auth.signInWithOtp({ email });
 
-    console.log(await supabase.auth.getUser());
-
     if (error) {
       return NextResponse.json(
         { error: true, message: "Failed to send OTP" },

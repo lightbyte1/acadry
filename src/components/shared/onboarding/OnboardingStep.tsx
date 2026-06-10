@@ -3,8 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import {
-  FieldErrors,
-  SubmitErrorHandler,
   SubmitHandler,
   useForm,
 } from "react-hook-form";
@@ -37,9 +35,7 @@ function OnboardingForm() {
   } = form;
 
   const onSubmit: SubmitHandler<OnboardingFormData> = async (data) => {
-    console.log("Onboarding data:", data);
     const result = await onboard(data);
-    console.log(result);
     if (result.error) {
       setError("root", { message: result.message });
     } else {
@@ -47,15 +43,9 @@ function OnboardingForm() {
     }
   };
 
-  const onError: SubmitErrorHandler<OnboardingFormData> = (
-    errors: FieldErrors<OnboardingFormData>
-  ) => {
-    console.log("Form errors:", errors);
-  };
-
   return (
     <form
-      onSubmit={handleSubmit(onSubmit, onError)}
+      onSubmit={handleSubmit(onSubmit)}
       className="flex w-full flex-col space-y-6"
     >
       <div

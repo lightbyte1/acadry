@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 
-import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
 import Heading from "@/components/shared/Heading";
 import { ActionButton } from "@/components/ui/action-button";
 import {
@@ -24,6 +23,7 @@ import { verifyOtp } from "@/lib/server/auth/signIn";
 import { OtpFormData, useOtpSchema } from "@/schemas/shared/auth/otp.schema";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 function OtpForm() {
   const translations = useTranslations("auth");
@@ -31,7 +31,6 @@ function OtpForm() {
   const { targetEmail } = useSignInFlowContext();
   const router = useRouter();
 
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const {
     handleSubmit,
     setValue,
@@ -46,23 +45,17 @@ function OtpForm() {
       const result = await verifyOtp(targetEmail, data.otp);
 
       if (result.error) {
-        setErrorMessage(result.message);
+        toast.error(result.message);
       } else {
-        // Success - redirect to dashboard or home
-        setErrorMessage(null);
-        router.push("/dashboard"); // or wherever you want to redirect after login
+        router.push("/dashboard");
       }
-    } catch (error) {
-      console.log(error);
-      setErrorMessage("An unexpected error occurred. Please try again.");
+    } catch {
+      toast.error("An unexpected error occurred. Please try again.");
     }
   };
 
   const handleOtpChange = (value: string) => {
     setValue("otp", value);
-    if (errorMessage) {
-      setErrorMessage(null);
-    }
   };
 
   return (
@@ -83,19 +76,12 @@ function OtpForm() {
             ))}
           </InputOTPGroup>
         </InputOTP>
-
-        {errorMessage && (
-          <AnimatedErrorMessage className="">
-            {errorMessage}
-          </AnimatedErrorMessage>
-        )}
       </div>
 
       <ActionButton
         className="w-full"
         type="submit"
         action={async () => {
-          console.log("Email:", targetEmail, "|", "OTP:", otpValue);
           return { error: false, message: "OTP verified successfully" };
         }}
         isLoading={isSubmitting}
@@ -146,8 +132,8 @@ export default function OtpStep() {
         : 60000;
       setSecondsLeft(Math.ceil(msLeft / 1000));
       setIsCounting(true);
-    } catch (error) {
-      console.error("Failed to resend OTP:", error);
+    } catch {
+      toast.error("Failed to resend verification code.");
     }
   };
 

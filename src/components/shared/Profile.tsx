@@ -67,11 +67,16 @@ export default function Profile() {
   );
 }
 
-function AvatarImageCircle({
+export interface ProfileAvatar {
+  avatar_url?: string | null;
+  full_name?: string | null;
+}
+
+export function AvatarImageCircle({
   profile,
   size = "sm",
 }: {
-  profile: SaaSUserProfile;
+  profile: ProfileAvatar;
   size?: "sm" | "md" | "lg";
 }) {
   return (
