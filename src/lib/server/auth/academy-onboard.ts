@@ -44,14 +44,17 @@ export async function academyOnboard(
 
   const { error: profileError } = await supabase
     .from("tenant_profiles")
-    .insert({
-      user_id: user.id,
-      tenant_id: tenant.id,
-      full_name: fullName,
-      avatar_url: avatarUrl,
-      role: "member",
-      status: "active",
-    });
+    .upsert(
+      {
+        user_id: user.id,
+        tenant_id: tenant.id,
+        full_name: fullName,
+        avatar_url: avatarUrl,
+        role: "member",
+        status: "active",
+      },
+      { onConflict: "user_id,tenant_id" }
+    );
 
   if (profileError) {
     return { error: true, message: profileError.message };

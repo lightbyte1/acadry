@@ -2,10 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import {
-  SubmitHandler,
-  useForm,
-} from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 
 import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
 import Heading from "@/components/shared/Heading";
@@ -41,7 +38,8 @@ function EmailForm() {
   const onSubmit: SubmitHandler<SignInFormData> = async (data) => {
     const { error } = await signIn(data.email, "saas");
     if (error) {
-      toast.error("Failed to send verification code. Please try again.");
+      toast.error("Failed to send verification code. Please try again later.");
+      console.log(error);
       return;
     }
     setTargetEmail(data.email);

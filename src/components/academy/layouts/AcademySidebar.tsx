@@ -3,14 +3,13 @@
 import {
   BookOpen,
   ClipboardList,
-  HelpCircle,
   Home,
   MessageSquare,
-  Settings,
   Video,
 } from "lucide-react";
 import * as React from "react";
 
+import { SidebarUserNav } from "@/components/shared/Profile";
 import { NavMain, type NavigationGroup } from "@/components/ui/nav-main";
 import {
   Sidebar,
@@ -22,7 +21,6 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { SidebarUserNav } from "@/components/shared/Profile";
 import { useLocale } from "next-intl";
 import Link from "next/link";
 
@@ -80,7 +78,7 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
-                className="data-[slot=sidebar-menu-button]:!p-1.5"
+                className="cursor-pointer data-[slot=sidebar-menu-button]:!p-1.5"
               >
                 <Link href="/dashboard">
                   <svg

@@ -45,7 +45,7 @@ export default function Heading({
       </h1>
       <p
         className={clsx(
-          "lead mt-2",
+          "lead mt-2 leading-6",
           size === "sm" && "text-base",
           size === "md" && "text-lg",
           size === "lg" && "text-xl",

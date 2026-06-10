@@ -1,7 +1,6 @@
 "use client";
 
 import AcademySearchBar from "@/components/academy/layouts/AcademySearchBar";
-import DarkModeToggle from "@/components/shared/DarkModeToggle";
 import ProfileWelcome from "@/components/shared/dashboard/ProfileWelcome";
 import DashboardNotificationsButton from "@/components/shared/DashboardNotificationsButton";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -16,7 +15,6 @@ export default function AcademyHeader() {
       <AcademySearchBar />
 
       <div className="flex items-center gap-2">
-        <DarkModeToggle />
         <DashboardNotificationsButton />
       </div>
     </div>

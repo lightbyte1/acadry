@@ -2,38 +2,42 @@
 
 import { useAcademy } from "@/contexts/academy/AcademyContext";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
+import { Link } from "@/i18n/navigation";
 import { signOut } from "@/lib/server/auth/signOut";
 import clsx from "clsx";
-import { ChevronsUpDown, HelpCircle, LogOut, Settings } from "lucide-react";
-import Link from "next/link";
+import {
+  ChevronsUpDown,
+  HelpCircle,
+  LogOut,
+  Monitor,
+  Moon,
+  Settings,
+  Sun,
+} from "lucide-react";
+import { useTheme } from "next-themes";
 import { useParams } from "next/navigation";
 import React from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Separator } from "../ui/separator";
+import { SidebarMenuButton } from "../ui/sidebar";
+import { Spinner } from "../ui/spinner";
 
 export default function Profile() {
   const params = useParams();
   const locale = typeof params.locale === "string" ? params.locale : undefined;
   const { profile, user } = useDashboard();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!profile || !user) {
-    return null;
-  }
-
-  if (!mounted) {
-    return (
-      <Button variant="ghost" size="icon" disabled>
-        <AvatarImageCircle profile={profile} />
-      </Button>
-    );
-  }
 
   return (
     <Popover>
@@ -55,14 +59,15 @@ export default function Profile() {
               </small>
             </div>
           </div>
-          <Button
-            className="w-full border border-red-800 bg-red-900 text-red-400 hover:border-red-700 hover:bg-red-900 hover:text-red-600"
-            onClick={() => signOut(locale)}
-            size="sm"
-          >
-            <LogOut />
-            Sign out
-          </Button>
+          <SignOutAlert locale={locale}>
+            <Button
+              className="w-full border border-red-800 bg-red-900 text-red-400 hover:border-red-700 hover:bg-red-900 hover:text-red-600"
+              size="sm"
+            >
+              <LogOut />
+              Sign out
+            </Button>
+          </SignOutAlert>
         </div>
       </PopoverContent>
     </Popover>
@@ -90,7 +95,7 @@ export function AvatarImageCircle({
       })}
     >
       <AvatarImage
-        src={profile.avatar_url || undefined}
+        src={profile.avatar_url || ""}
         alt={profile.full_name || "User"}
       />
       <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
@@ -103,48 +108,137 @@ export function AvatarImageCircle({
   );
 }
 
-export function SidebarUserNav() {
-  const params = useParams();
-  const locale = typeof params.locale === "string" ? params.locale : undefined;
-  const { user, profile } = useAcademy();
+function SignOutAlert({
+  children,
+  locale,
+}: {
+  children: React.ReactNode;
+  locale?: string;
+}) {
+  const [signingOut, setSigningOut] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <Dialog open={open} onOpenChange={(next) => !signingOut && setOpen(next)}>
+      <DialogTrigger asChild>{children}</DialogTrigger>
+      <DialogContent className="gap-4" showCloseButton={false}>
+        <DialogHeader>
+          <DialogTitle>Sign out?!</DialogTitle>
+          <DialogDescription>
+            Your courses and progress are saved. You can sign back in anytime.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter className="flex w-full gap-2">
+          <DialogClose asChild>
+            <Button variant="outline" disabled={signingOut} className="flex-1">
+              Cancel
+            </Button>
+          </DialogClose>
+          <Button
+            variant="destructive"
+            disabled={signingOut}
+            onClick={async () => {
+              setSigningOut(true);
+              await signOut(locale);
+              setSigningOut(false);
+              setOpen(false);
+            }}
+            className="flex-1"
+          >
+            {signingOut ? (
+              <>
+                <Spinner className="size-4" /> Signing out..
+              </>
+            ) : (
+              <>
+                <LogOut className="size-4" /> Sign out
+              </>
+            )}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function ThemeToggleRow() {
+  const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
 
-  if (!profile || !user) return null;
-
   if (!mounted) {
     return (
-      <Button
-        variant="ghost"
-        size="lg"
-        className="w-full justify-start gap-2"
-        disabled
-      >
-        <AvatarImageCircle profile={profile} />
-        <span className="truncate font-semibold">
-          {profile.full_name || "User"}
-        </span>
-      </Button>
+      <div className="flex items-center justify-between gap-4 pr-0 pb-2 pl-2">
+        <span className="text-sm font-medium">Toggle Theme</span>
+        <div className="flex gap-1">
+          {[Monitor, Sun, Moon].map((Icon, i) => (
+            <Button
+              key={i}
+              variant="ghost"
+              size="icon"
+              className="size-8"
+              disabled
+            >
+              <Icon className="size-4" />
+            </Button>
+          ))}
+        </div>
+      </div>
     );
   }
+
+  const modes = [
+    { value: "system", icon: Monitor, label: "System" },
+    { value: "light", icon: Sun, label: "Light" },
+    { value: "dark", icon: Moon, label: "Dark" },
+  ] as const;
+
+  return (
+    <div className="flex items-center justify-between gap-4 pr-0 pb-2 pl-2">
+      <span className="text-sm font-medium">Toggle Theme</span>
+      <div className="flex">
+        {modes.map((mode) => {
+          const isActive = theme === mode.value;
+          const Icon = mode.icon;
+          return (
+            <Button
+              key={mode.value}
+              variant="ghost"
+              size="icon"
+              className={clsx(
+                "size-8",
+                isActive && "bg-accent text-accent-foreground"
+              )}
+              onClick={() => setTheme(mode.value)}
+            >
+              <Icon className="size-4" />
+            </Button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function SidebarUserNav() {
+  const params = useParams();
+  const locale = typeof params.locale === "string" ? params.locale : undefined;
+  const { user, profile } = useAcademy();
+  console.log(user, profile);
 
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          className="w-full justify-start gap-2 px-2!"
-          size="lg"
-        >
+        <SidebarMenuButton size="lg" className="cursor-pointer">
           <AvatarImageCircle profile={profile} />
           <span className="truncate font-medium">
             {profile.full_name || "User"}
           </span>
           <ChevronsUpDown className="text-muted-foreground ml-auto size-4 shrink-0" />
-        </Button>
+        </SidebarMenuButton>
       </PopoverTrigger>
       <PopoverContent className="w-60 p-0" align="start" side="top">
         <div className="w-full p-2">
@@ -173,15 +267,17 @@ export function SidebarUserNav() {
         </div>
         <Separator />
         <div className="w-full px-2 py-3">
-          <Button
-            variant="ghost"
-            className="flex w-full items-center justify-start gap-2 px-3 py-4 text-sm font-semibold text-red-500 hover:bg-red-600"
-            size="sm"
-            onClick={() => signOut(locale)}
-          >
-            <LogOut className="size-4" />
-            Sign out
-          </Button>
+          <ThemeToggleRow />
+          <SignOutAlert locale={locale}>
+            <Button
+              variant="ghost"
+              className="flex w-full items-center justify-start gap-2 px-3 py-4 text-sm font-semibold text-red-500 hover:bg-red-600"
+              size="sm"
+            >
+              <LogOut className="size-4" />
+              Sign out
+            </Button>
+          </SignOutAlert>
         </div>
       </PopoverContent>
     </Popover>

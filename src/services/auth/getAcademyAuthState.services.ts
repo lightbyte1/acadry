@@ -42,7 +42,7 @@ export async function getAcademyAuthState(
     .eq("tenant_id", tenant.id)
     .single();
 
-  if (!profile) {
+  if (!profile || !profile.full_name) {
     return { status: "needs_onboarding", user, tenant };
   }
 

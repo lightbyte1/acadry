@@ -27,6 +27,13 @@
   --color-border: var(--border);
   --color-success: var(--success);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-default: var(--destructive-default);
+  --color-destructive-600: var(--destructive-600);
+  --color-destructive-500: var(--destructive-500);
+  --color-destructive-400: var(--destructive-400);
+  --color-destructive-300: var(--destructive-300);
+  --color-destructive-200: var(--destructive-200);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -67,7 +74,7 @@
   --accent-foreground: oklch(0.21 0.006 285.885);
   --success: oklch(0.684 0.2073 148.41);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
+  --destructive-foreground: oklch(0.97 0.014 254.604);
   --input: oklch(0.92 0.004 286.32);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.809 0.105 251.813);
@@ -101,6 +108,7 @@
   --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.5412 0.2037 29.65);
+  --destructive-foreground: oklch(0.97 0.014 254.604);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -136,6 +144,12 @@
   --success: oklch(0.684 0.2073 148.41);
   --suspended: oklch(0.797 0.164 82.704);
   --destructive: oklch(0.577 0.245 27.325);
+  --destructive-default: hsl(10.2deg 77.9% 53.9%);
+  --destructive-600: hsl(9.7deg 85.2% 62.9%);
+  --destructive-500: hsl(7.9deg 71.6% 29%);
+  --destructive-400: hsl(6.7deg 60% 20.6%);
+  --destructive-300: hsl(7.5deg 51.3% 15.3%);
+  --destructive-200: hsl(10.9deg 23.4% 9.2%);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -174,7 +188,14 @@
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.5412 0.2037 29.65);
+  --destructive-foreground: oklch(0.97 0.014 254.604);
+  --destructive-default: hsl(10.2deg 77.9% 53.9%);
+  --destructive-600: hsl(9.7deg 85.2% 62.9%);
+  --destructive-500: hsl(7.9deg 71.6% 29%);
+  --destructive-400: hsl(6.7deg 60% 20.6%);
+  --destructive-300: hsl(7.5deg 51.3% 15.3%);
+  --destructive-200: hsl(10.9deg 23.4% 9.2%);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -269,7 +290,7 @@
   }
 
   p {
-    @apply leading-7;
+    @apply leading-6;
   }
 
   blockquote {
