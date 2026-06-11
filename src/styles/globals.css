@@ -144,6 +144,7 @@
   --success: oklch(0.684 0.2073 148.41);
   --suspended: oklch(0.797 0.164 82.704);
   --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.145 0 0);
   --destructive-default: hsl(10.2deg 77.9% 53.9%);
   --destructive-600: hsl(9.7deg 85.2% 62.9%);
   --destructive-500: hsl(7.9deg 71.6% 29%);
