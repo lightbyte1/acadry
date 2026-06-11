@@ -78,7 +78,8 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
-                className="cursor-pointer data-[slot=sidebar-menu-button]:!p-1.5"
+                size="md"
+                className="cursor-pointer"
               >
                 <Link href="/dashboard">
                   <svg
@@ -108,7 +109,7 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
           style={{ overscrollBehavior: "contain" }}
         >
           {groups.map((group) => (
-            <NavMain key={group.title} group={group} />
+            <NavMain key={group.title} group={group} buttonSize="md" />
           ))}
         </SidebarContent>
 

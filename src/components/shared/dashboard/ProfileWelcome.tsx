@@ -39,13 +39,15 @@ function WelcomeContent({
 
   return (
     <div className="flex items-center gap-4">
-      <Avatar className="size-12">
+      <Avatar className="size-8 sm:size-12">
         <AvatarImage src={avatarUrl || undefined} alt={fullName || "User"} />
         <AvatarFallback>{initials}</AvatarFallback>
       </Avatar>
       <div className="flex flex-col">
-        <small className="text-muted-foreground">Welcome back,</small>
-        <span className="text-2xl font-medium">
+        <small className="text-muted-foreground text-xs sm:text-sm">
+          Welcome back,
+        </small>
+        <span className="text-md font-medium sm:text-2xl">
           {fullName ? `${fullName}` : ""}!
         </span>
       </div>

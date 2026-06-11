@@ -59,11 +59,8 @@ export default function Profile() {
               </small>
             </div>
           </div>
-          <SignOutAlert locale={locale}>
-            <Button
-              className="w-full border border-red-800 bg-red-900 text-red-400 hover:border-red-700 hover:bg-red-900 hover:text-red-600"
-              size="sm"
-            >
+          <SignOutAlert locale={locale} context="studio">
+            <Button variant="destructive" className="w-full" size="sm">
               <LogOut />
               Sign out
             </Button>
@@ -111,8 +108,10 @@ export function AvatarImageCircle({
 function SignOutAlert({
   children,
   locale,
+  context,
 }: {
   children: React.ReactNode;
+  context: "studio" | "academy";
   locale?: string;
 }) {
   const [signingOut, setSigningOut] = React.useState(false);
@@ -125,7 +124,9 @@ function SignOutAlert({
         <DialogHeader>
           <DialogTitle>Sign out?!</DialogTitle>
           <DialogDescription>
-            Your courses and progress are saved. You can sign back in anytime.
+            {context === "academy"
+              ? "Your courses and progress are saved. You can sign back in anytime."
+              : "Your projects and settings are saved. You can sign back in anytime."}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="flex w-full gap-2">
@@ -226,13 +227,15 @@ function ThemeToggleRow() {
 export function SidebarUserNav() {
   const params = useParams();
   const locale = typeof params.locale === "string" ? params.locale : undefined;
-  const { user, profile } = useAcademy();
-  console.log(user, profile);
+  const { profile } = useAcademy();
 
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <SidebarMenuButton size="lg" className="cursor-pointer">
+        <SidebarMenuButton
+          size="md"
+          className="cursor-pointer group-data-[collapsible=icon]:!px-[4px]"
+        >
           <AvatarImageCircle profile={profile} />
           <span className="truncate font-medium">
             {profile.full_name || "User"}
@@ -268,12 +271,8 @@ export function SidebarUserNav() {
         <Separator />
         <div className="w-full px-2 py-3">
           <ThemeToggleRow />
-          <SignOutAlert locale={locale}>
-            <Button
-              variant="ghost"
-              className="flex w-full items-center justify-start gap-2 px-3 py-4 text-sm font-semibold text-red-500 hover:bg-red-600"
-              size="sm"
-            >
+          <SignOutAlert locale={locale} context="academy">
+            <Button variant="destructive" size="sm" className="min-w-full">
               <LogOut className="size-4" />
               Sign out
             </Button>

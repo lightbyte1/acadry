@@ -113,7 +113,7 @@ export function DashboardTenantSidebar(
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              className="data-[slot=sidebar-menu-button]:!p-1.5"
+              size="md"
             >
               <Link href="/dashboard">
                 <svg

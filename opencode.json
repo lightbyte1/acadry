@@ -3,7 +3,12 @@
   "mcp": {
     "supabase": {
       "type": "remote",
-      "url": "https://mcp.supabase.com/mcp?project_ref=orwzxpyoswtighlgdsye",
+      "url": "https://mcp.supabase.com/mcp?                 project_ref=orwzxpyoswtighlgdsye",
+      "enabled": true
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["bash", "/tmp/opencode/playwright-mcp.sh"],
       "enabled": true
     }
   }

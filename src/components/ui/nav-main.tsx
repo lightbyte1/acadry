@@ -96,9 +96,11 @@ function SubItems({
 export function NavItem({
   item,
   className,
+  size = "default",
 }: {
   item: NavigationItem;
   className?: string;
+  size?: "default" | "sm" | "md" | "lg";
 }) {
   const pathname = usePathname();
   const active = isActive(pathname, item.url);
@@ -123,7 +125,7 @@ export function NavItem({
   if (item.submenuMode === "always") {
     return (
       <SidebarMenuItem>
-        <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
+        <SidebarMenuButton asChild tooltip={item.title} isActive={active} size={size}>
           <Link href={item.url} className={cn("", className)}>
             {content}
           </Link>
@@ -141,6 +143,7 @@ export function NavItem({
             <SidebarMenuButton
               tooltip={item.title}
               isActive={active}
+              size={size}
               className={cn("", className)}
             >
               {content}
@@ -156,17 +159,23 @@ export function NavItem({
   }
 
   return (
-    <SidebarMenuItem>
-      <SidebarMenuButton asChild tooltip={item.title} isActive={active}>
-        <Link href={item.url} className={cn("", className)}>
-          {content}
-        </Link>
-      </SidebarMenuButton>
-    </SidebarMenuItem>
-  );
-}
+      <SidebarMenuItem>
+        <SidebarMenuButton asChild tooltip={item.title} isActive={active} size={size}>
+          <Link href={item.url} className={cn("", className)}>
+            {content}
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    );
+  }
 
-export function NavMain({ group }: { group: NavigationGroup }) {
+export function NavMain({
+  group,
+  buttonSize = "default",
+}: {
+  group: NavigationGroup;
+  buttonSize?: "default" | "sm" | "md" | "lg";
+}) {
   const { state, isMobile } = useSidebar();
   const isCollapsed = state === "collapsed" && !isMobile;
   const pathname = usePathname();
@@ -176,7 +185,7 @@ export function NavMain({ group }: { group: NavigationGroup }) {
       <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
       <SidebarMenu>
         {group.items.map((item) => (
-          <NavItem key={item.url} item={item} />
+          <NavItem key={item.url} item={item} size={buttonSize} />
         ))}
       </SidebarMenu>
     </SidebarGroup>
