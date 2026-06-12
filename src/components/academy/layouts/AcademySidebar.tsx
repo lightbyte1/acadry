@@ -30,7 +30,7 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
   const groups: NavigationGroup[] = React.useMemo(
     () => [
       {
-        title: "Main",
+        title: "Main Menu",
         homeUrl: "/dashboard",
         items: [
           {
@@ -76,11 +76,7 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                size="md"
-                className="cursor-pointer"
-              >
+              <SidebarMenuButton asChild size="md" className="cursor-pointer">
                 <Link href="/dashboard">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

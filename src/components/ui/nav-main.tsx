@@ -19,9 +19,9 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { usePathname } from "@/i18n/navigation";
 import { Skeleton } from "../ui/skeleton";
 
 export type NavigationSubItem = {
@@ -125,7 +125,12 @@ export function NavItem({
   if (item.submenuMode === "always") {
     return (
       <SidebarMenuItem>
-        <SidebarMenuButton asChild tooltip={item.title} isActive={active} size={size}>
+        <SidebarMenuButton
+          asChild
+          tooltip={item.title}
+          isActive={active}
+          size={size}
+        >
           <Link href={item.url} className={cn("", className)}>
             {content}
           </Link>
@@ -159,15 +164,20 @@ export function NavItem({
   }
 
   return (
-      <SidebarMenuItem>
-        <SidebarMenuButton asChild tooltip={item.title} isActive={active} size={size}>
-          <Link href={item.url} className={cn("", className)}>
-            {content}
-          </Link>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    );
-  }
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        asChild
+        tooltip={item.title}
+        isActive={active}
+        size={size}
+      >
+        <Link href={item.url} className={cn("", className)}>
+          {content}
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  );
+}
 
 export function NavMain({
   group,
@@ -182,7 +192,7 @@ export function NavMain({
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
+      <SidebarGroupLabel className="uppercase">{group.title}</SidebarGroupLabel>
       <SidebarMenu>
         {group.items.map((item) => (
           <NavItem key={item.url} item={item} size={buttonSize} />

@@ -332,7 +332,7 @@
 
   /* Link styles */
   a {
-    @apply hover:text-primary font-medium underline-offset-4;
+    @apply hover:text-primary font-medium underline-offset-4 transition;
   }
 
   .nav-link {

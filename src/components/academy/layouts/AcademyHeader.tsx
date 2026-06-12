@@ -1,7 +1,6 @@
 "use client";
 
 import ProfileWelcome from "@/components/shared/dashboard/ProfileWelcome";
-import DashboardNotificationsButton from "@/components/shared/DashboardNotificationsButton";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export default function AcademyHeader() {
@@ -14,7 +13,7 @@ export default function AcademyHeader() {
       {/* <AcademySearchBar /> */}
 
       <div className="flex items-center gap-2">
-        <DashboardNotificationsButton />
+        {/* <DashboardNotificationsButton /> */}
       </div>
     </div>
   );

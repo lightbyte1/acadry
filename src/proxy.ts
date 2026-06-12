@@ -89,7 +89,17 @@ export async function proxy(request: NextRequest) {
     }
 
     // All protected routes need academy state
-    const state = await getAcademyAuthState(supabase, subdomain);
+    let state: Awaited<ReturnType<typeof getAcademyAuthState>>;
+    try {
+      state = await getAcademyAuthState(supabase, subdomain);
+    } catch {
+      return NextResponse.rewrite(new URL("/connection-error", request.url));
+    }
+
+    if (state.status === "connection_error") {
+      return NextResponse.rewrite(new URL("/connection-error", request.url));
+    }
+
     // Tenant doesn't exist or inactive
     if (state.status === "tenant_not_found") {
       return NextResponse.rewrite(new URL("/404", request.url));
@@ -151,7 +161,16 @@ export async function proxy(request: NextRequest) {
   }
 
   // All protected routes need studio state
-  const studioState = await getStudioAuthState(supabase);
+  let studioState: Awaited<ReturnType<typeof getStudioAuthState>>;
+  try {
+    studioState = await getStudioAuthState(supabase);
+  } catch {
+    return NextResponse.rewrite(new URL("/connection-error", request.url));
+  }
+
+  if (studioState.status === "connection_error") {
+    return NextResponse.rewrite(new URL("/connection-error", request.url));
+  }
 
   // Sign-in / sign-up — redirect away if authenticated
   if (isNonAuthRoute) {

@@ -1,4 +1,5 @@
 import AcademyLayout from "@/components/academy/layouts/AcademyLayout";
+import { ConnectionError } from "@/components/shared/ConnectionError";
 import AcademyProvider from "@/contexts/academy/AcademyContext";
 import { createServerClient } from "@/supabase/server";
 import { getAcademyAuthState } from "@/services/auth/getAcademyAuthState.services";
@@ -14,7 +15,16 @@ export default async function AcademyRootLayout({
 }) {
   const { academySlug } = await params;
   const supabase = await createServerClient();
-  const state = await getAcademyAuthState(supabase, academySlug);
+  let state: Awaited<ReturnType<typeof getAcademyAuthState>>;
+  try {
+    state = await getAcademyAuthState(supabase, academySlug);
+  } catch {
+    return <AcademyLayout><ConnectionError /></AcademyLayout>;
+  }
+
+  if (state.status === "connection_error") {
+    return <AcademyLayout><ConnectionError /></AcademyLayout>;
+  }
 
   switch (state.status) {
     case "tenant_not_found":
