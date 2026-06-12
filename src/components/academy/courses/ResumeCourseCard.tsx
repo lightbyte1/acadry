@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
+import { formatDate } from "@/lib/date";
 
 interface Course {
   id: string;
@@ -12,6 +13,8 @@ interface Course {
   completed: number;
   category: string;
   nextLesson: string;
+  createdAt: string;
+  lastUpdatedAt: string;
 }
 
 interface ResumeCourseCardProps {
@@ -81,13 +84,17 @@ export default function ResumeCourseCard({
         hoverable
       >
         <div
-          className={`${THUMBNAIL_GRADIENT} h-[104px] w-48 shrink-0 rounded-xl`}
-        />
-
-        <CardContent className="ml-2 flex min-w-0 flex-1 flex-col gap-4 p-0">
-          <Badge variant="secondary" className="w-fit">
+          className={`${THUMBNAIL_GRADIENT} relative flex h-[104px] w-48 shrink-0 items-start justify-between rounded-xl p-2`}
+        >
+          <Badge variant="secondary" className="bg-background/80 text-foreground text-xs backdrop-blur-sm">
             {course.category}
           </Badge>
+        </div>
+
+        <CardContent className="ml-2 flex min-w-0 flex-1 flex-col gap-2 p-0">
+          <p className="text-muted-foreground text-xs">
+            Updated {formatDate(course.lastUpdatedAt)} · Created {formatDate(course.createdAt)}
+          </p>
           <div>
             <p className="text-base font-semibold">{course.title}</p>
             <p className="text-muted-foreground text-sm">
@@ -117,12 +124,16 @@ export default function ResumeCourseCard({
       href={`/dashboard/courses/${course.id}`}
       hoverable
     >
-      <div className={`${THUMBNAIL_GRADIENT} h-44 w-full`} />
-
-      <CardContent className="flex flex-1 flex-col gap-3 p-4">
-        <Badge variant="secondary" className="w-fit">
+      <div className={`${THUMBNAIL_GRADIENT} relative flex h-44 w-full items-start justify-between p-3`}>
+        <Badge variant="secondary" className="bg-background/80 text-foreground text-xs backdrop-blur-sm">
           {course.category}
         </Badge>
+      </div>
+
+      <CardContent className="flex flex-1 flex-col gap-2 p-4">
+        <p className="text-muted-foreground text-xs">
+          Updated {formatDate(course.lastUpdatedAt)} · Created {formatDate(course.createdAt)}
+        </p>
         <div>
           <p className="font-semibold">{course.title}</p>
           <p className="text-muted-foreground mt-0.5 text-sm">

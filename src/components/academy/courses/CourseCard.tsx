@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
+import { formatDate } from "@/lib/date";
 
 interface CourseData {
   id: string;
@@ -14,6 +15,8 @@ interface CourseData {
   completed: number;
   category: string;
   nextLesson: string;
+  createdAt: string;
+  lastUpdatedAt: string;
 }
 
 const THUMBNAIL_GRADIENT =
@@ -64,6 +67,10 @@ export default function CourseCard({
         </div>
 
         <CardContent className="flex flex-1 flex-col gap-3 p-4">
+          <p className="text-muted-foreground text-xs">
+            Updated {formatDate(course.lastUpdatedAt)} · Created {formatDate(course.createdAt)}
+          </p>
+
           <div>
             <p className="leading-tight font-semibold">{course.title}</p>
             <p className="text-muted-foreground mt-1 line-clamp-2 text-sm leading-5">
