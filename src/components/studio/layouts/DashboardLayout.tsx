@@ -25,7 +25,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <SidebarComponent />
         <div className="rounded-0 bg-background z-10 flex min-h-0 min-w-0 flex-1 flex-col shadow-sm md:rounded-xl">
           <DashboardHeader />
-          <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+          <div className="min-h-0 flex-1 overflow-y-auto" style={{ scrollbarGutter: "stable" }}>{children}</div>
         </div>
       </SidebarProvider>
     </main>

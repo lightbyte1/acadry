@@ -12,8 +12,11 @@ export default function AcademyLayout({ children }: { children: ReactNode }) {
         iconWidth="3.5rem"
       >
         <AcademySidebar />
-        <div className="rounded-0 bg-background z-10 flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto shadow-sm md:rounded-xl">
-          <div className="container mx-auto grid auto-rows-auto grid-cols-1 gap-6 py-4 sm:p-8 sm:px-12 xl:grid-cols-[1fr_280px]">
+        <div
+          className="rounded-0 bg-background z-10 flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto shadow-sm md:rounded-xl"
+          style={{ scrollbarGutter: "stable" }}
+        >
+          <div className="container mx-auto grid auto-rows-auto gap-6 py-4 sm:p-8 sm:px-12">
             <div className="col-span-full py-4">
               <AcademyHeader />
             </div>
