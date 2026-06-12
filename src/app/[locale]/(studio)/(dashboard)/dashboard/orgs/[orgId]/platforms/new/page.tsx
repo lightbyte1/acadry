@@ -25,9 +25,10 @@ export default function PlatformCreationPage() {
   const [createdTenant, setCreatedTenant] = useState<TenantRow | null>(null);
 
   const form = useForm<CreateTenantFormData>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schema) as any,
     mode: "onChange",
-    defaultValues: { name: "", slug: "", subject: "" },
+    defaultValues: { name: "", slug: "" },
+    // subject intentionally omitted — starts empty, validated on submit
   });
 
   const steps = [
