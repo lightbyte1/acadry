@@ -2,7 +2,7 @@ import AcademyResumeCoursesShow from "@/components/academy/courses/AcademyResume
 
 export default function AcademyDashboard() {
   return (
-    <div className="">
+    <div className="grid grid-cols-[1fr_360px]">
       <AcademyResumeCoursesShow />
     </div>
   );

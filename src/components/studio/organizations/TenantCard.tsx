@@ -28,11 +28,7 @@ export default function TenantCard({
     : status;
 
   return (
-    <Card
-      hoverable
-      href={`/dashboard/orgs/${organization_id}/platforms/${id}`}
-      className="col-span-1 min-w-full gap-2! px-6 transition-shadow"
-    >
+    <Card className="col-span-1 min-w-full gap-2! px-6 transition-shadow">
       <CardHeader>
         <div className="flex w-full items-center justify-between">
           <div className="flex w-full items-center gap-4">

@@ -26,7 +26,7 @@ function SkeletonCard({ delay }: { delay: number }) {
 
 export default function CoursesSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(280px,400px))] gap-4">
       {Array.from({ length: count }, (_, i) => (
         <SkeletonCard key={i} delay={i * 0.04} />
       ))}

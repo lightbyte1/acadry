@@ -92,11 +92,7 @@ export default function PlanUpgrade() {
               ease: [0.2, 0.1, 0.2, 1], // smooth cubic-bezier similar to ChatGPT
             }}
           >
-            <Card
-              className="mx-2 mb-2 p-3! rounded-lg min-w-[220px] overflow-x-hidden bg-sidebar-accent/50 border-sidebar-border"
-              hoverable
-              href="/upgrade"
-            >
+            <Card className="mx-2 mb-2 p-3! rounded-lg min-w-[220px] overflow-x-hidden bg-sidebar-accent/50 border-sidebar-border">
               <div className="flex flex-col gap-4">
                 <div className="flex items-start gap-3 group transition-colors">
                   <div className="rounded-md bg-accent p-1.5 transition-colors">
@@ -111,9 +107,11 @@ export default function PlanUpgrade() {
                     </div>
                   </div>
                 </div>
-                <Button size="sm" variant="default" className="w-full">
-                  Upgrade
-                </Button>
+                <Link href="/upgrade">
+                  <Button size="sm" variant="default" className="w-full">
+                    Upgrade
+                  </Button>
+                </Link>
               </div>
             </Card>
           </motion.div>

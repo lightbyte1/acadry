@@ -1,26 +1,19 @@
 "use client";
 
 import { MOCK_COURSES } from "@/components/academy/courses/AcademyResumeCoursesShow";
-import CourseCard from "@/components/academy/courses/CourseCard";
-import PublicCourseCard from "@/components/academy/courses/PublicCourseCard";
+import CourseSection from "@/components/academy/courses/CourseSection";
+import CoursesFilters, {
+  SortKey,
+} from "@/components/academy/courses/CoursesFilters";
 import CoursesSkeleton from "@/components/academy/courses/CoursesSkeleton";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BookOpen, Search, X } from "lucide-react";
+import OwnedCourseCard from "@/components/academy/courses/OwnedCourseCard";
+import PublicCourseCard from "@/components/academy/courses/PublicCourseCard";
+import { BookOpen } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 const CATEGORIES = Array.from(
   new Set(MOCK_COURSES.map((c) => c.category))
 ).sort();
-
-type SortKey = "title-asc" | "title-desc" | "progress" | "lessons";
 
 const IN_PROGRESS = MOCK_COURSES.filter(
   (c) => c.completed > 0 && c.completed < c.lessons
@@ -28,6 +21,15 @@ const IN_PROGRESS = MOCK_COURSES.filter(
 const RECOMMENDED = MOCK_COURSES.filter(
   (c) => c.completed === 0 || c.completed === c.lessons
 );
+
+// Enrich recommended with mock price/rating for PublicCourseCard
+const RECOMMENDED_PUBLIC = RECOMMENDED.map((c, i) => ({
+  ...c,
+  price: i % 3 === 0 ? "Free" : `$${(19 + (i % 4) * 10).toString()}`,
+  rating: parseFloat((3.8 + (i % 12) * 0.1).toFixed(1)),
+  createdAt: c.completed === 0 ? "2025-01-15" : "2025-08-01",
+  lastUpdatedAt: "2026-03-10",
+}));
 
 export default function CoursesPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -51,15 +53,13 @@ export default function CoursesPage() {
     a: (typeof MOCK_COURSES)[number],
     b: (typeof MOCK_COURSES)[number]
   ) => {
-    const pctA = a.completed / a.lessons;
-    const pctB = b.completed / b.lessons;
     switch (sort) {
       case "title-asc":
         return a.title.localeCompare(b.title);
       case "title-desc":
         return b.title.localeCompare(a.title);
       case "progress":
-        return pctB - pctA;
+        return b.completed / b.lessons - a.completed / a.lessons;
       case "lessons":
         return b.lessons - a.lessons;
     }
@@ -75,117 +75,70 @@ export default function CoursesPage() {
 
   const recommended = useMemo(
     () =>
-      RECOMMENDED.filter((c) => matchesSearch(c) && matchesCategory(c)).sort(
-        sorter
-      ),
+      RECOMMENDED_PUBLIC.filter(
+        (c) => matchesSearch(c) && matchesCategory(c)
+      ).sort(sorter),
     [searchQuery, category, sort]
   );
 
-  const hasActiveFilters = searchQuery || category !== "all";
+  const isEmpty = myCourses.length === 0 && recommended.length === 0;
 
   return (
-    <div className="flex flex-col gap-6 pt-4 sm:gap-6 sm:pt-6">
-      <div className="flex w-full items-center justify-between">
-        <div>
-          <h3 className="text-3xl font-medium tracking-tight">All Courses</h3>
-          <p className="text-muted-foreground text-sm">
-            {MOCK_COURSES.length} courses available
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative min-w-0 flex-1 sm:max-w-xs">
-            <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
-            <Input
-              className="rounded-lg pl-9"
-              placeholder="Search by title or category..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2"
-              >
-                <X className="size-4" />
-              </button>
-            )}
-          </div>
-
-          <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-            <SelectTrigger className="w-36 rounded-lg">
-              <SelectValue placeholder="Sort by" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="title-asc">Title A-Z</SelectItem>
-              <SelectItem value="title-desc">Title Z-A</SelectItem>
-              <SelectItem value="progress">Progress</SelectItem>
-              <SelectItem value="lessons">Lessons</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+    <div className="flex flex-col gap-6 pt-4 sm:gap-8 sm:pt-6">
+      {/* Page header */}
+      <div>
+        <h3 className="text-3xl font-medium tracking-tight">All Courses</h3>
+        <p className="text-muted-foreground text-sm">
+          {MOCK_COURSES.length} courses available
+        </p>
       </div>
 
-      <Tabs value={category} onValueChange={setCategory}>
-        <TabsList className="w-full justify-start overflow-x-auto">
-          <TabsTrigger value="all">All</TabsTrigger>
-          {CATEGORIES.map((cat) => (
-            <TabsTrigger key={cat} value={cat}>
-              {cat}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      {/* Filters */}
+      <CoursesFilters
+        categories={CATEGORIES}
+        searchQuery={searchQuery}
+        category={category}
+        sort={sort}
+        onSearch={setSearchQuery}
+        onCategory={setCategory}
+        onSort={setSort}
+      />
 
+      {/* Content */}
       {loading ? (
         <CoursesSkeleton count={6} />
-      ) : myCourses.length === 0 && recommended.length === 0 ? (
+      ) : isEmpty ? (
         <div className="flex flex-col items-center gap-4 py-20">
           <div className="bg-muted flex size-12 items-center justify-center rounded-full">
             <BookOpen className="text-muted-foreground size-6" />
           </div>
-          <p className="text-muted-foreground text-lg font-medium">
-            {hasActiveFilters
+          <p className="text-muted-foreground font-medium">
+            {searchQuery || category !== "all"
               ? "No courses match your filters"
               : "No courses available"}
           </p>
           <p className="text-muted-foreground text-sm">
-            {hasActiveFilters
+            {searchQuery || category !== "all"
               ? "Try a different category or search term"
               : "Courses will appear here once you enroll"}
           </p>
         </div>
       ) : (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-10">
           {myCourses.length > 0 && (
-            <section>
-              <div className="mb-4 flex items-center gap-2">
-                <h4 className="text-xl font-medium">My Courses</h4>
-                <span className="text-muted-foreground text-sm">
-                  ({myCourses.length})
-                </span>
-              </div>
-              <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {myCourses.map((course, i) => (
-                  <CourseCard key={course.id} course={course} index={i} />
-                ))}
-              </div>
-            </section>
+            <CourseSection title="My Courses" count={myCourses.length}>
+              {myCourses.map((course, i) => (
+                <OwnedCourseCard key={course.id} course={course} index={i} />
+              ))}
+            </CourseSection>
           )}
 
           {recommended.length > 0 && (
-            <section>
-              <div className="mb-4 flex items-center gap-2">
-                <h4 className="text-xl font-medium">Recommended</h4>
-                <span className="text-muted-foreground text-sm">
-                  ({recommended.length})
-                </span>
-              </div>
-              <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {recommended.map((course, i) => (
-                  <PublicCourseCard key={course.id} course={course} index={i} />
-                ))}
-              </div>
-            </section>
+            <CourseSection title="Recommended" count={recommended.length}>
+              {recommended.map((course, i) => (
+                <PublicCourseCard key={course.id} course={course} index={i} />
+              ))}
+            </CourseSection>
           )}
         </div>
       )}

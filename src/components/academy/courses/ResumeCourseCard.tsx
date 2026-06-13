@@ -19,7 +19,6 @@ interface Course {
 
 interface ResumeCourseCardProps {
   course: Course;
-  /** "single" = vertical card (grid / mobile)  |  "full" = wide horizontal row (desktop, one course) */
   variant: "single" | "full";
 }
 
@@ -75,25 +74,24 @@ export default function ResumeCourseCard({
     </Link>
   );
 
-  // ── Wide horizontal row — single course on desktop ─────────────────────────
   if (variant === "full") {
     return (
-      <Card
-        className="col-span-3 min-w-full flex-row items-center gap-5 p-4"
-        href={`/dashboard/courses/${course.id}`}
-        hoverable
-      >
+      <Card className="col-span-3 min-w-full flex-row items-center gap-5 p-4">
         <div
           className={`${THUMBNAIL_GRADIENT} relative flex h-[104px] w-48 shrink-0 items-start justify-between rounded-xl p-2`}
         >
-          <Badge variant="secondary" className="bg-background/80 text-foreground text-xs backdrop-blur-sm">
+          <Badge
+            variant="secondary"
+            className="bg-background/80 text-foreground text-xs backdrop-blur-sm"
+          >
             {course.category}
           </Badge>
         </div>
 
         <CardContent className="ml-2 flex min-w-0 flex-1 flex-col gap-2 p-0">
           <p className="text-muted-foreground text-xs">
-            Updated {formatDate(course.lastUpdatedAt)} · Created {formatDate(course.createdAt)}
+            Updated {formatDate(course.lastUpdatedAt)} · Created{" "}
+            {formatDate(course.createdAt)}
           </p>
           <div>
             <p className="text-base font-semibold">{course.title}</p>
@@ -117,25 +115,26 @@ export default function ResumeCourseCard({
     );
   }
 
-  // ── Vertical card — grid layout or mobile ──────────────────────────────────
   return (
-    <Card
-      className="min-w-full flex-col gap-0 overflow-hidden p-0"
-      href={`/dashboard/courses/${course.id}`}
-      hoverable
-    >
-      <div className={`${THUMBNAIL_GRADIENT} relative flex h-44 w-full items-start justify-between p-3`}>
-        <Badge variant="secondary" className="bg-background/80 text-foreground text-xs backdrop-blur-sm">
+    <Card className="min-w-full flex-col gap-0 overflow-hidden p-0">
+      <div
+        className={`${THUMBNAIL_GRADIENT} relative flex h-44 w-full items-start justify-between p-3`}
+      >
+        <Badge
+          variant="secondary"
+          className="bg-background/80 text-foreground text-xs backdrop-blur-sm"
+        >
           {course.category}
         </Badge>
       </div>
 
-      <CardContent className="flex flex-1 flex-col gap-2 p-4">
+      <CardContent className="flex flex-1 flex-col gap-4 p-4">
         <p className="text-muted-foreground text-xs">
-          Updated {formatDate(course.lastUpdatedAt)} · Created {formatDate(course.createdAt)}
+          Updated {formatDate(course.lastUpdatedAt)} · Created{" "}
+          {formatDate(course.createdAt)}
         </p>
         <div>
-          <p className="font-semibold">{course.title}</p>
+          <p className="text-lg font-semibold">{course.title}</p>
           <p className="text-muted-foreground mt-0.5 text-sm">
             Next lesson:{" "}
             <span className="text-foreground font-medium">

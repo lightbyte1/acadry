@@ -5,4 +5,4 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const rootDomain = "https://acadiom.vercel.app";
+export const rootDomain = "https://acadry.vercel.app";

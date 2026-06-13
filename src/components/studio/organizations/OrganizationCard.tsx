@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Organization } from "@/types/index.t";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export const description = "An area chart with a legend"
 const chartData = [
@@ -32,44 +33,23 @@ export default function OrganizationCard({
   tenants_count,
 }: Organization) {
   return (
-    <Card
-      hoverable
-      href={`/dashboard/orgs/${id}`}
-      className="col-span-1 transition-shadow min-w-full gap-2!"
-    >
-      <CardHeader>
-        <div className="flex w-full justify-between items-center">
-          <div className="flex items-center gap-4">
-            <Avatar className="rounded-full min-w-8 min-h-8">
-              <AvatarFallback className="bg-gradient-to-tl from-[var(--color-1)] via-[var(--color-2)] to-[var(--color-3)]" />
-            </Avatar>
-            <div className="flex flex-col gap-1">
-              <CardTitle className="text-sm">{name} <Badge variant="outline" className="text-xs!">Owner</Badge></CardTitle>
-              <CardDescription className="text-xs">Pro Plan · {tenants_count} Platforms · {members_count} Member</CardDescription>
+    <Card className="col-span-1 min-w-full gap-2! transition-shadow">
+      <Link href={`/dashboard/orgs/${id}`}>
+        <CardHeader>
+          <div className="flex w-full justify-between items-center">
+            <div className="flex items-center gap-4">
+              <Avatar className="rounded-full min-w-8 min-h-8">
+                <AvatarFallback className="bg-gradient-to-tl from-[var(--color-1)] via-[var(--color-2)] to-[var(--color-3)]" />
+              </Avatar>
+              <div className="flex flex-col gap-1">
+                <CardTitle className="text-sm">{name} <Badge variant="outline" className="text-xs!">Owner</Badge></CardTitle>
+                <CardDescription className="text-xs">Pro Plan · {tenants_count} Platforms · {members_count} Member</CardDescription>
+              </div>
             </div>
+            <ArrowRight className="size-5 font-light hidden sm:block" />
           </div>
-          <ArrowRight className="size-5 font-light hidden sm:block" />
-        </div>
-      </CardHeader>
-
-      {/* <CardContent className="flex justify-between text-sm items-center">
-        
-      </CardContent> */}
-
-      {/* <CardFooter className="flex justify-between items-center w-full">
-        <div className="w-full flex flex-col gap-1 rounded-sm max-w-fit">
-          <small className="text-muted-foreground text-xs">Members</small>
-          <span className="text-2xl">{members_count}</span>
-        </div>
-        <div className="w-full flex flex-col gap-1 rounded-sm max-w-fit">
-          <small className="text-muted-foreground text-xs">Tenants</small>
-          <span className="text-2xl">{tenants_count}</span>
-        </div>
-        <div className="w-full flex flex-col gap-1 rounded-sm max-w-fit">
-          <small className="text-muted-foreground text-xs">Tenants</small>
-          <span className="text-2xl">{tenants_count}</span>
-        </div>
-      </CardFooter> */}
+        </CardHeader>
+      </Link>
     </Card>
   );
 }

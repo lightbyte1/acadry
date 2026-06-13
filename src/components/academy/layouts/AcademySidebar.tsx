@@ -69,14 +69,18 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
       dir={locale === "ar" ? "rtl" : "ltr"}
       side={locale === "ar" ? "right" : "left"}
       collapsible="icon"
-      className="overflow-hidden border-b-0 pt-0!"
+      className="overflow-hidden border-r-0 pt-0!"
       {...props}
     >
       <div className="flex h-full flex-col justify-between">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild size="md" className="cursor-pointer">
+              <SidebarMenuButton
+                asChild
+                size="default"
+                className="cursor-pointer group-data-[collapsible=icon]:h-12! group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-start! group-data-[collapsible=icon]:px-3.5!"
+              >
                 <Link href="/dashboard">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -93,7 +97,9 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
                     <path d="M5.636 5.636a9 9 0 1 0 12.728 12.728a9 9 0 0 0 -12.728 -12.728z" />
                     <path d="M16.243 7.757a6 6 0 0 0 -8.486 0" />
                   </svg>
-                  <span className="text-base font-semibold">Acadry</span>
+                  <span className="text-base font-semibold transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:opacity-0">
+                    Acadry
+                  </span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -105,7 +111,7 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
           style={{ overscrollBehavior: "contain" }}
         >
           {groups.map((group) => (
-            <NavMain key={group.title} group={group} buttonSize="md" />
+            <NavMain key={group.title} group={group} buttonSize="lg" />
           ))}
         </SidebarContent>
 

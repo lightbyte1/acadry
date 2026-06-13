@@ -1,6 +1,18 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": "Design system rules — follow these exactly:\n\n1. COMPONENTS: Use shadcn/ui primitives (Card, CardContent, Badge, Button) as containers. Override padding via className, never fight defaults with wrappers. No extra wrapper divs unless structurally necessary.\n\n2. CARD STRUCTURE:\n   - Zero padding on Card itself when content bleeds to edges: className=\"p-0 overflow-hidden\"\n   - CardContent controls inner spacing: className=\"p-4\"\n   - Thumbnails/images sit flush inside Card, no CardHeader unless there's an actual header\n\n3. COLORS: Use semantic tokens, not hardcoded hex. text-foreground, text-muted-foreground, bg-card, bg-muted, border. Only use hardcoded hex for decorative elements (gradients, illustrations).\n\n4. TYPOGRAPHY:\n   - Titles: font-semibold, not font-bold\n   - Labels/meta: text-xs text-muted-foreground\n   - Emphasis within muted text: span with text-foreground font-semibold\n\n5. BUTTONS: Always rounded-full for CTAs. variant=\"secondary\" for non-primary actions. Never full-width unless mobile-only.\n\n6. SPACING: gap-* on flex/grid parents, not margin on children. Consistent scale: gap-2 (tight), gap-3 (default), gap-4 (loose), gap-6 (sections).\n\n7. LAYOUT: Two-path components — if variant logic exists, use early return per variant. No clsx sprawl. Each variant is its own clean JSX block.\n\n8. DEAD CODE: Remove unused state, unused imports, unused variables. Always.\n\n9. INTERACTIVITY: One clickable element per card. Never a hoverable Card AND a Button — the Button is the interaction. No nested <Link> inside hoverable cards (invalid HTML, accessibility issue).\n\n10. VARIANT PATTERN: Use early returns per variant instead of clsx conditions. If you see a single return with 4+ clsx conditions, rewrite with early returns.",
+  "instructions": [
+    "Design system rules — follow these exactly:",
+    "1. COMPONENTS: Use shadcn/ui primitives (Card, CardContent, Badge, Button) as containers. Override padding via className, never fight defaults with wrappers. No extra wrapper divs unless structurally necessary.",
+    "2. CARD STRUCTURE: Zero padding on Card itself when content bleeds to edges: className=\"p-0 overflow-hidden\". CardContent controls inner spacing: className=\"p-4\". Thumbnails/images sit flush inside Card, no CardHeader unless there's an actual header.",
+    "3. COLORS: Use semantic tokens, not hardcoded hex. text-foreground, text-muted-foreground, bg-card, bg-muted, border. Only use hardcoded hex for decorative elements.",
+    "4. TYPOGRAPHY: Titles use font-semibold, not font-bold. Labels/meta use text-xs text-muted-foreground.",
+    "5. BUTTONS: Always rounded-full for CTAs. variant=\"secondary\" for non-primary actions.",
+    "6. SPACING: Use gap-* on parents, not margins on children.",
+    "7. LAYOUT: Use early returns per variant. Avoid clsx sprawl.",
+    "8. DEAD CODE: Remove unused state, imports, and variables.",
+    "9. INTERACTIVITY: One clickable element per card. No nested Links.",
+    "10. VARIANT PATTERN: Prefer early returns over large conditional className expressions."
+  ],
   "mcp": {
     "supabase": {
       "type": "remote",

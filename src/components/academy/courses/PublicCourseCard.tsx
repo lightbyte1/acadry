@@ -6,9 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { BookOpen, Star } from "lucide-react";
-import { formatDate } from "@/lib/date";
 
-interface PublicCourseData {
+export interface PublicCourse {
   id: string;
   title: string;
   description: string;
@@ -16,25 +15,24 @@ interface PublicCourseData {
   category: string;
   price: string;
   rating: number;
-  createdAt: string;
-  lastUpdatedAt: string;
 }
 
-const THUMBNAIL_GRADIENT =
-  "bg-gradient-to-tl from-[var(--color-1)] via-[var(--color-2)] to-[var(--color-3)]";
+const GRADIENT = "bg-gradient-to-tl from-[#e05a5a] via-[#a855f7] to-[#3b82f6]";
 
-function Stars({ rating }: { rating: number }) {
+function StarRating({ rating }: { rating: number }) {
   const rounded = Math.round(rating);
   return (
-    <div className="flex items-center gap-1">
-      {Array.from({ length: 5 }, (_, i) => (
-        <Star
-          key={i}
-          className={`size-3.5 ${i < rounded ? "text-amber-400" : "text-muted-foreground/30"}`}
-          fill={i < rounded ? "currentColor" : "none"}
-        />
-      ))}
-      <span className="text-muted-foreground ml-1 text-xs font-medium">
+    <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-0.5">
+        {Array.from({ length: 5 }, (_, i) => (
+          <Star
+            key={i}
+            className={`size-3 ${i < rounded ? "text-amber-400" : "text-muted-foreground/25"}`}
+            fill={i < rounded ? "currentColor" : "none"}
+          />
+        ))}
+      </div>
+      <span className="text-muted-foreground text-xs font-medium tabular-nums">
         {rating.toFixed(1)}
       </span>
     </div>
@@ -43,55 +41,65 @@ function Stars({ rating }: { rating: number }) {
 
 export default function PublicCourseCard({
   course,
-  index,
+  index = 0,
 }: {
-  course: PublicCourseData;
-  index: number;
+  course: PublicCourse;
+  index?: number;
 }) {
   return (
     <motion.div
+      className="h-full"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.06, ease: "easeOut" }}
     >
-      <Card className="flex min-w-full flex-col gap-0 overflow-hidden p-0">
-        <div className={`${THUMBNAIL_GRADIENT} relative flex h-32 w-full items-start justify-between p-4`}>
-          <Badge variant="secondary" className="bg-background/80 text-foreground text-xs backdrop-blur-sm">
-            {course.category}
-          </Badge>
-          <Badge variant="secondary" className="bg-background/80 text-foreground text-xs backdrop-blur-sm">
-            {course.price}
-          </Badge>
+      <Card className="flex h-full flex-col gap-0 overflow-hidden p-0">
+        {/* Thumbnail — price badge overlaid top-right */}
+        <div className={`${GRADIENT} relative h-36 w-full p-3`}>
+          <div className="flex w-full items-start justify-between">
+            <Badge
+              variant="secondary"
+              className="bg-background/80 text-foreground backdrop-blur-sm"
+            >
+              {course.category}
+            </Badge>
+          </div>
+
+          {/* Lesson count anchored bottom-left */}
+          <div className="absolute bottom-3 left-3 flex items-center gap-1.5">
+            <div className="bg-background/80 flex items-center gap-1.5 rounded-full px-2.5 py-1 backdrop-blur-sm">
+              <BookOpen className="text-muted-foreground size-3" />
+              <span className="text-muted-foreground text-xs font-medium">
+                {course.lessons} lesson{course.lessons !== 1 ? "s" : ""}
+              </span>
+            </div>
+          </div>
         </div>
 
-        <CardContent className="flex flex-1 flex-col gap-3 p-4">
-          <p className="text-muted-foreground text-xs">
-            Updated {formatDate(course.lastUpdatedAt)} · Created {formatDate(course.createdAt)}
-          </p>
-
-          <div>
-            <p className="font-semibold leading-tight">{course.title}</p>
+        <CardContent className="flex flex-1 flex-col p-4">
+          {/* Top zone — absorbs spare height */}
+          <div className="flex flex-1 flex-col gap-1">
+            <p className="text-lg leading-tight font-semibold">
+              {course.title}
+            </p>
             <p className="text-muted-foreground mt-1 line-clamp-2 text-sm leading-5">
               {course.description}
             </p>
           </div>
 
-          <Stars rating={course.rating} />
-
-          <div className="text-muted-foreground flex items-center gap-4 text-xs">
-            <BookOpen className="size-3.5" />
-            <span>
-              {course.lessons} lesson{course.lessons !== 1 ? "s" : ""}
-            </span>
-          </div>
-
-          <div className="mt-auto flex items-center justify-between gap-3 pt-1">
-            <span className="text-lg font-semibold">{course.price}</span>
-            <Link href={`/dashboard/courses/${course.id}`}>
-              <Button variant="secondary" className="shrink-0 rounded-full text-xs">
-                Enroll Now
-              </Button>
-            </Link>
+          {/* Bottom zone — always pinned */}
+          <div className="mt-4 flex flex-col gap-3">
+            <StarRating rating={course.rating} />
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xl font-medium tracking-tight">
+                {course.price}
+              </p>
+              <Link href={`/courses/${course.id}`}>
+                <Button className="shrink-0 rounded-full text-xs">
+                  Enroll Now
+                </Button>
+              </Link>
+            </div>
           </div>
         </CardContent>
       </Card>

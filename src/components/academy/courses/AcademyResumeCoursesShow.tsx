@@ -1,6 +1,6 @@
 "use client";
 
-import ResumeCourseCard from "@/components/academy/courses/ResumeCourseCard";
+import OwnedCourseCard from "@/components/academy/courses/OwnedCourseCard";
 import { Link } from "@/i18n/navigation";
 import { BookOpen } from "lucide-react";
 
@@ -14,10 +14,6 @@ export const MOCK_COURSES = [
     completed: 12,
     category: "Mathematics",
     nextLesson: "Linear Equations",
-    price: "Free",
-    rating: 4.5,
-    createdAt: "2025-01-15T10:00:00Z",
-    lastUpdatedAt: "2025-10-20T14:30:00Z",
   },
   {
     id: "2",
@@ -28,10 +24,6 @@ export const MOCK_COURSES = [
     completed: 18,
     category: "History",
     nextLesson: "The Roman Republic",
-    price: "Free",
-    rating: 4.7,
-    createdAt: "2025-02-03T09:15:00Z",
-    lastUpdatedAt: "2025-11-12T11:00:00Z",
   },
   {
     id: "3",
@@ -42,10 +34,6 @@ export const MOCK_COURSES = [
     completed: 3,
     category: "Writing",
     nextLesson: "Character Development",
-    price: "$29.99",
-    rating: 4.3,
-    createdAt: "2025-02-20T14:00:00Z",
-    lastUpdatedAt: "2025-12-05T08:45:00Z",
   },
   {
     id: "4",
@@ -56,10 +44,6 @@ export const MOCK_COURSES = [
     completed: 0,
     category: "Physics",
     nextLesson: "Newton's Laws of Motion",
-    price: "$49.99",
-    rating: 4.8,
-    createdAt: "2025-03-01T08:30:00Z",
-    lastUpdatedAt: "2026-01-18T16:00:00Z",
   },
   {
     id: "5",
@@ -70,10 +54,6 @@ export const MOCK_COURSES = [
     completed: 8,
     category: "Computer Science",
     nextLesson: "Variables & Data Types",
-    price: "Free",
-    rating: 4.6,
-    createdAt: "2025-03-10T11:20:00Z",
-    lastUpdatedAt: "2026-02-22T09:10:00Z",
   },
   {
     id: "6",
@@ -84,10 +64,6 @@ export const MOCK_COURSES = [
     completed: 0,
     category: "Languages",
     nextLesson: "Basic Greetings",
-    price: "Free",
-    rating: 4.2,
-    createdAt: "2025-03-22T16:45:00Z",
-    lastUpdatedAt: "2026-03-10T14:30:00Z",
   },
   {
     id: "7",
@@ -98,10 +74,6 @@ export const MOCK_COURSES = [
     completed: 7,
     category: "Mathematics",
     nextLesson: "Derivative Rules",
-    price: "$39.99",
-    rating: 4.4,
-    createdAt: "2025-04-02T07:00:00Z",
-    lastUpdatedAt: "2026-03-28T12:15:00Z",
   },
   {
     id: "8",
@@ -112,10 +84,6 @@ export const MOCK_COURSES = [
     completed: 14,
     category: "Literature",
     nextLesson: "Hamlet: Act I",
-    price: "Free",
-    rating: 4.1,
-    createdAt: "2025-04-10T13:30:00Z",
-    lastUpdatedAt: "2025-12-15T10:00:00Z",
   },
   {
     id: "9",
@@ -126,10 +94,6 @@ export const MOCK_COURSES = [
     completed: 5,
     category: "Art & Design",
     nextLesson: "Color Theory",
-    price: "$29.99",
-    rating: 4.5,
-    createdAt: "2025-04-18T09:00:00Z",
-    lastUpdatedAt: "2026-04-05T15:45:00Z",
   },
   {
     id: "10",
@@ -140,10 +104,6 @@ export const MOCK_COURSES = [
     completed: 0,
     category: "Computer Science",
     nextLesson: "Supervised Learning",
-    price: "$59.99",
-    rating: 4.9,
-    createdAt: "2025-05-01T10:15:00Z",
-    lastUpdatedAt: "2026-04-20T11:30:00Z",
   },
   {
     id: "11",
@@ -153,10 +113,6 @@ export const MOCK_COURSES = [
     completed: 10,
     category: "Languages",
     nextLesson: "Ordering at a Restaurant",
-    price: "$19.99",
-    rating: 4.0,
-    createdAt: "2025-05-08T14:30:00Z",
-    lastUpdatedAt: "2026-01-30T09:00:00Z",
   },
   {
     id: "12",
@@ -167,10 +123,6 @@ export const MOCK_COURSES = [
     completed: 2,
     category: "Mathematics",
     nextLesson: "Normal Distribution",
-    price: "$39.99",
-    rating: 3.8,
-    createdAt: "2025-05-15T12:00:00Z",
-    lastUpdatedAt: "2026-05-02T16:20:00Z",
   },
   {
     id: "13",
@@ -181,10 +133,6 @@ export const MOCK_COURSES = [
     completed: 0,
     category: "Philosophy",
     nextLesson: "Utilitarianism",
-    price: "Free",
-    rating: 4.3,
-    createdAt: "2025-05-22T08:45:00Z",
-    lastUpdatedAt: "2026-04-15T13:00:00Z",
   },
   {
     id: "14",
@@ -195,10 +143,6 @@ export const MOCK_COURSES = [
     completed: 15,
     category: "Computer Science",
     nextLesson: "Server Components",
-    price: "$49.99",
-    rating: 4.7,
-    createdAt: "2025-06-01T10:30:00Z",
-    lastUpdatedAt: "2026-05-10T14:00:00Z",
   },
   {
     id: "15",
@@ -209,10 +153,6 @@ export const MOCK_COURSES = [
     completed: 6,
     category: "Biology",
     nextLesson: "Mitosis",
-    price: "Free",
-    rating: 3.5,
-    createdAt: "2025-06-10T15:00:00Z",
-    lastUpdatedAt: "2026-03-15T10:30:00Z",
   },
   {
     id: "16",
@@ -223,10 +163,6 @@ export const MOCK_COURSES = [
     completed: 1,
     category: "Music",
     nextLesson: "Note Values",
-    price: "$29.99",
-    rating: 4.6,
-    createdAt: "2025-06-20T09:30:00Z",
-    lastUpdatedAt: "2026-05-25T11:45:00Z",
   },
 ];
 
@@ -256,7 +192,6 @@ export default function AcademyResumeCoursesShow() {
 
   return (
     <div className="flex w-full flex-col gap-4 pt-4 sm:gap-6 sm:pt-6">
-      {/* Header */}
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-2xl font-medium tracking-tight">
@@ -271,23 +206,23 @@ export default function AcademyResumeCoursesShow() {
         </Link>
       </div>
 
-      {/* Cards */}
       {isSingle ? (
         <>
           <div className="md:hidden">
-            <ResumeCourseCard course={courses[0]} variant="single" />
+            <OwnedCourseCard course={courses[0]} variant="card" />
           </div>
           <div className="hidden md:block">
-            <ResumeCourseCard course={courses[0]} variant="full" />
+            <OwnedCourseCard course={courses[0]} variant="row" />
           </div>
         </>
       ) : (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
-          {courses.map((course) => (
-            <ResumeCourseCard
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {courses.map((course, i) => (
+            <OwnedCourseCard
               key={course.id}
               course={course}
-              variant="single"
+              index={i}
+              variant="card"
             />
           ))}
         </div>

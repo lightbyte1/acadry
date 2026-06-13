@@ -109,7 +109,7 @@ export function DashboardOverviewSidebar(
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              size="md"
+              size="default"
             >
               <Link href="/dashboard">
                 <Logo size="sm" />

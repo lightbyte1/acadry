@@ -233,8 +233,8 @@ export function SidebarUserNav() {
     <Popover>
       <PopoverTrigger asChild>
         <SidebarMenuButton
-          size="md"
-          className="cursor-pointer group-data-[collapsible=icon]:!px-[4px]"
+          size="lg"
+          className="cursor-pointer"
         >
           <AvatarImageCircle profile={profile} />
           <span className="truncate font-medium">

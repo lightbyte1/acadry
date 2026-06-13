@@ -100,7 +100,7 @@ export function NavItem({
 }: {
   item: NavigationItem;
   className?: string;
-  size?: "default" | "sm" | "md" | "lg";
+  size?: "default" | "sm" | "lg";
 }) {
   const pathname = usePathname();
   const active = isActive(pathname, item.url);
@@ -184,7 +184,7 @@ export function NavMain({
   buttonSize = "default",
 }: {
   group: NavigationGroup;
-  buttonSize?: "default" | "sm" | "md" | "lg";
+  buttonSize?: "default" | "sm" | "lg";
 }) {
   const { state, isMobile } = useSidebar();
   const isCollapsed = state === "collapsed" && !isMobile;
@@ -193,7 +193,7 @@ export function NavMain({
   return (
     <SidebarGroup>
       <SidebarGroupLabel className="uppercase">{group.title}</SidebarGroupLabel>
-      <SidebarMenu>
+      <SidebarMenu className="flex flex-col space-y-1">
         {group.items.map((item) => (
           <NavItem key={item.url} item={item} size={buttonSize} />
         ))}

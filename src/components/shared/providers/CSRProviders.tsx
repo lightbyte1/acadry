@@ -1,7 +1,8 @@
 "use client";
 
-import * as React from "react";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
+import * as React from "react";
 import { QueryProvider } from "./QueryProvider";
 
 export default function CSRProviders({
@@ -16,7 +17,9 @@ export default function CSRProviders({
       enableSystem
       disableTransitionOnChange
     >
-      <QueryProvider>{children}</QueryProvider>
+      <QueryProvider>
+        <TooltipProvider>{children}</TooltipProvider>
+      </QueryProvider>
     </NextThemesProvider>
   );
 }
