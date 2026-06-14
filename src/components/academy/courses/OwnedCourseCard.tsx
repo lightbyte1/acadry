@@ -117,7 +117,9 @@ export default function OwnedCourseCard({
     >
       <Card className="flex h-full flex-col gap-0 overflow-hidden p-0">
         {/* Thumbnail — fixed height */}
-        <div className={`${GRADIENT} relative h-36 w-full shrink-0 p-3`}>
+        <div
+          className={`${GRADIENT} relative h-36 w-full shrink-0 rounded-2xl p-3`}
+        >
           <Badge
             variant="secondary"
             className="bg-background/80 text-foreground backdrop-blur-sm"
@@ -138,7 +140,7 @@ export default function OwnedCourseCard({
           </div>
 
           {/* Bottom zone — always pinned to the bottom */}
-          <div className="mt-4 flex flex-col gap-2">
+          <div className="mt-2 flex flex-col gap-4">
             <p className="text-muted-foreground text-xs">
               Next:{" "}
               <span className="text-foreground font-medium">

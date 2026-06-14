@@ -17,9 +17,9 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { useLocale } from "next-intl";
 import Link from "next/link";
@@ -73,35 +73,30 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
       {...props}
     >
       <div className="flex h-full flex-col justify-between">
-        <SidebarHeader>
+        <SidebarHeader className="p-4 pb-2">
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                size="default"
-                className="cursor-pointer group-data-[collapsible=icon]:h-12! group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:justify-start! group-data-[collapsible=icon]:px-3.5!"
-              >
-                <Link href="/dashboard">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="!size-5"
-                  >
-                    <path d="M5.636 5.636a9 9 0 1 0 12.728 12.728a9 9 0 0 0 -12.728 -12.728z" />
-                    <path d="M16.243 7.757a6 6 0 0 0 -8.486 0" />
-                  </svg>
-                  <span className="text-base font-semibold transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:opacity-0">
-                    Acadry
-                  </span>
-                </Link>
-              </SidebarMenuButton>
+            <SidebarMenuItem className="flex w-full items-center justify-between">
+              <Link href="/dashboard" className="flex items-center gap-3">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="!size-5"
+                >
+                  <path d="M5.636 5.636a9 9 0 1 0 12.728 12.728a9 9 0 0 0 -12.728 -12.728z" />
+                  <path d="M16.243 7.757a6 6 0 0 0 -8.486 0" />
+                </svg>
+                <span className="text-base font-semibold transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:opacity-0">
+                  Acadry
+                </span>
+              </Link>
+              <SidebarTrigger className="" />
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>

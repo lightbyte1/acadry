@@ -1,162 +1,299 @@
 "use client";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { Link } from "@/i18n/navigation";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { ChevronLeft, CheckCircle2, Circle, PlayCircle, FileText, Clock } from "lucide-react";
+import CourseBreadcrumb from "@/components/academy/courses/CourseBreadcrumb";
+import CourseHero from "@/components/academy/courses/CourseHero";
+import CourseModules from "@/components/academy/courses/CourseModules";
+import CourseTabs from "@/components/academy/courses/CourseTabs";
+import CourseVideoPlayer from "@/components/academy/courses/CourseVideoPlayer";
+import { Course } from "@/components/academy/courses/types";
+import { useState } from "react";
 
-const MOCK_MODULES = [
-  {
-    id: "m1",
-    title: "Chapter 1: Foundations",
-    lessons: [
-      { id: "l1", title: "Introduction & Overview", duration: "12:30", type: "video", completed: true },
-      { id: "l2", title: "Core Concepts Explained", duration: "18:45", type: "video", completed: true },
-      { id: "l3", title: "Practice Exercise 1", duration: "10:00", type: "article", completed: false },
-    ],
+// ─── Mock Data ────────────────────────────────────────────────────────────────
+const MOCK_COURSE: Course = {
+  id: "figma-a-to-z",
+  title: "Figma from A to Z",
+  category: "UI / UX Design",
+  price: "$49",
+  previewVideoUrl: "https://www.youtube.com/watch?v=IOuG6WSh_-g", // set to a URL string to show preview trailer
+  rating: 4.5,
+  reviewCount: 126,
+  lessons: 38,
+  duration: "4h 30min",
+  description:
+    "Unlock the power of Figma, the leading collaborative design tool, with our comprehensive online course. Whether you're a novice or looking to enhance your skills, this course will guide you through Figma's robust features and workflows. Perfect for UI/UX designers, product managers, and anyone interested in modern design tools.",
+  whatYoullLearn: [
+    "Setting up the environment",
+    "Advanced component workflows",
+    "Auto-layout mastery",
+    "Prototyping & transitions",
+    "Design systems & tokens",
+    "Collaboration & handoff",
+    "Responsive design techniques",
+    "Exporting for production",
+  ],
+  instructor: {
+    name: "Crystal Lucas",
+    title: "UI/UX Specialist",
+    rating: 4.8,
+    students: 14200,
+    courses: 8,
+    bio: "Crystal is a seasoned UI/UX designer with over a decade of experience at top-tier product companies. She has shipped design systems used by millions and loves teaching practical, real-world design skills.",
   },
-  {
-    id: "m2",
-    title: "Chapter 2: Building Blocks",
-    lessons: [
-      { id: "l4", title: "Advanced Techniques", duration: "22:15", type: "video", completed: false },
-      { id: "l5", title: "Real-World Examples", duration: "15:30", type: "video", completed: false },
-      { id: "l6", title: "Knowledge Check", duration: "8:00", type: "article", completed: false },
-    ],
-  },
-  {
-    id: "m3",
-    title: "Chapter 3: Putting It Together",
-    lessons: [
-      { id: "l7", title: "Final Project Overview", duration: "5:00", type: "video", completed: false },
-      { id: "l8", title: "Project Submission", duration: "0:00", type: "article", completed: false },
-    ],
-  },
-];
-
-const COURSE = {
-  title: "Introduction to Algebra",
-  description: "Master the fundamentals of algebra including equations, inequalities, and functions.",
-  totalLessons: 24,
-  completedLessons: 12,
+  modules: [
+    {
+      id: "m1",
+      title: "Intro",
+      lessons: [
+        {
+          id: "l1",
+          title: "Introduction",
+          duration: "2:00",
+          isPreview: true,
+          completed: true,
+        },
+        {
+          id: "l2",
+          title: "What is Figma?",
+          duration: "5:00",
+          isPreview: true,
+          completed: true,
+        },
+        {
+          id: "l3",
+          title: "Understanding Figma",
+          duration: "12:00",
+          isPreview: false,
+          completed: false,
+        },
+        {
+          id: "l4",
+          title: "UI tour",
+          duration: "3:00",
+          isPreview: false,
+          completed: false,
+        },
+      ],
+    },
+    {
+      id: "m2",
+      title: "Intermediate Level Stuff",
+      lessons: [
+        {
+          id: "l5",
+          title: "Frames & Groups",
+          duration: "8:00",
+          isPreview: false,
+          completed: false,
+        },
+        {
+          id: "l6",
+          title: "Auto Layout",
+          duration: "14:00",
+          isPreview: false,
+          completed: false,
+        },
+        {
+          id: "l7",
+          title: "Components Deep Dive",
+          duration: "18:00",
+          isPreview: false,
+          completed: false,
+        },
+      ],
+    },
+    {
+      id: "m3",
+      title: "Advanced Stuff",
+      lessons: [
+        {
+          id: "l8",
+          title: "Variables & Tokens",
+          duration: "11:00",
+          isPreview: false,
+          completed: false,
+        },
+        {
+          id: "l9",
+          title: "Advanced Prototyping",
+          duration: "9:00",
+          isPreview: false,
+          completed: false,
+        },
+      ],
+    },
+    {
+      id: "m4",
+      title: "Imports & Graphics",
+      lessons: [
+        {
+          id: "l10",
+          title: "Importing Assets",
+          duration: "6:00",
+          isPreview: false,
+          completed: false,
+        },
+        {
+          id: "l11",
+          title: "Working with Images",
+          duration: "7:00",
+          isPreview: false,
+          completed: false,
+        },
+      ],
+    },
+    {
+      id: "m5",
+      title: "Summary",
+      lessons: [
+        {
+          id: "l12",
+          title: "What we covered",
+          duration: "4:00",
+          isPreview: true,
+          completed: false,
+        },
+        {
+          id: "l13",
+          title: "Next steps",
+          duration: "4:00",
+          isPreview: false,
+          completed: false,
+        },
+      ],
+    },
+  ],
+  files: [
+    { id: "f1", name: "Course Starter Kit.zip", type: "zip", size: "8.2 MB" },
+    {
+      id: "f2",
+      name: "Design System Template.fig",
+      type: "other",
+      size: "3.1 MB",
+    },
+    {
+      id: "f3",
+      name: "Lecture Notes — Intro.pdf",
+      type: "pdf",
+      size: "1.2 MB",
+      lessonId: "l1",
+      lessonTitle: "Introduction",
+    },
+    {
+      id: "f4",
+      name: "Auto Layout Cheatsheet.pdf",
+      type: "pdf",
+      size: "0.8 MB",
+      lessonId: "l6",
+      lessonTitle: "Auto Layout",
+    },
+    {
+      id: "f5",
+      name: "Component Exercises.zip",
+      type: "zip",
+      size: "4.5 MB",
+      lessonId: "l7",
+      lessonTitle: "Components Deep Dive",
+    },
+  ],
+  reviews: [
+    {
+      id: "r1",
+      author: "Amira K.",
+      rating: 5,
+      date: "March 2026",
+      body: "One of the best Figma courses I've taken. Crystal explains concepts clearly and the exercises are very practical. Highly recommend.",
+    },
+    {
+      id: "r2",
+      author: "James T.",
+      rating: 4,
+      date: "February 2026",
+      body: "Great content overall. I'd love a bit more depth on variables and tokens, but everything else is excellent.",
+    },
+    {
+      id: "r3",
+      author: "Sofia R.",
+      rating: 5,
+      date: "January 2026",
+      body: "Crystal's teaching style is fantastic. I went from beginner to building full design systems in just a few weeks.",
+    },
+  ],
+  faqs: [
+    {
+      id: "q1",
+      question: "Do I need any prior design experience?",
+      answer:
+        "No prior experience is required. This course starts from the very basics and progressively builds up to advanced topics.",
+    },
+    {
+      id: "q2",
+      question: "Which version of Figma is used?",
+      answer:
+        "We use the latest version of Figma throughout the course. All content is kept up to date with Figma's releases.",
+    },
+    {
+      id: "q3",
+      question: "Will I get a certificate on completion?",
+      answer:
+        "Yes, you'll receive a certificate of completion that you can share on LinkedIn or add to your portfolio.",
+    },
+    {
+      id: "q4",
+      question: "How long do I have access to the course?",
+      answer:
+        "Lifetime access. Once enrolled, you can revisit any lesson at any time, including all future updates.",
+    },
+  ],
 };
 
-export default function CourseDetailPage() {
-  const progress = Math.round((COURSE.completedLessons / COURSE.totalLessons) * 100);
+// ─── Derived stats ────────────────────────────────────────────────────────────
+const totalLessons = MOCK_COURSE.modules.reduce(
+  (s, m) => s + m.lessons.length,
+  0
+);
+const completedLessons = MOCK_COURSE.modules.reduce(
+  (s, m) => s + m.lessons.filter((l) => l.completed).length,
+  0
+);
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+export default function CoursePage() {
+  const [enrolled, setEnrolled] = useState(true);
+  const course = MOCK_COURSE;
 
   return (
-    <div className="container-7xl flex flex-col gap-6 p-6">
-      <Button variant="ghost" size="sm" className="w-fit" asChild>
-        <Link href="/dashboard/courses">
-          <ChevronLeft className="mr-1 size-4" />
-          Back to Courses
-        </Link>
-      </Button>
+    <div className="container flex flex-col gap-6 px-24">
+      <CourseBreadcrumb category={course.category} courseTitle={course.title} />
 
-      <div className="rounded-xl border p-6 shadow-sm">
-        <div className="flex items-start gap-4 max-sm:flex-col">
-          <Avatar className="size-16 rounded-xl max-sm:size-12">
-            <AvatarFallback className="bg-gradient-to-tl from-[var(--color-1)] via-[var(--color-2)] to-[var(--color-3)] text-lg text-white">
-              IA
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex flex-1 flex-col gap-2">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <Badge variant="secondary" className="mb-2">In Progress</Badge>
-                <h3 className="text-xl font-medium tracking-tight">{COURSE.title}</h3>
-                <p className="text-muted-foreground mt-1 text-sm">{COURSE.description}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4 text-sm">
-              <span className="text-muted-foreground flex items-center gap-1.5">
-                <FileText className="size-4" />
-                {COURSE.totalLessons} lessons
-              </span>
-              <span className="text-muted-foreground flex items-center gap-1.5">
-                <PlayCircle className="size-4" />
-                {COURSE.completedLessons} completed
-              </span>
-              <span className="text-muted-foreground flex items-center gap-1.5">
-                <Clock className="size-4" />
-                ~12h left
-              </span>
-            </div>
-            <div className="mt-2 flex items-center gap-3">
-              <div className="bg-muted relative h-2 flex-1 overflow-hidden rounded-full">
-                <div
-                  className="bg-primary h-full rounded-full transition-all"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-              <span className="text-muted-foreground min-w-8 text-right text-xs font-medium">
-                {progress}%
-              </span>
-            </div>
-          </div>
+      <CourseHero
+        course={course}
+        enrolled={enrolled}
+        onEnroll={() => setEnrolled(true)}
+      />
+
+      {/* Two-column layout: video+tabs left, modules right */}
+      <div className="flex flex-col gap-8 py-4 lg:flex-row lg:items-start">
+        {/* Left column */}
+        <div className="flex min-w-0 flex-1 flex-col gap-5">
+          <CourseVideoPlayer
+            enrolled={enrolled}
+            previewVideoUrl={"https://www.youtube.com/watch?v=IOuG6WSh_-g"}
+            price={course.price}
+            onEnroll={() => setEnrolled(true)}
+          />
+          <CourseTabs course={course} enrolled={enrolled} />
+        </div>
+
+        {/* Right panel — sticky on desktop, below video on mobile */}
+        <div className="w-full lg:sticky lg:top-6 lg:w-108 xl:w-124">
+          <CourseModules
+            modules={course.modules}
+            enrolled={enrolled}
+            totalLessons={totalLessons}
+            completedLessons={completedLessons}
+          />
         </div>
       </div>
-
-      <Accordion type="multiple" defaultValue={["m1"]} className="flex flex-col gap-2">
-        {MOCK_MODULES.map((mod) => {
-          const modCompleted = mod.lessons.every((l) => l.completed);
-          return (
-            <AccordionItem key={mod.id} value={mod.id} className="rounded-xl border px-6 shadow-sm">
-              <AccordionTrigger className="py-4 hover:no-underline">
-                <div className="flex items-center gap-3 text-left">
-                  {modCompleted ? (
-                    <CheckCircle2 className="size-5 shrink-0 text-emerald-500" />
-                  ) : (
-                    <Circle className="text-muted-foreground size-5 shrink-0" />
-                  )}
-                  <div>
-                    <span className="text-sm font-medium">{mod.title}</span>
-                    <p className="text-muted-foreground text-xs">
-                      {mod.lessons.filter((l) => l.completed).length}/{mod.lessons.length} lessons
-                    </p>
-                  </div>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4">
-                <div className="ml-8 flex flex-col gap-1">
-                  {mod.lessons.map((lesson) => (
-                    <Link
-                      key={lesson.id}
-                      href={`/dashboard/courses/introduction-to-algebra/lessons/${lesson.id}`}
-                      className={cn(
-                        "hover:bg-muted flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors",
-                        lesson.completed && "opacity-60"
-                      )}
-                    >
-                      {lesson.type === "video" ? (
-                        lesson.completed ? (
-                          <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />
-                        ) : (
-                          <PlayCircle className="text-muted-foreground size-4 shrink-0" />
-                        )
-                      ) : lesson.completed ? (
-                        <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />
-                      ) : (
-                        <FileText className="text-muted-foreground size-4 shrink-0" />
-                      )}
-                      <span className="flex-1 text-sm">{lesson.title}</span>
-                      <span className="text-muted-foreground text-xs">{lesson.duration}</span>
-                    </Link>
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          );
-        })}
-      </Accordion>
     </div>
   );
 }

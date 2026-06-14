@@ -38,7 +38,10 @@ export default async function LocaleLayout({ children, params }: Props) {
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
     >
-      <body className={`${GeistSans.className} antialiased`}>
+      <body
+        className={`${GeistSans.className} antialiased`}
+        style={{ scrollbarGutter: "stable" }}
+      >
         <CSRProviders>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
         </CSRProviders>
