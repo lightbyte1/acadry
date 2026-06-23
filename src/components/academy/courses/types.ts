@@ -1,23 +1,29 @@
 export interface Lesson {
   id: string;
   title: string;
+  description?: string;
   duration: string; // "12:30"
+  durationSeconds?: number;
   isPreview: boolean;
   completed: boolean;
+  videoId?: string; // bunny_video_id
 }
 
 export interface Module {
   id: string;
   title: string;
   lessons: Lesson[];
+  totalDuration: string;
+  sortOrder?: number;
 }
 
 export interface CourseFile {
   id: string;
   name: string;
   type: "pdf" | "zip" | "doc" | "mp4" | "other";
-  size: string; // "2.4 MB"
-  lessonId?: string; // if undefined = course-level file
+  size: string;
+  url?: string;
+  lessonId?: string;
   lessonTitle?: string;
 }
 
@@ -34,9 +40,11 @@ export interface FAQ {
   id: string;
   question: string;
   answer: string;
+  sortOrder?: number;
 }
 
 export interface Instructor {
+  id: string;
   name: string;
   title: string;
   avatar?: string;
@@ -53,11 +61,12 @@ export interface Course {
   description: string;
   whatYoullLearn: string[];
   lessons: number;
-  duration: string; // "4h 30min"
+  duration: string;
   rating: number;
   reviewCount: number;
   price: string;
   previewVideoUrl?: string;
+  thumbnailUrl?: string;
   instructor: Instructor;
   modules: Module[];
   files: CourseFile[];

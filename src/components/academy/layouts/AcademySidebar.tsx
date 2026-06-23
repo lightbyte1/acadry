@@ -1,15 +1,10 @@
 "use client";
 
-import {
-  BookOpen,
-  ClipboardList,
-  Home,
-  MessageSquare,
-  Video,
-} from "lucide-react";
+import { BookOpen, ClipboardList, MessageSquare, Video } from "lucide-react";
 import * as React from "react";
 
-import { SidebarUserNav } from "@/components/shared/Profile";
+import AskAiTutor from "@/components/academy/courses/AskAiTutor";
+import { HomeSmileLinearIcon } from "@/components/icons/solar-home-smile-linear";
 import { NavMain, type NavigationGroup } from "@/components/ui/nav-main";
 import {
   Sidebar,
@@ -19,7 +14,6 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarRail,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { useLocale } from "next-intl";
 import Link from "next/link";
@@ -35,8 +29,9 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
         items: [
           {
             title: "Home",
-            icon: Home,
+            icon: HomeSmileLinearIcon,
             url: "/dashboard",
+            exactMatch: true,
           },
           {
             title: "Courses",
@@ -60,6 +55,43 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
           },
         ],
       },
+      {
+        title: "Learning Tools",
+        homeUrl: "/dashboard/tools",
+        items: [
+          {
+            title: "Flashcards",
+            icon: ClipboardList,
+            url: "/dashboard/flashcards",
+          },
+          {
+            title: "Practice",
+            icon: Video,
+            url: "/dashboard/practice",
+          },
+          {
+            title: "Notes",
+            icon: BookOpen,
+            url: "/dashboard/notes",
+          },
+        ],
+      },
+      {
+        title: "Settings & More",
+        homeUrl: "/dashboard/settings",
+        items: [
+          {
+            title: "Settings",
+            icon: ClipboardList,
+            url: "/dashboard/settings",
+          },
+          {
+            title: "Support",
+            icon: MessageSquare,
+            url: "/dashboard/support",
+          },
+        ],
+      },
     ],
     []
   );
@@ -69,11 +101,11 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
       dir={locale === "ar" ? "rtl" : "ltr"}
       side={locale === "ar" ? "right" : "left"}
       collapsible="icon"
-      className="overflow-hidden border-r-0 pt-0!"
+      className="bg-foreground! overflow-hidden border-r-0 pt-0!"
       {...props}
     >
       <div className="flex h-full flex-col justify-between">
-        <SidebarHeader className="p-4 pb-2">
+        <SidebarHeader className="px-4 pt-8 pb-6">
           <SidebarMenu>
             <SidebarMenuItem className="flex w-full items-center justify-between">
               <Link href="/dashboard" className="flex items-center gap-3">
@@ -96,7 +128,6 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
                   Acadry
                 </span>
               </Link>
-              <SidebarTrigger className="" />
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>
@@ -106,16 +137,12 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
           style={{ overscrollBehavior: "contain" }}
         >
           {groups.map((group) => (
-            <NavMain key={group.title} group={group} buttonSize="lg" />
+            <NavMain key={group.title} group={group} buttonSize="default" />
           ))}
         </SidebarContent>
 
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarUserNav />
-            </SidebarMenuItem>
-          </SidebarMenu>
+        <SidebarFooter className="pb-2">
+          <AskAiTutor />
         </SidebarFooter>
       </div>
 

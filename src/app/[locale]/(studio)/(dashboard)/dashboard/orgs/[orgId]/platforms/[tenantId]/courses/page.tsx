@@ -1,4 +1,6 @@
-import React from "react";
+import PageHeader from "@/components/shared/PageHeader";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
 
 export default async function TenantCoursesPage({
   params,
@@ -8,11 +10,16 @@ export default async function TenantCoursesPage({
   const { tenantId } = await params;
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Courses</h1>
-      <p className="text-muted-foreground">
-        Manage courses for this platform. Tenant ID: {tenantId}
-      </p>
+    <div className="">
+      <PageHeader
+        title="Your Courses"
+        description="Create and manage courses offered on your platform."
+        action={
+          <Button>
+            <Plus /> Create Course
+          </Button>
+        }
+      />
     </div>
   );
 }

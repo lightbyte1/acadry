@@ -1,17 +1,17 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles } from "lucide-react";
-import Link from "next/link";
-import { Button } from "../ui/button";
-import { Card } from "../ui/card";
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { AnimatePresence, motion } from "framer-motion";
+import { Sparkles } from "lucide-react";
+import Link from "next/link";
 import React from "react";
+import { Button } from "../ui/button";
+import { Card } from "../ui/card";
 
 export default function PlanUpgrade() {
   const { state, isMobile } = useSidebar();
@@ -92,17 +92,17 @@ export default function PlanUpgrade() {
               ease: [0.2, 0.1, 0.2, 1], // smooth cubic-bezier similar to ChatGPT
             }}
           >
-            <Card className="mx-2 mb-2 p-3! rounded-lg min-w-[220px] overflow-x-hidden bg-sidebar-accent/50 border-sidebar-border">
+            <Card className="bg-sidebar-accent/50 border-sidebar-border mx-2 mb-2 min-w-[220px] overflow-x-hidden rounded-2xl p-3!">
               <div className="flex flex-col gap-4">
-                <div className="flex items-start gap-3 group transition-colors">
-                  <div className="rounded-md bg-accent p-1.5 transition-colors">
-                    <Sparkles className="size-4 text-accent-foreground" />
+                <div className="group flex items-start gap-3 transition-colors">
+                  <div className="bg-accent rounded-md p-1.5 transition-colors">
+                    <Sparkles className="text-accent-foreground size-4" />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-medium text-sm text-sidebar-foreground mb-0.5">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sidebar-foreground mb-0.5 text-sm font-medium">
                       Upgrade to Pro
                     </div>
-                    <div className="text-xs text-sidebar-foreground/70 leading-relaxed">
+                    <div className="text-sidebar-foreground/70 text-xs leading-relaxed">
                       Unlock advanced features and get priority support
                     </div>
                   </div>

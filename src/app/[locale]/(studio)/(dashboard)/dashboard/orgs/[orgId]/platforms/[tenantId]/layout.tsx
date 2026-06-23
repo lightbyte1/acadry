@@ -20,7 +20,7 @@ export default async function TenantLayout({
 
   return (
     <TenantProvider tenant={tenant}>
-      <div className="container-7xl py-12">{children}</div>
+      <div className="container py-4">{children}</div>
     </TenantProvider>
   );
 }

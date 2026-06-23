@@ -11,7 +11,7 @@ export function useRouteType(): RouteType {
   const pathname = usePathname();
 
   // Check if we're on a tenant (platform) route
-  if (/\/dashboard\/orgs\/[^/]+\/platforms\//.test(pathname ?? "")) {
+  if (/\/dashboard\/orgs\/[^/]+\/platforms\/[^/]+/.test(pathname ?? "")) {
     return "tenant";
   }
 

@@ -1,58 +1,58 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { CheckCircle2, ChevronDown, Lock, Play } from "lucide-react";
-import { useState } from "react";
+import { Check, ChevronRight, Pause, Play } from "lucide-react";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import type { Module } from "./types";
 
-function LessonRow({
-  lesson,
-  index,
-  enrolled,
-}: {
-  lesson: Module["lessons"][number];
-  index: number;
+interface CourseModulesProps {
+  courseTitle: string;
+  modules: Module[];
   enrolled: boolean;
-}) {
-  const accessible = enrolled || lesson.isPreview;
+  totalLessons: number;
+  completedLessons: number;
+  activeLessonId?: string;
+}
 
+export default function CourseModules({
+  courseTitle,
+  modules,
+  enrolled,
+  totalLessons,
+  completedLessons,
+  activeLessonId,
+}: CourseModulesProps) {
   return (
-    <div
-      className={`flex items-center gap-3 rounded-3xl px-4 py-2 text-sm transition-colors ${
-        accessible
-          ? "hover:bg-muted/60 cursor-pointer"
-          : "cursor-default opacity-50"
-      }`}
-    >
-      {/* Status icon */}
-      <div className="shrink-0">
-        {lesson.completed ? (
-          <CheckCircle2 className="size-4 text-emerald-500" />
-        ) : accessible ? (
-          <Play className="text-muted-foreground size-4" />
-        ) : (
-          <Lock className="text-muted-foreground size-4" />
+    <div className="bg-card flex flex-col overflow-hidden rounded-4xl border">
+      <div className="flex flex-col gap-2 border-b p-4 px-6">
+        <div className="flex items-center justify-between">
+          <p className="line-clamp-2 text-lg font-semibold">{courseTitle}</p>
+        </div>
+
+        {enrolled && (
+          <p className="text-muted-foreground text-xs leading-relaxed font-medium">
+            <span>{modules.length} sections</span> ·{" "}
+            <span>{totalLessons} lessons</span> ·{" "}
+            <span>4h 30min total duration</span>
+          </p>
         )}
       </div>
 
-      {/* Title */}
-      <span
-        className={`flex-1 leading-snug ${lesson.completed ? "text-muted-foreground line-through" : ""}`}
-      >
-        {lesson.title}
-      </span>
-
-      {/* Right side */}
-      <div className="flex shrink-0 items-center gap-2">
-        {lesson.isPreview && !enrolled && (
-          <Badge variant="secondary" className="px-2 py-0 text-xs">
-            Preview
-          </Badge>
-        )}
-        <span className="text-muted-foreground text-xs tabular-nums">
-          {lesson.duration}
-        </span>
+      <div className="flex flex-col space-y-1 overflow-y-auto p-1">
+        {modules.map((module, i) => (
+          <ModuleAccordion
+            key={module.id}
+            module={module}
+            index={i}
+            enrolled={enrolled}
+            defaultOpen={i === 0}
+            activeLessonId={activeLessonId}
+          />
+        ))}
       </div>
     </div>
   );
@@ -63,11 +63,13 @@ function ModuleAccordion({
   index,
   enrolled,
   defaultOpen,
+  activeLessonId,
 }: {
   module: Module;
   index: number;
   enrolled: boolean;
   defaultOpen: boolean;
+  activeLessonId?: string;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const totalDuration = module.lessons.length;
@@ -75,33 +77,54 @@ function ModuleAccordion({
 
   return (
     <div className="flex flex-col gap-2">
-      {/* Module header */}
-      <button
+      <Button
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "hover:bg-muted/40 flex w-full cursor-pointer items-center justify-between gap-4 rounded-3xl px-4 py-2 text-left transition-colors",
-          index === 0 && "bg-accent"
+          "group flex h-11 w-full cursor-pointer items-center justify-between gap-4 rounded-md px-4! py-4! text-left transition-colors",
+          index === 0 && "bg-muted-foreground/20"
         )}
+        variant="ghost"
+        size="lg"
       >
-        <p className="text-sm font-medium">
-          {String(index + 1).padStart(2, "0")}. {module.title}
-        </p>
-        <ChevronDown
-          className={`text-muted-foreground size-4 shrink-0 transition-transform duration-200 ${
-            open ? "rotate-180" : ""
-          }`}
-        />
-      </button>
+        <div
+          className={cn(
+            "text-muted-foreground group-hover:text-foreground flex items-center gap-4 text-base font-normal",
+            index === 0 && "text-foreground font-semibold"
+          )}
+        >
+          <span
+            className={cn(
+              "text-muted-foreground text-sm uppercase",
+              index === 0 && "text-foreground"
+            )}
+          >
+            {index < 9 && "0"}
+            {index + 1}.
+          </span>
+          {module.title}
+        </div>
 
-      {/* Lessons */}
+        <div className="flex items-center gap-4">
+          <span className="text-muted-foreground text-sm">
+            {module.totalDuration}
+          </span>
+          <ChevronRight
+            className={`text-muted-foreground size-4 shrink-0 transition-transform duration-200 ${
+              open ? "rotate-90" : ""
+            }`}
+          />
+        </div>
+      </Button>
+
       {open && (
-        <div className="mx-2 flex flex-col gap-1 pb-2">
+        <div className="flex flex-col gap-2 last:mb-2">
           {module.lessons.map((lesson, i) => (
             <LessonRow
               key={lesson.id}
               lesson={lesson}
               index={i}
               enrolled={enrolled}
+              isActive={lesson.id === activeLessonId}
             />
           ))}
         </div>
@@ -110,68 +133,92 @@ function ModuleAccordion({
   );
 }
 
-interface CourseModulesProps {
-  modules: Module[];
-  enrolled: boolean;
-  totalLessons: number;
-  completedLessons: number;
-}
-
-export default function CourseModules({
-  modules,
+function LessonRow({
+  lesson,
+  index,
   enrolled,
-  totalLessons,
-  completedLessons,
-}: CourseModulesProps) {
-  const progressPct = enrolled
-    ? Math.round((completedLessons / totalLessons) * 100)
-    : 0;
+  isActive,
+}: {
+  lesson: Module["lessons"][number];
+  index: number;
+  enrolled: boolean;
+  isActive: boolean;
+}) {
+  const accessible = enrolled || lesson.isPreview;
+  const [progress, setProgress] = useState(0);
+  const params = useParams();
+  const academySlug = params.academySlug as string;
+  const courseId = params.courseId as string;
 
-  return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border">
-      {/* Panel header */}
-      <div className="flex flex-col gap-4 border-b p-4 px-6">
-        <div className="flex items-center justify-between">
-          <p className="font-semibold">Course Content</p>
-          <span className="text-muted-foreground text-xs">
-            {totalLessons} lessons
+  useEffect(() => {
+    setProgress(Math.random() * 100);
+  }, []);
+
+  const content = (
+    <div
+      className={`group flex items-center justify-between gap-4 rounded-full px-2 py-1 text-sm transition-colors ${
+        accessible
+          ? "hover:bg-muted/60 cursor-pointer"
+          : "cursor-default opacity-50"
+      } ${isActive && "bg-muted/60"}`}
+    >
+      <div className="flex items-center gap-4">
+        <Button
+          size="icon-lg"
+          className={cn("", {
+            "text-muted-foreground": !isActive,
+          })}
+          variant="ghost"
+        >
+          {isActive ? (
+            <Pause className="size-3" fill="currentColor" />
+          ) : (
+            <Play className="size-3" fill="currentColor" />
+          )}
+        </Button>
+
+        <span className="flex flex-col gap-1">
+          <span
+            className={cn(
+              "text-muted-foreground group-hover:text-foreground leading-snug",
+              isActive && "text-foreground! font-medium"
+            )}
+          >
+            {lesson.title}
           </span>
-        </div>
-
-        {/* Progress bar — only visible when enrolled */}
-        {enrolled && (
-          <div className="flex flex-col gap-2">
-            <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
-              <div
-                className="bg-foreground h-full rounded-full transition-all duration-500"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-            <p className="text-muted-foreground text-xs leading-relaxed">
-              <span className="text-foreground font-medium">
-                {completedLessons}/{totalLessons}
-              </span>{" "}
-              completed ·{" "}
-              <span className="text-foreground font-medium">
-                {progressPct}%
-              </span>
-            </p>
-          </div>
-        )}
+          <span
+            className={cn(
+              "text-muted-foreground text-xs",
+              isActive && "font-medium"
+            )}
+          >
+            {lesson.duration} min
+          </span>
+        </span>
       </div>
 
-      {/* Module list */}
-      <div className="flex flex-col gap-1 overflow-y-auto p-4">
-        {modules.map((module, i) => (
-          <ModuleAccordion
-            key={module.id}
-            module={module}
-            index={i}
-            enrolled={enrolled}
-            defaultOpen={i === 0}
-          />
-        ))}
+      <div className="flex shrink-0 items-center gap-2">
+        {lesson.isPreview && !enrolled && (
+          <Badge variant="secondary" className="px-2 py-0 text-xs">
+            Preview
+          </Badge>
+        )}
+        {lesson.completed && (
+          <span className="mx-1 rounded-full bg-green-500 p-0.5">
+            <Check className="size-3 text-white" />
+          </span>
+        )}
       </div>
     </div>
   );
+
+  if (accessible) {
+    return (
+      <Link href={`/dashboard/courses/${courseId}/lessons/${lesson.id}`}>
+        {content}
+      </Link>
+    );
+  }
+
+  return content;
 }

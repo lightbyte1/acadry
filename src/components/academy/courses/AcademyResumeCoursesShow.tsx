@@ -193,7 +193,7 @@ export default function AcademyResumeCoursesShow() {
   return (
     <div className="flex w-full flex-col gap-4 pt-4 sm:gap-6 sm:pt-6">
       <div className="flex items-center justify-between">
-        <div>
+        <div className="flex flex-col">
           <h3 className="text-2xl font-medium tracking-tight">
             Continue learning
           </h3>

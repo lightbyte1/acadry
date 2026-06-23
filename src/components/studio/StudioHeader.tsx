@@ -15,13 +15,12 @@ import { Link } from "@/i18n/navigation";
 import { useParams } from "next/navigation";
 import DarkModeToggle from "../shared/DarkModeToggle";
 import DashboardNotificationsButton from "../shared/DashboardNotificationsButton";
-import Profile from "../shared/Profile";
-import { Separator } from "../ui/separator";
+import UserProfile from "../shared/UserProfile";
 import { SidebarTrigger } from "../ui/sidebar";
 import { Skeleton } from "../ui/skeleton";
 
-export default function DashboardHeader() {
-  const { user } = useDashboard();
+export default function StudioHeader() {
+  const { user, profile } = useDashboard();
   const params = useParams<{ orgId?: string; tenantId?: string }>();
 
   const { data: orgs = [], isLoading: isLoadingOrgs } = useUserOrganizations(
@@ -34,10 +33,9 @@ export default function DashboardHeader() {
   const currentOrg = orgs.find((o) => o.id === params.orgId);
 
   return (
-    <div className="flex max-h-12 min-h-12 items-center justify-between gap-4 border-b p-4">
+    <div className="flex max-h-12 min-h-12 items-center justify-between gap-4 px-4 py-8">
       <div className="flex h-5 items-center gap-4">
         <SidebarTrigger />
-        <Separator orientation="vertical" />
 
         <Breadcrumb>
           <BreadcrumbList>
@@ -94,7 +92,7 @@ export default function DashboardHeader() {
       <div className="flex items-center gap-2">
         <DarkModeToggle />
         <DashboardNotificationsButton />
-        <Profile />
+        <UserProfile profile={profile} context="studio" variant="avatar" />
       </div>
     </div>
   );

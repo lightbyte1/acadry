@@ -1,6 +1,3 @@
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { CheckCircle2, Clock, PlayCircle, Share2, Star } from "lucide-react";
 import type { Course } from "./types";
 
 interface CourseHeroProps {
@@ -15,18 +12,14 @@ export default function CourseHero({
   onEnroll,
 }: CourseHeroProps) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">{course.category}</Badge>
-        </div>
-
-        <h1 className="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">
-          {course.title}
-        </h1>
+    <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex w-full flex-1 flex-col gap-2">
+        {/* <div className="flex flex-wrap items-center gap-2">
+          <Badge>{course.category}</Badge>
+        </div> */}
 
         {/* Meta row */}
-        <div className="text-muted-foreground flex flex-wrap items-center gap-4 text-sm">
+        {/* <div className="text-muted-foreground flex flex-wrap items-center gap-4 text-sm">
           <span className="flex items-center gap-1.5">
             <PlayCircle className="size-4" />
             <span className="text-foreground font-medium">
@@ -47,25 +40,29 @@ export default function CourseHero({
             </span>
             <span>({course.reviewCount.toLocaleString()} reviews)</span>
           </span>
-        </div>
+        </div> */}
+        <p className="lead text-base">{course.category}</p>
+        <h1 className="line-clamp-2 w-full text-base leading-tight font-semibold tracking-tight sm:text-2xl">
+          {course.title}
+        </h1>
       </div>
 
       {/* Actions */}
-      <div className="flex shrink-0 items-center gap-4">
+      {/* <div className="flex items-center gap-4">
         {enrolled ? (
           <p className="text-muted-foreground flex items-center gap-2 text-sm">
             <CheckCircle2 className="size-4" />
             You've enrolled to this course
-          </p>
-        ) : (
-          <Button onClick={onEnroll} className="rounded-full px-6">
+            </p>
+            ) : (
+              <Button onClick={onEnroll} className="rounded-full px-6">
             Enroll — {course.price}
           </Button>
         )}
         <Button variant="ghost" size="icon" className="rounded-full">
           <Share2 className="size-4" />
         </Button>
-      </div>
+      </div> */}
     </div>
   );
 }

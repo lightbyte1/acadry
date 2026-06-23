@@ -34,6 +34,7 @@ export type NavigationItem = {
   title: string;
   icon: LucideIcon;
   url: string;
+  exactMatch?: boolean;
   submenuMode?: "always" | "collapsible";
   items?: NavigationSubItem[];
   isLoading?: boolean;
@@ -46,10 +47,13 @@ export type NavigationGroup = {
   items: NavigationItem[];
 };
 
-function isActive(pathname: string, url: string): boolean {
-  if (url === "/dashboard")
-    return pathname === url || pathname === "/dashboard/";
-  return pathname === url || pathname.startsWith(url + "/");
+function isActive(pathname: string, url: string, exactMatch = false): boolean {
+  if (pathname === url) return true;
+  if (exactMatch) return false;
+  const urlSegments = url.split("/").filter(Boolean);
+  const pathSegments = pathname.split("/").filter(Boolean);
+  if (pathSegments.length <= urlSegments.length) return false;
+  return urlSegments.every((seg, i) => pathSegments[i] === seg);
 }
 
 function SubItems({
@@ -103,7 +107,7 @@ export function NavItem({
   size?: "default" | "sm" | "lg";
 }) {
   const pathname = usePathname();
-  const active = isActive(pathname, item.url);
+  const active = isActive(pathname, item.url, item.exactMatch);
   const hasSubItems = item.items && item.items.length > 0;
   const Icon = item.icon;
 
@@ -149,7 +153,10 @@ export function NavItem({
               tooltip={item.title}
               isActive={active}
               size={size}
-              className={cn("", className)}
+              className={cn(
+                "text-sidebar-foreground data-active:bg-sidebar-accent/10",
+                className
+              )}
             >
               {content}
               <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />

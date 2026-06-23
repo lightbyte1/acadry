@@ -15,12 +15,12 @@ interface CourseTabsProps {
 export default function CourseTabs({ course, enrolled }: CourseTabsProps) {
   return (
     <Tabs defaultValue="overview">
-      <TabsList className="h-auto w-full justify-start gap-1 rounded-none bg-transparent p-0">
+      <TabsList className="h-auto w-full justify-start">
         {(["overview", "files", "reviews", "faq"] as const).map((tab) => (
           <TabsTrigger
             key={tab}
             value={tab}
-            className="data-[state=active]:border-foreground border-transparent p-2 text-sm capitalize data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+            className="data-[state=active]:bg-muted-foreground/20 p-2 text-sm capitalize data-[state=active]:shadow-none"
           >
             {tab === "overview"
               ? "Overview"
@@ -33,15 +33,15 @@ export default function CourseTabs({ course, enrolled }: CourseTabsProps) {
         ))}
       </TabsList>
 
-      <TabsContent value="overview" className="mt-6">
+      <TabsContent value="overview">
         <CourseOverview course={course} />
       </TabsContent>
 
-      <TabsContent value="files" className="mt-6">
+      <TabsContent value="files">
         <CourseFiles files={course.files} enrolled={enrolled} />
       </TabsContent>
 
-      <TabsContent value="reviews" className="mt-6">
+      <TabsContent value="reviews">
         <CourseReviews
           reviews={course.reviews}
           rating={course.rating}
@@ -49,7 +49,7 @@ export default function CourseTabs({ course, enrolled }: CourseTabsProps) {
         />
       </TabsContent>
 
-      <TabsContent value="faq" className="mt-6">
+      <TabsContent value="faq">
         <CourseFAQ faqs={course.faqs} />
       </TabsContent>
     </Tabs>

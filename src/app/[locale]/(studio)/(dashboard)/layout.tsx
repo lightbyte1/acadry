@@ -1,4 +1,4 @@
-import DashboardLayout from "@/components/studio/layouts/DashboardLayout";
+import StudioLayout from "@/components/studio/layouts/StudioLayout";
 import DashboardProvider from "@/contexts/dashboard/DashboardContext";
 
 import { getInitialAuthState } from "@/lib/server/auth/getInitialAuthState";
@@ -17,7 +17,7 @@ export default async function DashboardRootLayout({
 
   return (
     <DashboardProvider user={user} profile={profile}>
-      <DashboardLayout>{children}</DashboardLayout>
+      <StudioLayout>{children}</StudioLayout>
     </DashboardProvider>
   );
 }
