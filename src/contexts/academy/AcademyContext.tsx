@@ -26,7 +26,12 @@ interface Props {
   profile: TenantProfile;
 }
 
-export default function AcademyProvider({ children, user, tenant, profile }: Props) {
+export default function AcademyContextProvider({
+  children,
+  user,
+  tenant,
+  profile,
+}: Props) {
   return (
     <AcademyContext.Provider value={{ user, tenant, profile }}>
       {children}
@@ -34,10 +39,10 @@ export default function AcademyProvider({ children, user, tenant, profile }: Pro
   );
 }
 
-export function useAcademy() {
+export function useAcademyContext() {
   const ctx = useContext(AcademyContext);
   if (!ctx) {
-    throw new Error("useAcademy must be used within AcademyProvider");
+    throw new Error("useAcademyContext must be used within AcademyProvider");
   }
   return ctx;
 }

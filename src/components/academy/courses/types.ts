@@ -59,15 +59,11 @@ export interface Course {
   title: string;
   category: string;
   description: string;
-  whatYoullLearn: string[];
   lessons: number;
   duration: string;
-  rating: number;
-  reviewCount: number;
-  price: string;
-  previewVideoUrl?: string;
+  rate: number;
+  price: number;
   thumbnailUrl?: string;
-  instructor: Instructor;
   modules: Module[];
   files: CourseFile[];
   reviews: Review[];

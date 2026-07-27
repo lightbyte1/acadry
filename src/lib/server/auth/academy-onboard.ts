@@ -26,7 +26,7 @@ export async function academyOnboard(
   const { data: tenant } = await supabase
     .from("tenants")
     .select("id")
-    .eq("slug", academySlug)
+    .eq("subdomain", academySlug)
     .single();
 
   if (!tenant) {

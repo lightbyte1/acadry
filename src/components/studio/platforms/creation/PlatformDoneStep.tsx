@@ -49,10 +49,10 @@ function LinkGlyph({ className }: { className?: string }) {
 }
 
 export default function PlatformDoneStep({
-  orgId,
+  orgSlug,
   tenant,
 }: {
-  orgId: string;
+  orgSlug: string;
   tenant: TenantRow | null;
 }) {
   const t = useTranslations("platformCreation.doneStep");
@@ -61,13 +61,13 @@ export default function PlatformDoneStep({
   const [dashboardNavigatingState, setDashboardNavigatingState] =
     useState(false);
 
-  const slug = tenant?.slug ?? "";
-  const host = slug ? `https://${slug}.acadry.com` : "—";
+  const subdomain = tenant?.subdomain ?? "";
+  const host = subdomain ? `https://${subdomain}.acadry.com` : "—";
 
   const copyLink = async () => {
-    if (!slug) return;
+    if (!subdomain) return;
     try {
-      await navigator.clipboard.writeText(`${slug}.acadry.com`);
+      await navigator.clipboard.writeText(`${subdomain}.acadry.com`);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -78,7 +78,7 @@ export default function PlatformDoneStep({
   const goDashboard = () => {
     if (!tenant) return;
     setDashboardNavigatingState(true);
-    router.push(`/dashboard/orgs/${orgId}/platforms/${tenant.id}`);
+    router.push(`/dashboard/orgs/${orgSlug}/platforms/${tenant.slug}`);
   };
 
   if (!tenant) {
@@ -101,7 +101,7 @@ export default function PlatformDoneStep({
     <div className="relative flex w-full flex-col items-center gap-6 text-center">
       <div className="relative flex w-full flex-col items-center gap-4 text-center">
         <div
-          className="border-border bg-success text-foreground flex size-12 items-center justify-center rounded-full border"
+          className="border-border flex size-12 items-center justify-center rounded-full border bg-green-500/10 text-green-600 dark:text-green-500"
           aria-hidden
         >
           <CheckIconThin className="size-8" />

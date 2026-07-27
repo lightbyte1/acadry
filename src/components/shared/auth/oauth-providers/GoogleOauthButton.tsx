@@ -76,13 +76,15 @@ export default function GoogleOauthButton() {
 
   return (
     <Button
-      variant="outline"
-      className="flex w-full items-center justify-center gap-4"
+      variant="secondary"
+      className="relative flex w-full items-center justify-center gap-4"
       disabled={isLoading || isSubmitting}
       onClick={handleGoogleSignIn}
       type="button"
+      size="lg"
     >
-      <GoogleIcon /> <span>{translations("continueWithGoogle")}</span>
+      <GoogleIcon />
+      <span>{translations("continueWithGoogle")}</span>
     </Button>
   );
 }

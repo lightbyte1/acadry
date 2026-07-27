@@ -19,7 +19,7 @@ export default function AcademyLayout({ children }: { children: ReactNode }) {
         <div className="flex w-full flex-col">
           <AcademyHeader />
           {/* Outer bg-background — stable, never scrolls */}
-          <div className="bg-background flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto border md:mx-6 md:rounded-[2rem] md:shadow-sm">
+          <div className="bg-background flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto border md:mr-6 md:rounded-[2rem] md:shadow-sm">
             <div className="container pt-2">
               {/* Inner content — sole scroll container, scrollbar inside bg-background */}
               <div className="flex flex-1 flex-col">

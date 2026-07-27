@@ -26,7 +26,7 @@ const RECOMMENDED = MOCK_COURSES.filter(
 const RECOMMENDED_PUBLIC = RECOMMENDED.map((c, i) => ({
   ...c,
   price: i % 3 === 0 ? "Free" : `$${(19 + (i % 4) * 10).toString()}`,
-  rating: parseFloat((3.8 + (i % 12) * 0.1).toFixed(1)),
+  rate: parseFloat((3.8 + (i % 12) * 0.1).toFixed(1)),
   createdAt: c.completed === 0 ? "2025-01-15" : "2025-08-01",
   lastUpdatedAt: "2026-03-10",
 }));

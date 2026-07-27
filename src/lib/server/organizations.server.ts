@@ -42,6 +42,23 @@ export async function getOrganizationById(
   return data;
 }
 
+export async function getOrganizationBySlug(
+  slug: string
+): Promise<Organization | null> {
+  const supabase = await createServerClient();
+  const { data, error } = await supabase
+    .from("organizations")
+    .select("*")
+    .eq("slug", slug)
+    .single();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data;
+}
+
 export async function getOrganizationWithTenants(
   organizationId: string
 ): Promise<OrganizationWithTenants | null> {

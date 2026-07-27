@@ -36,7 +36,7 @@ export function StepShell({
         title={title}
         description={description}
         placement="center"
-        size="sm"
+        size="md"
         hasLogo
       />
 

@@ -44,8 +44,8 @@ export default function CourseTabs({ course, enrolled }: CourseTabsProps) {
       <TabsContent value="reviews">
         <CourseReviews
           reviews={course.reviews}
-          rating={course.rating}
-          reviewCount={course.reviewCount}
+          rating={course.rate}
+          reviewCount={course.reviews.length}
         />
       </TabsContent>
 

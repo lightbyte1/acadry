@@ -13,7 +13,7 @@ interface CourseVideoPlayerProps {
   lessonId?: string; // required when enrolled — drives the secure player
   watermarkLabel?: string; // e.g. student's phone number — required when enrolled
   previewVideoUrl?: string; // plain, unprotected preview/trailer clip
-  price: string;
+  price: number;
   onEnroll?: () => void;
 }
 

@@ -36,7 +36,7 @@ export default function CourseHero({
           <span className="flex items-center gap-1.5">
             <Star className="size-4" />
             <span className="text-foreground font-medium">
-              {course.rating.toFixed(1)}
+              {course.rate.toFixed(1)}
             </span>
             <span>({course.reviewCount.toLocaleString()} reviews)</span>
           </span>

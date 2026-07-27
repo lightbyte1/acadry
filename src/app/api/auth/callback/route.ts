@@ -1,3 +1,4 @@
+import { syncOAuthMetadata } from "@/lib/server/auth/syncOAuthMetadata";
 import { createServerClient } from "@/supabase/server";
 import { NextResponse } from "next/server";
 
@@ -15,6 +16,9 @@ export async function GET(request: Request) {
   if (error) {
     return NextResponse.redirect(`${origin}/auth/auth-code-error`);
   }
+
+  // Sync OAuth metadata (avatar_url) from the identity provider
+  await syncOAuthMetadata();
 
   // Redirect to dashboard — middleware handles the rest
   // Studio → checks saas_profiles → onboarding or dashboard

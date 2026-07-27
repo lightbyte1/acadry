@@ -16,10 +16,12 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { useLocale } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
 import Link from "next/link";
 
 export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
   const locale = useLocale();
+  const pathname = usePathname();
 
   const groups: NavigationGroup[] = React.useMemo(
     () => [
@@ -29,28 +31,28 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
         items: [
           {
             title: "Home",
-            icon: HomeSmileLinearIcon,
+            icon: <HomeSmileLinearIcon />,
             url: "/dashboard",
             exactMatch: true,
           },
           {
             title: "Courses",
-            icon: BookOpen,
+            icon: <BookOpen />,
             url: "/dashboard/courses",
           },
           {
             title: "Assignments",
-            icon: ClipboardList,
+            icon: <ClipboardList />,
             url: "/dashboard/assignments",
           },
           {
             title: "Live Sessions",
-            icon: Video,
+            icon: <Video />,
             url: "/dashboard/live-sessions",
           },
           {
             title: "Messages",
-            icon: MessageSquare,
+            icon: <MessageSquare />,
             url: "/dashboard/messages",
           },
         ],
@@ -61,17 +63,17 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
         items: [
           {
             title: "Flashcards",
-            icon: ClipboardList,
+            icon: <ClipboardList />,
             url: "/dashboard/flashcards",
           },
           {
             title: "Practice",
-            icon: Video,
+            icon: <Video />,
             url: "/dashboard/practice",
           },
           {
             title: "Notes",
-            icon: BookOpen,
+            icon: <BookOpen />,
             url: "/dashboard/notes",
           },
         ],
@@ -82,12 +84,12 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
         items: [
           {
             title: "Settings",
-            icon: ClipboardList,
+            icon: <ClipboardList />,
             url: "/dashboard/settings",
           },
           {
             title: "Support",
-            icon: MessageSquare,
+            icon: <MessageSquare />,
             url: "/dashboard/support",
           },
         ],
@@ -137,7 +139,7 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
           style={{ overscrollBehavior: "contain" }}
         >
           {groups.map((group) => (
-            <NavMain key={group.title} group={group} buttonSize="default" />
+            <NavMain key={group.title} group={group} buttonSize="default" pathname={pathname} />
           ))}
         </SidebarContent>
 

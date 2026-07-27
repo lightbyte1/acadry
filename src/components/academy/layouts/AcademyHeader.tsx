@@ -6,12 +6,12 @@ import DashboardNotificationsButton from "@/components/shared/DashboardNotificat
 import UserProfile from "@/components/shared/UserProfile";
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { useAcademy } from "@/contexts/academy/AcademyContext";
+import { useAcademyContext } from "@/contexts/academy/AcademyContext";
 import { Bookmark, CircleHelp } from "lucide-react";
 import { useParams } from "next/navigation";
 
 export default function AcademyHeader() {
-  const { profile, tenant } = useAcademy();
+  const { profile, tenant } = useAcademyContext();
   const params = useParams<{ academySlug: string }>();
 
   return (

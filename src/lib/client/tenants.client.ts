@@ -50,3 +50,21 @@ export async function fetchOrgTenantById(
 
   return data;
 }
+
+export async function fetchOrgTenantBySlug(
+  slug: string
+): Promise<Tenant | null> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("tenants")
+    .select("*")
+    .eq("slug", slug)
+    .single();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data;
+}

@@ -13,7 +13,7 @@ import { getStudioAuthState } from "@/services/auth/getStudioAuthState.services"
 import { createClient } from "@/supabase/middleware";
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
-import { rootDomain } from "./lib/utils";
+import { rootDomain } from "./config/routes";
 
 function extractSubdomain(request: NextRequest): string | null {
   const url = request.url;
@@ -164,6 +164,7 @@ export async function proxy(request: NextRequest) {
   let studioState: Awaited<ReturnType<typeof getStudioAuthState>>;
   try {
     studioState = await getStudioAuthState(supabase);
+    console.log(studioState.status);
   } catch {
     return NextResponse.rewrite(new URL("/connection-error", request.url));
   }

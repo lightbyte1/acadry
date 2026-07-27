@@ -1,5 +1,5 @@
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
-import { type NextRequest, NextResponse } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SAAS_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SAAS_SUPABASE_ANON_KEY;

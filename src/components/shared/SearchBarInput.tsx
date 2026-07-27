@@ -1,15 +1,23 @@
-import { Input } from "@/components/ui/input";
-import clsx from "clsx";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { cn } from "@/lib/utils";
 import { Search } from "lucide-react";
+import type { ComponentProps } from "react";
 
-export default function SearchBarInput({ className }: { className?: string }) {
+export default function SearchBarInput({
+  className,
+  placeholder = "Search...",
+  ...props
+}: ComponentProps<"input">) {
   return (
-    <div className="relative max-h-fit w-fit">
-      <Search className="text-muted-foreground pointer-events-none absolute inset-y-0 left-4 my-auto size-4" />
-      <Input
-        placeholder="Search..."
-        className={clsx("h-10 w-full flex-1 rounded-full pl-12", className)}
-      />
-    </div>
+    <InputGroup className={cn("h-10", className)}>
+      <InputGroupAddon align="inline-start">
+        <Search />
+      </InputGroupAddon>
+      <InputGroupInput placeholder={placeholder} {...props} />
+    </InputGroup>
   );
 }

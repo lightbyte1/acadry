@@ -9,32 +9,38 @@ export default function Heading({
   placement = "start",
   titleClassName,
   descriptionClassName,
+  className,
 }: {
   title: string;
-  description: string;
+  description?: string;
   hasLogo?: boolean;
   size?: "sm" | "md" | "lg";
   placement?: "start" | "center" | "end";
   titleClassName?: string;
   descriptionClassName?: string;
+  className?: string;
 }) {
   return (
     <div
       className={clsx(
-        "flex flex-col",
+        "flex flex-col gap-1",
         placement === "start" && "items-start",
         placement === "center" && "items-center",
         placement === "end" && "items-end",
-        titleClassName
+        className
       )}
     >
-      {hasLogo && <Logo />}
+      {hasLogo && (
+        <div className="mb-2">
+          <Logo />
+        </div>
+      )}
       <h1
         className={clsx(
-          "mt-4 font-medium",
-          size === "sm" && "text-xl md:text-2xl",
-          size === "md" && "text-3xl md:text-4xl",
-          size === "lg" && "text-4xl md:text-5xl",
+          "font-medium",
+          size === "sm" && "text-lg md:text-xl",
+          size === "md" && "text-xl md:text-2xl",
+          size === "lg" && "text-3xl md:text-4xl",
           placement === "start" && "text-start",
           placement === "center" && "text-center",
           placement === "end" && "text-end",
@@ -43,20 +49,22 @@ export default function Heading({
       >
         {title}
       </h1>
-      <p
-        className={clsx(
-          "lead mt-2 leading-6",
-          size === "sm" && "text-base",
-          size === "md" && "text-lg",
-          size === "lg" && "text-xl",
-          placement === "start" && "text-start",
-          placement === "center" && "text-center",
-          placement === "end" && "text-end",
-          descriptionClassName
-        )}
-      >
-        {description}
-      </p>
+      {description && (
+        <p
+          className={clsx(
+            "lead",
+            size === "sm" && "text-sm",
+            size === "md" && "text-base",
+            size === "lg" && "text-lg",
+            placement === "start" && "text-start",
+            placement === "center" && "text-center",
+            placement === "end" && "text-end",
+            descriptionClassName
+          )}
+        >
+          {description}
+        </p>
+      )}
     </div>
   );
 }

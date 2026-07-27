@@ -1,4 +1,5 @@
 // ─── SAAS ROUTES (acadry.com) ────────────────────────────
+export const rootDomain = "https://acadry.vercel.app";
 
 // Require auth + completed onboarding (full_name exists in saas_profiles)
 export const onboardingProtectedRoutes = ["/dashboard"];

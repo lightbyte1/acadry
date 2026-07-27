@@ -30,5 +30,7 @@ export function useDashboard() {
   if (!ctx) {
     throw new Error("useDashboard must be used within DashboardProvider");
   }
-  return ctx;
+  return {
+    ...ctx,
+  };
 }

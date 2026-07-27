@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Phone } from "lucide-react";
 import { SignInFormData } from "@/schemas/shared/auth/sign-in.schema";
-import { useFormContext } from "../FormContext";
+import { Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useFormContext } from "../FormContext";
 
 function PhoneIcon() {
   return (
@@ -35,12 +35,13 @@ export default function PhoneOauthButton() {
 
   return (
     <Button
-      variant="outline"
-      className="w-full flex items-center justify-center gap-4"
+      variant="secondary"
+      className="flex w-full items-center justify-center gap-4"
       disabled={form.formState.isSubmitting}
+      size="lg"
       type="button"
     >
-      <Phone className="col-span-1" />{" "}
+      <Phone className="col-span-1" fill="currentColor" />{" "}
       <span>{translations("continueWithPhone")}</span>
     </Button>
   );

@@ -21,6 +21,7 @@ import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import { Link } from "@/i18n/navigation";
 import { signOut } from "@/lib/server/auth/signOut";
+import { cn } from "@/lib/utils";
 import clsx from "clsx";
 import { HelpCircle, LogOut, Monitor, Moon, Settings, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -32,6 +33,7 @@ import React from "react";
 export interface ProfileData {
   full_name?: string | null;
   avatar_url?: string | null;
+  oauth_avatar_url?: string | null;
   email?: string | null;
 }
 
@@ -58,11 +60,16 @@ export function ProfileAvatar({
       })}
     >
       <AvatarImage
-        src={profile.avatar_url || ""}
+        src={profile.oauth_avatar_url || profile.avatar_url || ""}
         alt={profile.full_name || "User"}
       />
-      <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
-        {initials}
+      <AvatarFallback
+        className={cn(
+          "bg-sidebar-primary text-sidebar-primary-foreground text-xs",
+          !profile && "bg-sidebar-primary/40"
+        )}
+      >
+        {profile ? <>{initials}</> : <Spinner className="text-muted" />}
       </AvatarFallback>
     </Avatar>
   );
@@ -154,7 +161,7 @@ function ThemeToggleRow() {
             size="icon"
             className={clsx(
               "size-8",
-              mounted && theme === value && "bg-accent text-accent-foreground"
+              mounted && theme === value && "bg-primary text-primary-foreground"
             )}
             disabled={!mounted}
             onClick={() => setTheme(value)}
@@ -238,7 +245,6 @@ function ProfilePopoverContent({
 
 interface UserProfileProps {
   profile: ProfileData;
-  /** "avatar" = icon-only trigger  |  "sidebar" = avatar + full name (sidebar nav) */
   variant: "avatar" | "sidebar";
   context?: "studio" | "academy";
 }

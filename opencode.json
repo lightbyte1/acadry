@@ -11,7 +11,8 @@
     "7. LAYOUT: Use early returns per variant. Avoid clsx sprawl.",
     "8. DEAD CODE: Remove unused state, imports, and variables.",
     "9. INTERACTIVITY: One clickable element per card. No nested Links.",
-    "10. VARIANT PATTERN: Prefer early returns over large conditional className expressions."
+    "10. VARIANT PATTERN: Prefer early returns over large conditional className expressions.",
+    "11. USE PNPM: We're on pnpm, use it always and don't use npm."
   ],
   "mcp": {
     "supabase": {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useAcademy } from "@/contexts/academy/AcademyContext";
+import { useAcademyContext } from "@/contexts/academy/AcademyContext";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
 
 function StudioWelcome() {
@@ -15,7 +15,7 @@ function StudioWelcome() {
 }
 
 function AcademyWelcome() {
-  const { profile } = useAcademy();
+  const { profile } = useAcademyContext();
   return (
     <WelcomeContent
       fullName={profile.full_name}

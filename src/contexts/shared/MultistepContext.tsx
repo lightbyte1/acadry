@@ -69,6 +69,7 @@ interface MultistepProviderProps {
   animated?: boolean;
   animationDuration?: number;
   className?: string;
+  children?: ReactNode;
 }
 
 export default function MultistepProvider({
@@ -82,6 +83,7 @@ export default function MultistepProvider({
   animated = false,
   animationDuration = 250,
   className,
+  children,
 }: MultistepProviderProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
@@ -334,6 +336,7 @@ export default function MultistepProvider({
         data-current-step={currentStep}
         style={animated ? animStyles[animState] : undefined}
       >
+        {children}
         {steps[currentStep]}
       </div>
     </MultistepContext.Provider>

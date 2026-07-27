@@ -180,7 +180,7 @@ function LessonRow({
         <span className="flex flex-col gap-1">
           <span
             className={cn(
-              "text-muted-foreground group-hover:text-foreground leading-snug",
+              "text-foreground group-hover:text-foreground leading-snug",
               isActive && "text-foreground! font-medium"
             )}
           >

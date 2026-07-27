@@ -1,3 +1,4 @@
+import Heading from "@/components/shared/Heading";
 import { ReactNode } from "react";
 
 export default function PageHeader({
@@ -5,17 +6,21 @@ export default function PageHeader({
   description,
   action,
 }: {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   action?: ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between">
-      <div className="flex flex-col space-y-1">
-        <h3 className="text-2xl font-medium tracking-tight">{title}</h3>
-        <p className="text-muted-foreground text-sm">{description}</p>
-      </div>
-      {action}
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {title && (
+        <Heading
+          title={title}
+          description={description}
+          size="md"
+          className="shrink-0"
+        />
+      )}
+      {action ? <div className="min-w-0">{action}</div> : null}
     </div>
   );
 }

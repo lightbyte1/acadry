@@ -2,10 +2,10 @@ import CSRProviders from "@/components/shared/providers/CSRProviders";
 import { Toaster } from "@/components/ui/sonner";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
-// import { GeistSans } from "geist/font/sans";
-import { Inter } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { Inter } from "next/font/google";
 
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -45,7 +45,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       suppressHydrationWarning
     >
       <body
-        className={`${InterFont.className} antialiased`}
+        className={`${GeistSans.className} antialiased`}
         style={{ scrollbarGutter: "stable" }}
       >
         <CSRProviders>

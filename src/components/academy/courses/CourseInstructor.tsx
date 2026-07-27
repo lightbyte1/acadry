@@ -20,7 +20,7 @@ export default function CourseInstructor({
       <div className="flex items-center gap-2">
         <Avatar className="size-12">
           <AvatarImage
-            src="https://api.dicebear.com/10.x/lorelei/svg?size=48&seed=ad984lbs"
+            src={instructor.avatar}
             alt={instructor.name}
           />
           <AvatarFallback className="bg-muted text-sm font-medium">

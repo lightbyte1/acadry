@@ -21,7 +21,7 @@ export async function getAcademyAuthState(
     const { data: tenant } = await supabase
       .from("tenants")
       .select("*")
-      .eq("slug", subdomain)
+      .eq("subdomain", subdomain)
       .eq("status", "active")
       .single();
 

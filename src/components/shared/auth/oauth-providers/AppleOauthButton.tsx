@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { useFormContext } from "../FormContext";
 import { SignInFormData } from "@/schemas/shared/auth/sign-in.schema";
 import { useTranslations } from "next-intl";
+import { useFormContext } from "../FormContext";
 
 function AppleIcon() {
   return (
     <svg
-      fill="#000000"
+      fill="currentColor"
       width="24px"
       height="24px"
       viewBox="-52.01 0 560.035 560.035"
@@ -31,10 +31,11 @@ export default function AppleOauthButton() {
 
   return (
     <Button
-      variant="outline"
-      className="w-full flex items-center justify-center gap-4"
+      variant="secondary"
+      className="flex w-full items-center justify-center gap-4"
       disabled={form.formState.isSubmitting}
       type="button"
+      size="lg"
     >
       <AppleIcon /> <span>{translations("continueWithApple")}</span>
     </Button>

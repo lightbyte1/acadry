@@ -18,6 +18,7 @@ import {
 } from "@/schemas/studio/create-tenant.schema";
 import type { Database } from "@/types/supabase.types";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 import { Controller } from "react-hook-form";
 import { toast } from "sonner";
 import { StepShell } from "./StepShell";
@@ -41,6 +42,12 @@ export function PlatformSubjectStep({
     watch,
     formState: { errors, isSubmitting },
   } = form;
+
+  useEffect(() => {
+    if (errors.root?.message) {
+      toast.error(errors.root.message);
+    }
+  }, [errors.root?.message]);
 
   const handleContinue = async () => {
     await handleSubmit(async (data) => {
@@ -92,7 +99,6 @@ export function PlatformSubjectStep({
       {errors.subject?.message && (
         <AnimatedErrorMessage>{errors.subject.message}</AnimatedErrorMessage>
       )}
-      {errors.root?.message && toast.error(errors.root.message)}
     </StepShell>
   );
 }

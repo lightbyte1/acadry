@@ -1,3 +1,4 @@
+import { syncOAuthMetadata } from "@/lib/server/auth/syncOAuthMetadata";
 import { createServerClient } from "@/supabase/server";
 import { NextResponse } from "next/server";
 
@@ -15,6 +16,9 @@ export async function GET(request: Request) {
   if (error) {
     return NextResponse.redirect(`${origin}/auth/auth-code-error`);
   }
+
+  // Sync OAuth metadata (avatar_url) from the identity provider
+  await syncOAuthMetadata();
 
   const forwardedHost = request.headers.get("x-forwarded-host");
   const isLocal = process.env.NODE_ENV === "development";

@@ -14,7 +14,7 @@ export interface PublicCourse {
   lessons: number;
   category: string;
   price: string;
-  rating: number;
+  rate: number;
 }
 
 const GRADIENT = "bg-gradient-to-tl from-[#e05a5a] via-[#a855f7] to-[#3b82f6]";
@@ -89,7 +89,7 @@ export default function PublicCourseCard({
 
           {/* Bottom zone — always pinned */}
           <div className="mt-4 flex flex-col gap-3">
-            <StarRating rating={course.rating} />
+            <StarRating rating={course.rate} />
             <div className="flex items-center justify-between gap-3">
               <p className="text-xl font-medium tracking-tight">
                 {course.price}

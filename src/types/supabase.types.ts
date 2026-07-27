@@ -41,58 +41,55 @@ export type Database = {
     Tables: {
       courses: {
         Row: {
-          category: string | null;
+          category: string;
           created_at: string | null;
-          description: string | null;
+          description: string;
           duration: string | null;
           id: string;
-          instructor_id: string | null;
           lessons_count: number | null;
-          price: string | null;
-          preview_video_id: string | null;
-          rating: number | null;
-          review_count: number | null;
+          level: string;
+          price: number;
+          price_currency: string;
+          rate: number | null;
+          slug: string | null;
           status: string | null;
           tenant_id: string;
           thumbnail_url: string | null;
           title: string;
-          what_youll_learn: Json | null;
         };
         Insert: {
-          category?: string | null;
+          category: string;
           created_at?: string | null;
-          description?: string | null;
+          description: string;
           duration?: string | null;
           id?: string;
-          instructor_id?: string | null;
           lessons_count?: number | null;
-          price?: string | null;
-          preview_video_id?: string | null;
-          rating?: number | null;
-          review_count?: number | null;
+          level: string;
+          price: number;
+          price_currency: string;
+          rate?: number | null;
+          slug?: string | null;
           status?: string | null;
           tenant_id: string;
           thumbnail_url?: string | null;
           title: string;
-          what_youll_learn?: Json | null;
         };
         Update: {
-          category?: string | null;
+          category?: string;
           created_at?: string | null;
-          description?: string | null;
+          description?: string;
           duration?: string | null;
           id?: string;
-          instructor_id?: string | null;
           lessons_count?: number | null;
-          price?: string | null;
-          preview_video_id?: string | null;
-          rating?: number | null;
-          review_count?: number | null;
+          level?: string;
+          price?: number;
+          price_currency?: string;
+          rate?: number | null;
+          slug?: string | null;
           status?: string | null;
           tenant_id?: string;
           thumbnail_url?: string | null;
           title?: string;
-          what_youll_learn?: Json | null;
         };
         Relationships: [
           {
@@ -102,11 +99,46 @@ export type Database = {
             referencedRelation: "tenants";
             referencedColumns: ["id"];
           },
+        ];
+      };
+      course_instructors: {
+        Row: {
+          id: string;
+          course_id: string;
+          tenant_membership_id: string;
+          role: string;
+          created_at: string | null;
+          updated_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          course_id: string;
+          tenant_membership_id: string;
+          role: string;
+          created_at?: string | null;
+          updated_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          course_id?: string;
+          tenant_membership_id?: string;
+          role?: string;
+          created_at?: string | null;
+          updated_at?: string | null;
+        };
+        Relationships: [
           {
-            foreignKeyName: "courses_instructor_id_fkey";
-            columns: ["instructor_id"];
+            foreignKeyName: "fk_course_instructors_course";
+            columns: ["course_id"];
             isOneToOne: false;
-            referencedRelation: "instructors";
+            referencedRelation: "courses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "fk_course_instructors_tenant_membership";
+            columns: ["tenant_membership_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
             referencedColumns: ["id"];
           },
         ];
@@ -497,6 +529,7 @@ export type Database = {
           members_count: number;
           name: string;
           owner_id: string;
+          slug: string;
           tenants_count: number;
           updated_at: string | null;
         };
@@ -506,6 +539,7 @@ export type Database = {
           members_count?: number;
           name: string;
           owner_id: string;
+          slug?: string;
           tenants_count?: number;
           updated_at?: string | null;
         };
@@ -515,6 +549,7 @@ export type Database = {
           members_count?: number;
           name?: string;
           owner_id?: string;
+          slug?: string;
           tenants_count?: number;
           updated_at?: string | null;
         };
@@ -528,6 +563,7 @@ export type Database = {
           email: string | null;
           full_name: string | null;
           id: string;
+          oauth_avatar_url: string | null;
           updated_at: string | null;
           username: string | null;
         };
@@ -538,6 +574,7 @@ export type Database = {
           email?: string | null;
           full_name?: string | null;
           id: string;
+          oauth_avatar_url?: string | null;
           updated_at?: string | null;
           username?: string | null;
         };
@@ -548,6 +585,7 @@ export type Database = {
           email?: string | null;
           full_name?: string | null;
           id?: string;
+          oauth_avatar_url?: string | null;
           updated_at?: string | null;
           username?: string | null;
         };
@@ -607,6 +645,7 @@ export type Database = {
           plan: string | null;
           slug: string;
           status: string | null;
+          subdomain: string;
         };
         Insert: {
           billing_id?: string | null;
@@ -618,8 +657,9 @@ export type Database = {
           organization_id: string;
           owner_id: string;
           plan?: string | null;
-          slug: string;
+          slug?: string;
           status?: string | null;
+          subdomain: string;
         };
         Update: {
           billing_id?: string | null;
@@ -633,6 +673,7 @@ export type Database = {
           plan?: string | null;
           slug?: string;
           status?: string | null;
+          subdomain?: string;
         };
         Relationships: [
           {
@@ -715,6 +756,10 @@ export type Database = {
     Functions: {
       create_organization_with_owner: {
         Args: { org_name: string };
+        Returns: string;
+      };
+      generate_short_id: {
+        Args: { length?: number };
         Returns: string;
       };
     };

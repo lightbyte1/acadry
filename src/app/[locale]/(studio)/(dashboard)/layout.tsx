@@ -1,9 +1,9 @@
-import StudioLayout from "@/components/studio/layouts/StudioLayout";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import DashboardProvider from "@/contexts/dashboard/DashboardContext";
 
 import { getInitialAuthState } from "@/lib/server/auth/getInitialAuthState";
 import { redirect } from "next/navigation";
-import React from "react";
+import React, { CSSProperties } from "react";
 
 export default async function DashboardRootLayout({
   children,
@@ -17,7 +17,17 @@ export default async function DashboardRootLayout({
 
   return (
     <DashboardProvider user={user} profile={profile}>
-      <StudioLayout>{children}</StudioLayout>
+      <SidebarProvider
+        className="min-h-0 flex-1"
+        style={
+          {
+            "--sidebar-width": "16rem",
+            "--sidebar-width-icon": "4rem",
+          } as CSSProperties
+        }
+      >
+        {children}
+      </SidebarProvider>
     </DashboardProvider>
   );
 }

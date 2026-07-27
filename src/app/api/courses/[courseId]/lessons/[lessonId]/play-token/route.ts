@@ -14,7 +14,6 @@ export async function GET(
     { cookies: { get: (name) => cookieStore.get(name)?.value } }
   );
   const { courseId, lessonId } = await params;
-  console.log("COURSE ID: ", courseId, "LESSON ID: ", lessonId);
 
   const {
     data: { user },
@@ -49,8 +48,6 @@ export async function GET(
 
   const manifestUrl = getBunnyManifestUrl(lesson.bunny_video_id);
 
-  console.log(lesson.bunny_video_id, manifestUrl);
-
   const { url: playbackUrl, expires } = signBunnyUrl({
     url: manifestUrl,
     securityKey: process.env.BUNNY_TOKEN_SECURITY_KEY!,
@@ -58,8 +55,6 @@ export async function GET(
     isDirectory: true,
     pathAllowed: `/${lesson.bunny_video_id}/`,
   });
-
-  console.log(playbackUrl);
 
   supabase
     .from("video_access_logs")

@@ -1,8 +1,5 @@
 import { Fragment } from "react";
 import GoogleOauthButton from "./GoogleOauthButton";
-import AppleOauthButton from "./AppleOauthButton";
-import PhoneOauthButton from "./PhoneOauthButton";
-import FacebookOauthButton from "./FacebookOauthButton";
 
 export default function OauthProviders() {
   const authProviders = [
@@ -10,18 +7,14 @@ export default function OauthProviders() {
       name: "Google",
       component: <GoogleOauthButton />,
     },
-    {
-      name: "Apple",
-      component: <AppleOauthButton />,
-    },
-    {
-      name: "Facebook",
-      component: <FacebookOauthButton />,
-    },
-    {
-      name: "Phone",
-      component: <PhoneOauthButton />,
-    },
+    // {
+    //   name: "Apple",
+    //   component: <AppleOauthButton />,
+    // },
+    // {
+    //   name: "Phone",
+    //   component: <PhoneOauthButton />,
+    // },
   ];
 
   return (

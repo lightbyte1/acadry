@@ -1,6 +1,7 @@
 "use client";
 
 import OwnedCourseCard from "@/components/academy/courses/OwnedCourseCard";
+import { useTenantCourses } from "@/hooks/queries/shared/courses";
 import { Link } from "@/i18n/navigation";
 import { BookOpen } from "lucide-react";
 
@@ -170,7 +171,13 @@ const IN_PROGRESS = MOCK_COURSES.filter(
   (c) => c.completed > 0 && c.completed < c.lessons
 );
 
-export default function AcademyResumeCoursesShow() {
+export default function AcademyResumeCoursesShow({
+  academySlug,
+}: {
+  academySlug: string;
+}) {
+  const { data: tenantCourses } = useTenantCourses(academySlug);
+  console.log(tenantCourses);
   const courses = IN_PROGRESS.slice(0, 3);
   const isSingle = courses.length === 1;
 

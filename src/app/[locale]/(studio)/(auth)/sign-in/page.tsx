@@ -22,7 +22,7 @@ export default function StudioSignInPage() {
   ];
 
   return (
-    <div className="container-xl my-auto flex h-full items-center justify-center">
+    <div className="container-lg my-auto flex h-full items-center justify-center">
       <div className="flex min-w-full flex-col items-center justify-center space-y-4">
         <SignInFlowProvider>
           <MultistepProvider

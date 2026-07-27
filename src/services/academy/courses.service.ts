@@ -17,18 +17,19 @@ export type CourseLookupResult =
 export async function getAcademyCourse(
   supabase: SupabaseClient<Database>,
   tenantId: string,
-  courseId: string,
+  courseSlug: string,
   userId?: string
 ): Promise<CourseLookupResult> {
   try {
     const { data: course } = await supabase
       .from("courses")
       .select("*")
-      .eq("id", courseId)
+      .eq("slug", courseSlug)
       .eq("tenant_id", tenantId)
       .single();
 
     if (!course) {
+      console.log(courseSlug);
       return { status: "not_found" };
     }
 
@@ -38,7 +39,7 @@ export async function getAcademyCourse(
         .from("enrollments")
         .select("*")
         .eq("user_id", userId)
-        .eq("course_id", courseId)
+        .eq("course_id", course.id)
         .eq("tenant_id", tenantId)
         .maybeSingle();
       enrollment = enr ?? null;

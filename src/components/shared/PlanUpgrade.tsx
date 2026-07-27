@@ -92,23 +92,27 @@ export default function PlanUpgrade() {
               ease: [0.2, 0.1, 0.2, 1], // smooth cubic-bezier similar to ChatGPT
             }}
           >
-            <Card className="bg-sidebar-accent/50 border-sidebar-border mx-2 mb-2 min-w-[220px] overflow-x-hidden rounded-2xl p-3!">
+            <Card className="bg-primary dark:bg-sidebar border-sidebar-border min-w-[220px] overflow-x-hidden rounded-2xl p-3!">
               <div className="flex flex-col gap-4">
                 <div className="group flex items-start gap-3 transition-colors">
-                  <div className="bg-accent rounded-md p-1.5 transition-colors">
-                    <Sparkles className="text-accent-foreground size-4" />
+                  <div className="rounded-md p-1.5 transition-colors">
+                    <Sparkles className="text-primary-foreground dark:text-foreground size-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sidebar-foreground mb-0.5 text-sm font-medium">
+                    <div className="text-primary-foreground dark:text-foreground mb-0.5 text-sm font-medium">
                       Upgrade to Pro
                     </div>
-                    <div className="text-sidebar-foreground/70 text-xs leading-relaxed">
+                    <div className="text-primary-foreground/80 dark:text-muted-foreground text-xs leading-relaxed">
                       Unlock advanced features and get priority support
                     </div>
                   </div>
                 </div>
                 <Link href="/upgrade">
-                  <Button size="sm" variant="default" className="w-full">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="dark:bg-primary dark:text-primary-foreground w-full"
+                  >
                     Upgrade
                   </Button>
                 </Link>

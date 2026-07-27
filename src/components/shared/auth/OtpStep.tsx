@@ -171,6 +171,7 @@ export default function OtpStep() {
           title={translations("otp.title")}
           description={translations("otp.description", { email: targetEmail })}
           placement="center"
+          size="lg"
         />
         <FormContextProvider form={form}>
           <OtpForm />

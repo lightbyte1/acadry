@@ -118,7 +118,7 @@ export default function OwnedCourseCard({
       <Card className="flex h-full flex-col gap-0 overflow-hidden p-0">
         {/* Thumbnail — fixed height */}
         <div
-          className={`${GRADIENT} relative h-36 w-full shrink-0 rounded-2xl p-3`}
+          className={`${GRADIENT} relative h-36 w-full shrink-0 rounded-t-2xl p-3`}
         >
           <Badge
             variant="secondary"

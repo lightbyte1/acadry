@@ -51,6 +51,12 @@ function EmailForm() {
       onSubmit={handleSubmit(onSubmit)}
       className="flex w-full flex-col space-y-4"
     >
+      <OauthProviders />
+      <div className="flex w-full items-center gap-4">
+        <Separator className="w-full flex-1" />
+        <p className="muted m-0">Or</p>
+        <Separator className="w-full flex-1" />
+      </div>
       <div className="flex flex-col">
         <Input
           placeholder={translations("fields.email.placeholder")}
@@ -77,12 +83,6 @@ function EmailForm() {
       >
         {translations("oauthButtons.signIn")}
       </ActionButton>
-      <div className="flex w-full items-center gap-4">
-        <Separator className="w-full flex-1" />
-        <p className="muted m-0">Or</p>
-        <Separator className="w-full flex-1" />
-      </div>
-      <OauthProviders />
     </form>
   );
 }
@@ -102,6 +102,7 @@ export default function EmailStep() {
         title={translations("title")}
         description={translations("description")}
         placement="center"
+        size="lg"
       />
       <FormContextProvider form={form}>
         <EmailForm />
