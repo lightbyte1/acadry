@@ -49,10 +49,8 @@ function LinkGlyph({ className }: { className?: string }) {
 }
 
 export default function PlatformDoneStep({
-  orgSlug,
   tenant,
 }: {
-  orgSlug: string;
   tenant: TenantRow | null;
 }) {
   const t = useTranslations("platformCreation.doneStep");
@@ -78,7 +76,7 @@ export default function PlatformDoneStep({
   const goDashboard = () => {
     if (!tenant) return;
     setDashboardNavigatingState(true);
-    router.push(`/dashboard/orgs/${orgSlug}/platforms/${tenant.slug}`);
+    router.push(`/dashboard/platforms/${tenant.slug}`);
   };
 
   if (!tenant) {

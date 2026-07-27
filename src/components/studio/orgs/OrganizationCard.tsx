@@ -33,7 +33,10 @@ export default function OrganizationCard({
   slug,
 }: Organization) {
   return (
-    <Item variant="muted" className="relative min-w-full overflow-hidden">
+    <Item
+      variant="muted"
+      className="relative flex min-w-full items-center overflow-hidden"
+    >
       <Link href={`/dashboard/orgs/${slug}`} className="absolute inset-0" />
       <ItemMedia variant="icon" className="rounded-full">
         <Avatar>
@@ -41,13 +44,13 @@ export default function OrganizationCard({
         </Avatar>
       </ItemMedia>
       <div className="flex flex-col gap-1">
-        <ItemTitle className="text-sm">
+        <ItemTitle className="text-base">
           {name}{" "}
           <Badge variant="outline" className="text-xs!">
             Owner
           </Badge>
         </ItemTitle>
-        <ItemDescription className="text-xs">
+        <ItemDescription>
           Pro Plan · {tenants_count} Platforms · {members_count} Member
         </ItemDescription>
       </div>

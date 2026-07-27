@@ -58,7 +58,6 @@ export type SidebarConfig = {
 
 function isActive(pathname: string, url: string, exactMatch = false): boolean {
   if (pathname === url) return true;
-  if (exactMatch) return false;
   return pathname.startsWith(url.endsWith("/") ? url : `${url}/`);
 }
 

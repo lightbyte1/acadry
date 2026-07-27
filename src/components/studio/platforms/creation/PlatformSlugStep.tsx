@@ -1,10 +1,10 @@
 "use client";
 
-import { useFormContext } from "@/components/shared/auth/FormContext";
 import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
+import { useFormContext } from "@/components/shared/auth/FormContext";
 import { Input } from "@/components/ui/input";
 import useMultistep from "@/hooks/shared/useMultistep";
-import { checkSlugAvailability } from "@/lib/server/tenants/create-tenant";
+import { checkSlugAvailability } from "@/lib/server/tenants.server";
 import { CreateTenantFormData } from "@/schemas/studio/create-tenant.schema";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";

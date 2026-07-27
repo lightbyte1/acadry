@@ -13,22 +13,26 @@ import {
 } from "@/schemas/studio/create-tenant.schema";
 import type { Database } from "@/types/supabase.types";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { redirect } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useOrg } from "@/contexts/dashboard/OrgContext";
 
 type TenantRow = Database["public"]["Tables"]["tenants"]["Row"];
 
-export default function PlatformCreationPage() {
-  const { org } = useOrg();
+export default function StudioPlatformCreationMultiStepForm({
+  orgId,
+}: {
+  orgId: string;
+}) {
   const schema = useCreateTenantSchema();
   const [createdTenant, setCreatedTenant] = useState<TenantRow | null>(null);
+
+  if (!orgId) redirect("/dashboard/orgs");
 
   const form = useForm<CreateTenantFormData>({
     resolver: zodResolver(schema) as any,
     mode: "onChange",
     defaultValues: { name: "", slug: "" },
-    // subject intentionally omitted — starts empty, validated on submit
   });
 
   const steps = [
@@ -36,10 +40,10 @@ export default function PlatformCreationPage() {
     <PlatformSlugStep key="slug" />,
     <PlatformSubjectStep
       key="subject"
-      orgId={org.id}
+      orgId={orgId}
       onSuccess={setCreatedTenant}
     />,
-    <PlatformDoneStep key="done" orgSlug={org.slug} tenant={createdTenant} />,
+    <PlatformDoneStep key="done" tenant={createdTenant} />,
   ];
 
   return (

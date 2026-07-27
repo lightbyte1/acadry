@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Course } from "@/types/index.t";
-import { ImageIcon, User2 } from "lucide-react";
+import { ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 
@@ -57,13 +57,13 @@ export default function StudioCourseCard({
           </div>
         </div>
         <div className="flex flex-wrap items-center">
-          <span className="text-muted-foreground text-sm">
+          {/* <span className="text-muted-foreground text-sm">
             <User2 /> Created by <span>Yassin Mashaly</span>
           </span>
           ·{" "}
           <span className="text-muted-foreground text-sm">
             <User2 /> Created by <span>Yassin Mashaly</span>
-          </span>
+          </span> */}
         </div>
 
         {/* <div className="flex items-center justify-between gap-2">

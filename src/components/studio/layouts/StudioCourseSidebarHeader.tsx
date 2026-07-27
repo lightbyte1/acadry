@@ -16,7 +16,7 @@ export function CourseHeader({
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <SidebarMenuButton asChild size="lg">
+        <SidebarMenuButton asChild>
           <Link href={backHref}>
             <ArrowLeft className="size-4" />
             <span className="truncate font-medium">{title}</span>

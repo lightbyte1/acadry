@@ -24,7 +24,7 @@ export default function OrgPage() {
             searchPlaceholder="Search for platforms"
             sortOrder={sortOrder}
             onSortOrderChange={setSortOrder}
-            createHref={`/dashboard/orgs/${org.slug}/platforms/new`}
+            createHref={`/dashboard/platforms/new?orgId=${org.id}`}
             createLabel="Create Platform"
           />
         }

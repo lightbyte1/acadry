@@ -255,9 +255,7 @@ function CourseBasicInfoForm() {
       return;
     }
 
-    router.push(
-      `/${locale}/dashboard/orgs/${orgSlug}/platforms/${tenantSlug}/courses/${slug}`
-    );
+    router.push(`/${locale}/dashboard/platforms/${tenantSlug}/courses/${slug}`);
   };
 
   return (

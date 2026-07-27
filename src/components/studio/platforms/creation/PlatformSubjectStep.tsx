@@ -1,7 +1,7 @@
 "use client";
 
-import { useFormContext } from "@/components/shared/auth/FormContext";
 import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
+import { useFormContext } from "@/components/shared/auth/FormContext";
 import {
   Select,
   SelectContent,
@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import useMultistep from "@/hooks/shared/useMultistep";
-import { createTenant } from "@/lib/server/tenants/create-tenant";
+import { createTenant } from "@/lib/server/tenants.server";
 import {
   CreateTenantFormData,
   SUBJECT_TRANSLATION_KEYS,
