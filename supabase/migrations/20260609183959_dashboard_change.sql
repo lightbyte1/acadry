@@ -1,0 +1,1 @@
+-- placeholder: this migration was applied directly via the Supabase dashboard, not the CLI
