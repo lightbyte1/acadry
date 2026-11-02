@@ -129,6 +129,10 @@
 
 :root {
   --radius: 0.675rem;
+  --lesson-editor-title-font-size: 1.75rem;
+  --lesson-editor-title-line-height: 1.2;
+  --lesson-editor-title-letter-spacing: -0.02em;
+  --lesson-editor-status-font-size: 0.8125rem;
   --card: oklch(1 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
@@ -412,4 +416,18 @@
   .container-7xl {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8;
   }
+}
+
+input.lesson-editor-title {
+  font-size: var(--lesson-editor-title-font-size);
+  line-height: var(--lesson-editor-title-line-height);
+  letter-spacing: var(--lesson-editor-title-letter-spacing);
+}
+
+.lesson-editor-status {
+  font-size: var(--lesson-editor-status-font-size);
+}
+
+.lesson-editor-keyboard-tooltip {
+  animation: none !important;
 }
