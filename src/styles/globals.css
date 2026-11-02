@@ -428,6 +428,12 @@ input.lesson-editor-title {
   font-size: var(--lesson-editor-status-font-size);
 }
 
+.lesson-editor-section-label {
+  font-size: var(--lesson-editor-status-font-size);
+  line-height: 1rem;
+  font-weight: 500;
+}
+
 .lesson-editor-keyboard-tooltip {
   animation: none !important;
 }
