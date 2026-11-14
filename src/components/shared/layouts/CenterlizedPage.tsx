@@ -21,10 +21,6 @@ export default function CenterlizedPage({
       <div className={cn("mx-auto w-full max-w-xl p-0 md:p-8", className)}>
         {children}
       </div>
-
-      <small className="text-muted-foreground absolute bottom-12 text-center text-xs">
-        {translations("copyright", { year: currentYear })}
-      </small>
     </div>
   );
 }

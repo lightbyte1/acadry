@@ -6,9 +6,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import type { FAQ } from "../types";
+import type { FAQRow } from "../types";
 
-export default function CourseFAQ({ faqs }: { faqs: FAQ[] }) {
+export default function CourseFAQ({ faqs }: { faqs: FAQRow[] }) {
   if (faqs.length === 0) {
     return (
       <p className="text-muted-foreground py-10 text-center text-sm">

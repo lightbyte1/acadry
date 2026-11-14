@@ -1,7 +1,7 @@
-// components/studio/layouts/DashboardZoneLayout.tsx
 import StudioShell from "@/components/studio/layouts/StudioShell";
 import { DashboardSidebar } from "@/components/studio/sidebars/DashboardSidebar";
 import type { SidebarConfig } from "@/components/ui/nav-main";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import type { ReactNode } from "react";
 
 export function DashboardZoneLayout({
@@ -13,8 +13,10 @@ export function DashboardZoneLayout({
 }) {
   return (
     <div className="flex w-full">
-      <DashboardSidebar config={config} />
-      <StudioShell>{children}</StudioShell>
+      <SidebarProvider style={{ ...config.styles }}>
+        <DashboardSidebar config={config} />
+        <StudioShell>{children}</StudioShell>
+      </SidebarProvider>
     </div>
   );
 }

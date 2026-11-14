@@ -1,5 +1,5 @@
 import { Star } from "lucide-react";
-import type { Review } from "../types";
+import type { ReviewRow } from "../types";
 
 function StarRow({ rating }: { rating: number }) {
   return (
@@ -14,17 +14,17 @@ function StarRow({ rating }: { rating: number }) {
   );
 }
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({ review }: { review: ReviewRow }) {
   return (
     <div className="flex flex-col gap-2 py-4">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="bg-muted flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
-            {review.author[0]}
+            {review.user_id[0]}
           </div>
           <div>
-            <p className="text-sm font-medium">{review.author}</p>
-            <p className="text-muted-foreground text-xs">{review.date}</p>
+            <p className="text-sm font-medium">{review.user_id}</p>
+            <p className="text-muted-foreground text-xs">{review.created_at}</p>
           </div>
         </div>
         <StarRow rating={review.rating} />
@@ -37,7 +37,7 @@ function ReviewCard({ review }: { review: Review }) {
 }
 
 interface CourseReviewsProps {
-  reviews: Review[];
+  reviews: ReviewRow[];
   rating: number;
   reviewCount: number;
 }

@@ -22,18 +22,25 @@ export default function AcademySignInPage() {
   ];
 
   return (
-    <div className="container-xl my-auto flex h-full items-center justify-center">
-      <div className="flex min-w-full flex-col items-center justify-center space-y-4">
-        <SignInFlowProvider>
-          <MultistepProvider
-            className="min-w-full"
-            steps={steps}
-            stepConfigs={stepConfigs}
-            onComplete={() => {}}
-            onError={() => {}}
-          />
-        </SignInFlowProvider>
+    <div className="flex min-h-screen w-full flex-col">
+      <div className="container-xl flex flex-1 items-center justify-center">
+        <div className="flex min-w-full flex-col items-center justify-center space-y-4">
+          <SignInFlowProvider>
+            <MultistepProvider
+              className="min-w-full"
+              steps={steps}
+              stepConfigs={stepConfigs}
+              onComplete={() => {}}
+              onError={() => {}}
+            />
+          </SignInFlowProvider>
+        </div>
       </div>
+      <footer className="w-full pb-6 pt-4 text-center">
+        <p className="text-muted-foreground text-xs">
+          Acadry &copy; 2026
+        </p>
+      </footer>
     </div>
   );
 }

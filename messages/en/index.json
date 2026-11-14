@@ -4,7 +4,7 @@
     "description": "Sign in now to quickly start building your own educational platform.",
     "fields": {
       "email": {
-        "placeholder": "Email Address",
+        "placeholder": "example@gmail.com",
         "requiredMessage": "Email Address is required",
         "invalidMessage": "Please enter a valid email address"
       }
@@ -132,5 +132,18 @@
       "computerScience": "Computer Science",
       "other": "Other"
     }
+  },
+  "coursePricing": {
+    "title": "Course Pricing",
+    "description": "Set the price students will pay to enroll in this course.",
+    "saveChanges": "Save changes",
+    "unsavedChanges": "You have unsaved changes",
+    "saveSuccess": "Price updated successfully",
+    "saveError": "Failed to update price. Please try again.",
+    "validation": {
+      "invalid": "Please enter a valid price",
+      "currency": "Please select a valid currency"
+    },
+    "dismiss": "Dismiss"
   }
 }

@@ -1,9 +1,9 @@
 import AcademyLayout from "@/components/academy/layouts/AcademyLayout";
 import { ConnectionError } from "@/components/shared/ConnectionError";
 import AcademyProvider from "@/contexts/academy/AcademyContext";
-import { createServerClient } from "@/supabase/server";
 import { getAcademyAuthState } from "@/services/auth/getAcademyAuthState.services";
-import { notFound, redirect } from "next/navigation";
+import { createServerClient } from "@/supabase/server";
+import { redirect } from "next/navigation";
 import React from "react";
 
 export default async function AcademyRootLayout({
@@ -19,16 +19,24 @@ export default async function AcademyRootLayout({
   try {
     state = await getAcademyAuthState(supabase, academySlug);
   } catch {
-    return <AcademyLayout><ConnectionError /></AcademyLayout>;
+    return (
+      <AcademyLayout>
+        <ConnectionError />
+      </AcademyLayout>
+    );
   }
 
   if (state.status === "connection_error") {
-    return <AcademyLayout><ConnectionError /></AcademyLayout>;
+    return (
+      <AcademyLayout>
+        <ConnectionError />
+      </AcademyLayout>
+    );
   }
 
   switch (state.status) {
     case "tenant_not_found":
-      notFound();
+      <div>Tenant not found.</div>;
     case "not_authenticated":
       redirect(`/t/${academySlug}/sign-in`);
     case "needs_onboarding":
@@ -37,7 +45,11 @@ export default async function AcademyRootLayout({
       redirect(`/t/${academySlug}/suspended`);
     case "ready":
       return (
-        <AcademyProvider user={state.user} tenant={state.tenant} profile={state.profile}>
+        <AcademyProvider
+          user={state.user}
+          tenant={state.tenant}
+          profile={state.profile}
+        >
           <AcademyLayout>{children}</AcademyLayout>
         </AcademyProvider>
       );

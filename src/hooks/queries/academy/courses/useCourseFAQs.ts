@@ -1,4 +1,4 @@
-import { fetchCourseFAQs } from "@/lib/client/courses.client";
+import { fetchCourseFAQs } from "@/lib/client/course/courses.client";
 import { useQuery } from "@tanstack/react-query";
 
 export function useCourseFAQs(courseId: string) {

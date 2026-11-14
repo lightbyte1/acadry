@@ -38,7 +38,6 @@ export default function AcademyCourseShell({ children }: Props) {
     category: courseRow.category,
     description: courseRow.description,
     lessons: modulesData?.totalLessons ?? 0,
-    duration: courseRow.duration ?? "",
     rate: courseRow.rate ?? 0,
     price: courseRow.price,
     thumbnailUrl: courseRow.thumbnail_url ?? undefined,

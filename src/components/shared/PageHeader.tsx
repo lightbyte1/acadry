@@ -5,10 +5,12 @@ export default function PageHeader({
   title,
   description,
   action,
+  size = "md",
 }: {
   title?: string;
   description?: string;
   action?: ReactNode;
+  size?: "sm" | "md" | "lg";
 }) {
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -16,7 +18,7 @@ export default function PageHeader({
         <Heading
           title={title}
           description={description}
-          size="md"
+          size={size}
           className="shrink-0"
         />
       )}

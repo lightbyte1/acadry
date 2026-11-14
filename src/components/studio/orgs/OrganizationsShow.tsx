@@ -1,8 +1,10 @@
 "use client";
+import EmptyState from "@/components/shared/EmptyState";
 import type { SortOrder } from "@/components/shared/ShowListActions";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
 import { useUserOrganizations } from "@/hooks/queries/studio/orgs";
+import { Building2 } from "lucide-react";
 import { useMemo } from "react";
 import OrganizationCard from "./OrganizationCard";
 
@@ -43,12 +45,20 @@ export default function OrganizationsShow({
   if (isLoading) return <OrganizationSkeleton />;
 
   if (filteredOrgs.length === 0) {
+    if (searchQuery) {
+      return (
+        <div className="text-muted-foreground w-full py-4 text-start">
+          No organizations match your search.
+        </div>
+      );
+    }
     return (
-      <div className="text-muted-foreground w-full py-4 text-start">
-        {searchQuery
-          ? "No organizations match your search."
-          : "No organizations found."}
-      </div>
+      <EmptyState
+        icon={<Building2 />}
+        title="Create your first organization"
+        description="Get started by creating a new organization to manage your platforms and courses."
+        action={{ label: "New Organization", href: "/dashboard/orgs/new" }}
+      />
     );
   }
 

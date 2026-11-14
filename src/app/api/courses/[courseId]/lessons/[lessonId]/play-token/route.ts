@@ -1,4 +1,5 @@
 import { getBunnyManifestUrl, signBunnyUrl } from "@/lib/bunny/bunny-token";
+import { createAdminClient } from "@/supabase/admin";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
@@ -14,47 +15,82 @@ export async function GET(
     { cookies: { get: (name) => cookieStore.get(name)?.value } }
   );
   const { courseId, lessonId } = await params;
+  console.log("[play-token] courseId:", courseId, "lessonId:", lessonId);
 
   const {
     data: { user },
     error: authError,
   } = await supabase.auth.getUser();
+  console.log("[play-token] authError:", authError, "userId:", user?.id);
   if (authError || !user) {
+    console.log("[play-token] aborting — not authenticated");
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
-  const { data: lesson, error: lessonError } = await supabase
-    .from("lessons")
-    .select("id, bunny_video_id, is_published, course_id")
-    .eq("id", lessonId)
-    .eq("course_id", courseId)
-    .single();
+  const { data: canPlay, error: accessError } = await supabase.rpc(
+    "can_access_lesson_content",
+    { p_lesson_id: lessonId }
+  );
+  console.log("[play-token] canPlay:", canPlay, "accessError:", accessError);
 
-  if (lessonError || !lesson || !lesson.is_published) {
+  if (accessError) {
+    console.log("[play-token] aborting — access RPC error");
+    return NextResponse.json(
+      { error: "Unable to verify lesson access" },
+      { status: 500 }
+    );
+  }
+
+  if (!canPlay) {
+    console.log("[play-token] aborting — no access");
+    return NextResponse.json(
+      { error: "You do not have access to this lesson" },
+      { status: 403 }
+    );
+  }
+
+  const admin = await createAdminClient();
+  const { data: lesson, error: lessonError } = await admin
+    .from("lessons")
+    .select("id, course_id")
+    .eq("id", lessonId)
+    .maybeSingle();
+  console.log("[play-token] lesson:", lesson, "lessonError:", lessonError);
+
+  if (lessonError || !lesson || lesson.course_id !== courseId) {
+    console.log(
+      "[play-token] aborting — lesson not found or mismatched course"
+    );
     return NextResponse.json({ error: "Lesson not found" }, { status: 404 });
   }
 
-  const { data: enrollment } = await supabase
-    .from("enrollments")
-    .select("status")
-    .eq("user_id", user.id)
-    .eq("course_id", courseId)
-    .eq("status", "active")
+  const { data: source, error: sourceError } = await admin
+    .from("lesson_video_resources")
+    .select("bunny_video_id, status")
+    .eq("lesson_id", lessonId)
+    .eq("status", "ready")
     .maybeSingle();
+  console.log("[play-token] source:", source, "sourceError:", sourceError);
 
-  if (!enrollment) {
-    return NextResponse.json({ error: "Not enrolled" }, { status: 403 });
+  if (sourceError || !source) {
+    console.log("[play-token] aborting — video not ready");
+    return NextResponse.json(
+      { error: "Video is not available" },
+      { status: 404 }
+    );
   }
 
-  const manifestUrl = getBunnyManifestUrl(lesson.bunny_video_id);
+  const manifestUrl = getBunnyManifestUrl(source.bunny_video_id);
+  console.log("[play-token] manifestUrl:", manifestUrl);
 
   const { url: playbackUrl, expires } = signBunnyUrl({
     url: manifestUrl,
     securityKey: process.env.BUNNY_TOKEN_SECURITY_KEY!,
     expirationTime: 600,
     isDirectory: true,
-    pathAllowed: `/${lesson.bunny_video_id}/`,
+    pathAllowed: `/${source.bunny_video_id}/`,
   });
+  console.log("[play-token] playbackUrl:", playbackUrl, "expires:", expires);
 
   supabase
     .from("video_access_logs")

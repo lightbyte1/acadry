@@ -1,5 +1,6 @@
 import { SidebarProvider } from "@/components/ui/sidebar";
 import DashboardProvider from "@/contexts/dashboard/DashboardContext";
+import { CourseLessonUploadToaster } from "@/components/studio/courses/content-management/CourseLessonUploadToaster";
 
 import { getInitialAuthState } from "@/lib/server/auth/getInitialAuthState";
 import { redirect } from "next/navigation";
@@ -27,6 +28,7 @@ export default async function DashboardRootLayout({
         }
       >
         {children}
+        <CourseLessonUploadToaster />
       </SidebarProvider>
     </DashboardProvider>
   );

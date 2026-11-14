@@ -1,10 +1,12 @@
 "use client";
+import EmptyState from "@/components/shared/EmptyState";
 import type { SortOrder } from "@/components/shared/ShowListActions";
 import TenantCard from "@/components/studio/orgs/TenantCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useOrg } from "@/contexts/dashboard/OrgContext";
 import { useOrgTenants } from "@/hooks/queries/studio/tenants";
 import type { Tenant } from "@/types/index.t";
+import { Globe } from "lucide-react";
 import { useMemo } from "react";
 
 function TenantsSkeleton() {
@@ -48,12 +50,23 @@ export default function OrgTenantsShow({
   if (isLoading) return <TenantsSkeleton />;
 
   if (!filteredTenants || filteredTenants.length === 0) {
+    if (searchQuery) {
+      return (
+        <div className="text-muted-foreground w-full py-4 text-start">
+          No platforms match your search.
+        </div>
+      );
+    }
     return (
-      <div className="text-muted-foreground w-full py-4 text-start">
-        {searchQuery
-          ? "No platforms match your search."
-          : "No platforms found."}
-      </div>
+      <EmptyState
+        icon={<Globe />}
+        title="Create your first platform"
+        description="Get started by creating your first learning platform for your organization."
+        action={{
+          label: "Create Platform",
+          href: `/dashboard/platforms/new?orgId=${org.id}`,
+        }}
+      />
     );
   }
 

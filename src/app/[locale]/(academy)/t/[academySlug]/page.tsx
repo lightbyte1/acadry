@@ -1,5 +1,4 @@
 import { getTenantBySubdomain } from "@/lib/server/tenants.server";
-import { notFound } from "next/navigation";
 
 export default async function TenantPage({
   params,
@@ -10,9 +9,7 @@ export default async function TenantPage({
 
   const data = await getTenantBySubdomain(academySlug);
 
-  if (!data) {
-    notFound();
-  }
+  if (!data) return <div>No tenant found.</div>;
 
   return <div>TenantPage {data.name}</div>;
 }

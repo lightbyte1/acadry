@@ -5,7 +5,7 @@
     "1. COMPONENTS: Use shadcn/ui primitives (Card, CardContent, Badge, Button) as containers. Override padding via className, never fight defaults with wrappers. No extra wrapper divs unless structurally necessary.",
     "2. CARD STRUCTURE: Zero padding on Card itself when content bleeds to edges: className=\"p-0 overflow-hidden\". CardContent controls inner spacing: className=\"p-4\". Thumbnails/images sit flush inside Card, no CardHeader unless there's an actual header.",
     "3. COLORS: Use semantic tokens, not hardcoded hex. text-foreground, text-muted-foreground, bg-card, bg-muted, border. Only use hardcoded hex for decorative elements.",
-    "4. TYPOGRAPHY: Titles use font-semibold, not font-bold. Labels/meta use text-xs text-muted-foreground.",
+    "4. TYPOGRAPHY: Titles use font-medium, not font-bold. Labels/meta use text-xs text-muted-foreground.",
     "5. BUTTONS: Always rounded-full for CTAs. variant=\"secondary\" for non-primary actions.",
     "6. SPACING: Use gap-* on parents, not margins on children.",
     "7. LAYOUT: Use early returns per variant. Avoid clsx sprawl.",
@@ -28,6 +28,12 @@
       "type": "local",
       "command": ["bash", "/tmp/opencode/playwright-mcp.sh"],
       "enabled": true
+    },
+    "permission": {
+      "skill": {
+        "*": "allow"
+      },
+      "enabled": false
     }
   }
 }

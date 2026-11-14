@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "api.dicebear.com",
       },
+      {
+        protocol: "https",
+        hostname: "vz-605acdb3-4e9.b-cdn.net",
+      },
     ],
   },
 };

@@ -1,10 +1,12 @@
 "use client";
 
+import EmptyState from "@/components/shared/EmptyState";
 import type { SortOrder } from "@/components/shared/ShowListActions";
 import StudioCourseCard from "@/components/studio/courses/StudioCourseCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTenant } from "@/contexts/dashboard/TenantContext";
 import { useTenantCourses } from "@/hooks/queries/shared/courses";
+import { BookOpen, Plus } from "lucide-react";
 
 function CoursesSkeleton() {
   return (
@@ -37,11 +39,25 @@ export default function StudioCoursesShow({
 
   if (isLoading) return <CoursesSkeleton />;
 
-  if (!courses) {
+  if (!courses || courses.length === 0) {
+    if (searchQuery) {
+      return (
+        <div className="text-muted-foreground w-full py-4 text-start">
+          No courses match your search.
+        </div>
+      );
+    }
     return (
-      <div className="text-muted-foreground w-full py-4 text-start">
-        {searchQuery ? "No courses match your search." : "No courses found."}
-      </div>
+      <EmptyState
+        icon={<BookOpen />}
+        title="Create your first course"
+        description="Start building your course catalog by creating your first course."
+        action={{
+          label: "Create Course",
+          href: `/dashboard/platforms/${tenant.slug}/courses/new`,
+          icon: <Plus />,
+        }}
+      />
     );
   }
 

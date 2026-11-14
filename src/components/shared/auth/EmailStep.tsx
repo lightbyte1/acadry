@@ -83,6 +83,17 @@ function EmailForm() {
       >
         {translations("oauthButtons.signIn")}
       </ActionButton>
+      <p className="text-muted-foreground text-center text-xs">
+        By signing in, you agree to our{" "}
+        <a href="/terms" className="underline underline-offset-2 hover:text-foreground">
+          Terms of Service
+        </a>{" "}
+        and{" "}
+        <a href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+          Privacy Policy
+        </a>
+        .
+      </p>
     </form>
   );
 }

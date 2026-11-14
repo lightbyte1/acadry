@@ -148,6 +148,33 @@ alter table "public"."lessons" enable row level security;
 
 alter table "public"."organization_memberships" enable row level security;
 
+CREATE OR REPLACE FUNCTION public.generate_short_id(length integer DEFAULT 10)
+ RETURNS text
+ LANGUAGE plpgsql
+AS $function$
+declare
+  chars text := 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  result text := '';
+  i int := 0;
+  byte_val int;
+  random_bytes bytea;
+begin
+  random_bytes := gen_random_bytes(length * 2);
+  while length(result) < length loop
+    byte_val := get_byte(random_bytes, i % (length * 2));
+    if byte_val < 248 then
+      result := result || substr(chars, (byte_val % 62) + 1, 1);
+    end if;
+    i := i + 1;
+    if i >= length * 2 and length(result) < length then
+      random_bytes := gen_random_bytes(length * 2);
+      i := 0;
+    end if;
+  end loop;
+  return result;
+end;
+$function$;
+
 
   create table "public"."organizations" (
     "id" uuid not null default gen_random_uuid(),

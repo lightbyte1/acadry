@@ -1,18 +1,11 @@
 import CSRProviders from "@/components/shared/providers/CSRProviders";
 import { Toaster } from "@/components/ui/sonner";
-import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { Inter } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
 
 import { setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
-
-const InterFont = Inter({
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -32,9 +25,9 @@ type Props = {
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
 
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
+  // if (!hasLocale(routing.locales, locale)) {
+  //   notFound();
+  // }
 
   setRequestLocale(locale);
 

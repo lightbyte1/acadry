@@ -1,4 +1,5 @@
 import { BrandHeader } from "@/components/shared/BrandHeader";
+import PlanUpgrade from "@/components/shared/PlanUpgrade";
 import { DashboardZoneLayout } from "@/components/studio/layouts/DashboardZoneLayout";
 import { OrgsSubItems } from "@/components/studio/orgs/OrgsSubItems";
 import type { SidebarConfig } from "@/components/ui/nav-main";
@@ -40,6 +41,7 @@ export default function OverviewLayout({
         ],
       },
     ],
+    footer: <PlanUpgrade />,
   };
 
   return <DashboardZoneLayout config={sidebar}>{children}</DashboardZoneLayout>;

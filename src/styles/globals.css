@@ -418,6 +418,232 @@
   }
 }
 
+/* ── Lesson notes editor (TipTap) ───────────────────────────── */
+.lesson-notes-editor .ProseMirror {
+  min-height: 240px;
+  border-radius: 0.375rem;
+  /* TipTap's contenteditable draws no native ring; give it one that
+     matches the design system instead of removing focus visibility. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.lesson-notes-editor .ProseMirror:focus-visible {
+  outline-color: var(--ring);
+}
+
+.lesson-notes-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--muted-foreground);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.lesson-notes-editor .ProseMirror h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.35;
+}
+
+.lesson-notes-editor .ProseMirror h3 {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  margin-top: 1rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.4;
+}
+
+.lesson-notes-editor .ProseMirror h4 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-top: 0.875rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.4;
+}
+
+.lesson-notes-editor .ProseMirror p {
+  margin-bottom: 0.625rem;
+  unicode-bidi: plaintext;
+}
+
+.lesson-notes-editor .ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-notes-editor .ProseMirror ul,
+.lesson-notes-editor .ProseMirror ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.625rem;
+}
+
+.lesson-notes-editor .ProseMirror ul {
+  list-style-type: disc;
+}
+
+.lesson-notes-editor .ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.lesson-notes-editor .ProseMirror li {
+  margin-bottom: 0.15rem;
+}
+
+.lesson-notes-editor .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.lesson-notes-editor .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.lesson-notes-editor .ProseMirror ul[data-type="taskList"] li > label {
+  margin-top: 0.25rem;
+  user-select: none;
+}
+
+.lesson-notes-editor .ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-notes-editor .ProseMirror blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 0.875rem;
+  margin-left: 0;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.lesson-notes-editor .ProseMirror code {
+  background: var(--muted);
+  border-radius: 0.25rem;
+  padding: 0.15rem 0.35rem;
+  font-size: 0.8125rem;
+  font-family: var(--font-geist-mono);
+}
+
+.lesson-notes-editor .ProseMirror pre {
+  background: var(--muted);
+  border-radius: 0.5rem;
+  padding: 0.875rem 1rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  overflow-x: auto;
+}
+
+.lesson-notes-editor .ProseMirror pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.lesson-notes-editor .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+.lesson-notes-editor .ProseMirror a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.lesson-notes-editor .ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 0.75rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-notes-editor .ProseMirror th,
+.lesson-notes-editor .ProseMirror td {
+  border: 1px solid var(--border);
+  padding: 0.375rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.8125rem;
+  position: relative;
+}
+
+.lesson-notes-editor .ProseMirror th {
+  background: var(--muted);
+  font-weight: 500;
+}
+
+.lesson-notes-editor .ProseMirror .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ── Note images ─────────────────────────────────────────────── */
+.lesson-notes-editor .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+/* Uploading/error placeholders render through their NodeView, but a
+   stray upload-state node still gets sane spacing if it ever lands here. */
+.lesson-notes-editor .ProseMirror img[data-upload-state] {
+  opacity: 0.6;
+}
+
+/* ── Equations (KaTeX) ───────────────────────────────────────── */
+.lesson-notes-editor .ProseMirror .lesson-math-block {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.lesson-notes-editor .ProseMirror .lesson-math-inline {
+  display: inline;
+  vertical-align: baseline;
+}
+
+/* Keep long display equations from overflowing the canvas. */
+.lesson-math-block .katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.125rem 0;
+}
+
+/* Invalid-latex fallback and the empty "Equation…" chip are buttons;
+   don't let them inherit editor text sizing. */
+.lesson-math-block button,
+.lesson-math-inline button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Student-facing notes share the same equation rendering. */
+.prose-notes .katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.125rem 0;
+}
+
 input.lesson-editor-title {
   font-size: var(--lesson-editor-title-font-size);
   line-height: var(--lesson-editor-title-line-height);

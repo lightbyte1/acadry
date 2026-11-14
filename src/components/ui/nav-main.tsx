@@ -35,11 +35,8 @@ export type NavigationItem = {
   url: string;
   exactMatch?: boolean;
   badge?: string;
-  /** Static subitems. Ignored if `subContent` is set. */
   subItems?: NavigationSubItem[];
-  /** Custom subitem content — e.g. a client component with its own fetch + loading state. Takes precedence over `subItems`. */
   subContent?: ReactNode;
-  /** Hide subContent/subItems behind a chevron toggle. Default: always visible. */
   collapsible?: boolean;
 };
 
@@ -48,16 +45,23 @@ export type NavigationGroup = {
   items: NavigationItem[];
 };
 
-// components/ui/nav-main.tsx (add this)
+type CSSVars = React.CSSProperties & {
+  [key: `--${string}`]: string | number | undefined;
+};
+
 export type SidebarConfig = {
   header?: ReactNode;
-  groups: NavigationGroup[];
+  groups?: NavigationGroup[];
+  content?: ReactNode;
+  styles?: CSSVars;
+  footer?: ReactNode;
 };
 
 // ── Active-state ─────────────────────────────────────────
 
 function isActive(pathname: string, url: string, exactMatch = false): boolean {
   if (pathname === url) return true;
+  if (exactMatch) return false;
   return pathname.startsWith(url.endsWith("/") ? url : `${url}/`);
 }
 

@@ -3,7 +3,6 @@ import { SupabaseClient } from "@supabase/supabase-js";
 
 type CourseRow = Database["public"]["Tables"]["courses"]["Row"];
 type EnrollmentRow = Database["public"]["Tables"]["enrollments"]["Row"];
-type InstructorRow = Database["public"]["Tables"]["instructors"]["Row"];
 
 export type CourseLookupResult =
   | { status: "not_found" }
@@ -21,15 +20,19 @@ export async function getAcademyCourse(
   userId?: string
 ): Promise<CourseLookupResult> {
   try {
-    const { data: course } = await supabase
+    const { data: course, error } = await supabase
       .from("courses")
       .select("*")
       .eq("slug", courseSlug)
       .eq("tenant_id", tenantId)
-      .single();
+      .maybeSingle();
+
+    if (error) {
+      console.error("[getAcademyCourse] query error:", error.message);
+      return { status: "connection_error" };
+    }
 
     if (!course) {
-      console.log(courseSlug);
       return { status: "not_found" };
     }
 

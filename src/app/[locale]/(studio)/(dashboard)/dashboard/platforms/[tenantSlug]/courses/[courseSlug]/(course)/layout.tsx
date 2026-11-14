@@ -1,14 +1,12 @@
 import { DashboardZoneLayout } from "@/components/studio/layouts/DashboardZoneLayout";
 import { CourseHeader } from "@/components/studio/layouts/StudioCourseSidebarHeader";
 import type { SidebarConfig } from "@/components/ui/nav-main";
-import { getCourseBySlug } from "@/lib/server/courses.server";
 import {
   BookOpen,
   CircleDollarSign,
   LayoutDashboard,
   Settings,
 } from "lucide-react";
-import { notFound } from "next/navigation";
 
 export default async function CourseLayout({
   children,
@@ -21,16 +19,11 @@ export default async function CourseLayout({
   }>;
 }) {
   const { tenantSlug, courseSlug } = await params;
-  const course = await getCourseBySlug(courseSlug);
   const base = `/dashboard/platforms/${tenantSlug}/courses/${courseSlug}`;
   const platformBase = `/dashboard/platforms/${tenantSlug}`;
 
-  if (!course) return notFound();
-
-  console.log(course);
-
   const sidebar: SidebarConfig = {
-    header: <CourseHeader title={course.title} backHref={platformBase} />,
+    header: <CourseHeader backHref={platformBase} />,
     groups: [
       {
         title: "Course",
@@ -45,7 +38,6 @@ export default async function CourseLayout({
             title: "Content",
             icon: <BookOpen />,
             url: `${base}/content`,
-            badge: "Soon",
           },
           {
             title: "Pricing",

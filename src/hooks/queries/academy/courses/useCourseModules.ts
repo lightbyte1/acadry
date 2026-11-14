@@ -1,6 +1,6 @@
 import { useAcademyContext } from "@/contexts/academy/AcademyContext";
 import { useCourse } from "@/contexts/academy/AcademyCourseContext";
-import { fetchCourseModules } from "@/lib/client/courses.client";
+import { fetchCourseModules } from "@/lib/client/course/courses.client";
 import { useQuery } from "@tanstack/react-query";
 
 export function useCourseModules() {

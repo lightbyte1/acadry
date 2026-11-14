@@ -1,7 +1,7 @@
 "use client";
 
-import { useFormContext } from "@/components/shared/auth/FormContext";
 import AnimatedErrorMessage from "@/components/shared/AnimatedErrorMessage";
+import { useFormContext } from "@/components/shared/auth/FormContext";
 import AvatarUploader from "@/components/shared/AvatarUploader";
 import { StepShell } from "@/components/studio/platforms/creation/StepShell";
 import { Input } from "@/components/ui/input";
@@ -9,8 +9,8 @@ import { academyOnboard } from "@/lib/server/auth/academy-onboard";
 import { AcademyOnboardingFormData } from "@/schemas/academy/academy-onboarding.schema";
 import { useTranslations } from "next-intl";
 import { redirect, useParams } from "next/navigation";
-import { toast } from "sonner";
 import { useState } from "react";
+import { toast } from "sonner";
 
 async function blobUrlToBase64(blobUrl: string): Promise<string> {
   const response = await fetch(blobUrl);
@@ -45,10 +45,15 @@ export function AcademyProfileStep() {
       avatarBase64 = await blobUrlToBase64(data.avatar_url);
     }
 
-    const result = await academyOnboard(data.full_name, academySlug, avatarBase64);
+    const result = await academyOnboard(
+      data.full_name,
+      academySlug,
+      avatarBase64
+    );
 
     if (result.error) {
       toast.error(result.message);
+      console.log(result);
       setIsLoading(false);
     } else {
       redirect("/dashboard");

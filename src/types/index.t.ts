@@ -6,6 +6,26 @@ export type Organization = Database["public"]["Tables"]["organizations"]["Row"];
 export type Tenant = Database["public"]["Tables"]["tenants"]["Row"];
 export type Course = Database["public"]["Tables"]["courses"]["Row"];
 
+export type LessonType = "video" | "article" | "quiz" | "assignment";
+
+export interface ContentLesson {
+  id: string;
+  title: string;
+  module_id: string | null;
+  sort_order: number | null;
+  is_published: boolean | null;
+  is_preview: boolean | null;
+  lesson_type: LessonType;
+  duration_seconds: number | null;
+}
+
+export interface ContentModule {
+  id: string;
+  title: string;
+  sort_order: number;
+  lessons: ContentLesson[];
+}
+
 export type EnrollmentTableItem = {
   id: string;
 

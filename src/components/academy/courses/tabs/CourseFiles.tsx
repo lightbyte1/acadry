@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Download, File, FileText, FileVideo, Package } from "lucide-react";
-import type { CourseFile } from "../types";
+import type { CourseFileRow } from "../types";
 
-const FILE_ICONS: Record<CourseFile["type"], React.ReactNode> = {
+type CourseFile = CourseFileRow & { lesson?: { title: string } | null };
+
+const FILE_ICONS: Record<string, React.ReactNode> = {
   pdf: <FileText className="size-4 text-red-500" />,
   doc: <FileText className="size-4 text-blue-500" />,
   zip: <Package className="size-4 text-amber-500" />,
@@ -35,13 +37,13 @@ interface CourseFilesProps {
 }
 
 export default function CourseFiles({ files, enrolled }: CourseFilesProps) {
-  const courseFiles = files.filter((f) => !f.lessonId);
-  const lessonFiles = files.filter((f) => f.lessonId);
+  const courseFiles = files.filter((f) => !f.lesson_id);
+  const lessonFiles = files.filter((f) => f.lesson_id);
 
   // Group lesson files by lesson
   const byLesson = lessonFiles.reduce<Record<string, CourseFile[]>>(
     (acc, f) => {
-      const key = f.lessonId!;
+      const key = f.lesson_id!;
       acc[key] = acc[key] ?? [];
       acc[key].push(f);
       return acc;
@@ -87,7 +89,7 @@ export default function CourseFiles({ files, enrolled }: CourseFilesProps) {
           {Object.entries(byLesson).map(([lessonId, lessonFileList]) => (
             <div key={lessonId} className="flex flex-col gap-1">
               <p className="text-sm font-medium">
-                {lessonFileList[0].lessonTitle}
+                {lessonFileList[0].lesson?.title}
               </p>
               <div className="divide-y">
                 {lessonFileList.map((f) => (

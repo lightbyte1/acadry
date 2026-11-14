@@ -15,8 +15,8 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
+import { useLocale } from "next-intl";
 import Link from "next/link";
 
 export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
@@ -139,7 +139,7 @@ export function AcademySidebar(props: React.ComponentProps<typeof Sidebar>) {
           style={{ overscrollBehavior: "contain" }}
         >
           {groups.map((group) => (
-            <NavMain key={group.title} group={group} buttonSize="default" pathname={pathname} />
+            <NavMain key={group.title} group={group} pathname={pathname} />
           ))}
         </SidebarContent>
 

@@ -6,7 +6,6 @@ import {
   useFormContext,
 } from "@/components/shared/auth/FormContext";
 import Heading from "@/components/shared/Heading";
-import CenterlizedPage from "@/components/shared/layouts/CenterlizedPage";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -490,17 +489,15 @@ export default function NewCoursePage() {
   });
 
   return (
-    <CenterlizedPage className="max-w-5xl">
-      <FormContextProvider form={form}>
-        <div className="flex flex-col gap-8">
-          <Heading
-            title="Create New Course"
-            description="Fill out the details below to set up your new course."
-            size="sm"
-          />
-          <CourseBasicInfoForm />
-        </div>
-      </FormContextProvider>
-    </CenterlizedPage>
+    <FormContextProvider form={form}>
+      <div className="flex flex-col gap-8">
+        <Heading
+          title="Create New Course"
+          description="Fill out the details below to set up your new course."
+          size="sm"
+        />
+        <CourseBasicInfoForm />
+      </div>
+    </FormContextProvider>
   );
 }

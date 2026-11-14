@@ -1,46 +1,35 @@
-export interface Lesson {
-  id: string;
-  title: string;
-  description?: string;
-  duration: string; // "12:30"
-  durationSeconds?: number;
-  isPreview: boolean;
+import type { Tables } from "@/types/supabase.types";
+
+export type CourseRow = Tables<"courses">;
+export type ModuleRow = Tables<"course_modules">;
+export type LessonRow = Tables<"lessons">;
+export type CourseFileRow = Tables<"course_files">;
+export type ReviewRow = Tables<"course_reviews">;
+export type FAQRow = Tables<"course_faqs">;
+
+export interface CourseLesson extends LessonRow {
+  duration: string;
   completed: boolean;
-  videoId?: string; // bunny_video_id
 }
 
-export interface Module {
+export interface CourseModule extends ModuleRow {
+  lessons: CourseLesson[];
+  totalDuration: string;
+}
+
+export interface Course {
   id: string;
   title: string;
-  lessons: Lesson[];
-  totalDuration: string;
-  sortOrder?: number;
-}
-
-export interface CourseFile {
-  id: string;
-  name: string;
-  type: "pdf" | "zip" | "doc" | "mp4" | "other";
-  size: string;
-  url?: string;
-  lessonId?: string;
-  lessonTitle?: string;
-}
-
-export interface Review {
-  id: string;
-  author: string;
-  avatar?: string;
-  rating: number;
-  date: string;
-  body: string;
-}
-
-export interface FAQ {
-  id: string;
-  question: string;
-  answer: string;
-  sortOrder?: number;
+  category: string;
+  description: string;
+  lessons: number;
+  rate: number;
+  price: number;
+  thumbnailUrl?: string;
+  modules: CourseModule[];
+  files: (CourseFileRow & { lesson?: { title: string } | null })[];
+  reviews: ReviewRow[];
+  faqs: FAQRow[];
 }
 
 export interface Instructor {
@@ -52,20 +41,4 @@ export interface Instructor {
   students: number;
   courses: number;
   bio: string;
-}
-
-export interface Course {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  lessons: number;
-  duration: string;
-  rate: number;
-  price: number;
-  thumbnailUrl?: string;
-  modules: Module[];
-  files: CourseFile[];
-  reviews: Review[];
-  faqs: FAQ[];
 }

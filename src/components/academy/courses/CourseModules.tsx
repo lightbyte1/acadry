@@ -3,15 +3,15 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { cn, formatDuration } from "@/lib/utils";
 import { Check, ChevronRight, Pause, Play } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { Module } from "./types";
+import type { CourseLesson, CourseModule } from "./types";
 
 interface CourseModulesProps {
   courseTitle: string;
-  modules: Module[];
+  modules: CourseModule[];
   enrolled: boolean;
   totalLessons: number;
   completedLessons: number;
@@ -26,6 +26,20 @@ export default function CourseModules({
   completedLessons,
   activeLessonId,
 }: CourseModulesProps) {
+  const courseTotalDuration = formatDuration(
+    modules.reduce(
+      (total, module) =>
+        total +
+        (module.lessons
+          ? module.lessons.reduce(
+              (sum, lesson) => sum + (lesson.duration_seconds || 0),
+              0
+            )
+          : 0),
+      0
+    )
+  );
+
   return (
     <div className="bg-card flex flex-col overflow-hidden rounded-4xl border">
       <div className="flex flex-col gap-2 border-b p-4 px-6">
@@ -35,9 +49,9 @@ export default function CourseModules({
 
         {enrolled && (
           <p className="text-muted-foreground text-xs leading-relaxed font-medium">
-            <span>{modules.length} sections</span> ·{" "}
-            <span>{totalLessons} lessons</span> ·{" "}
-            <span>4h 30min total duration</span>
+            <span>{modules.length} Modules</span> ·{" "}
+            <span>{totalLessons} Lessons</span> ·{" "}
+            <span>{courseTotalDuration} Total Duration</span>
           </p>
         )}
       </div>
@@ -65,14 +79,19 @@ function ModuleAccordion({
   defaultOpen,
   activeLessonId,
 }: {
-  module: Module;
+  module: CourseModule;
   index: number;
   enrolled: boolean;
   defaultOpen: boolean;
   activeLessonId?: string;
 }) {
   const [open, setOpen] = useState(defaultOpen);
-  const totalDuration = module.lessons.length;
+  const totalDuration = formatDuration(
+    module.lessons.reduce(
+      (sum, lesson) => sum + (lesson.duration_seconds || 0),
+      0
+    )
+  );
   const completed = module.lessons.filter((l) => l.completed).length;
 
   return (
@@ -105,9 +124,7 @@ function ModuleAccordion({
         </div>
 
         <div className="flex items-center gap-4">
-          <span className="text-muted-foreground text-sm">
-            {module.totalDuration}
-          </span>
+          <span className="text-muted-foreground text-sm">{totalDuration}</span>
           <ChevronRight
             className={`text-muted-foreground size-4 shrink-0 transition-transform duration-200 ${
               open ? "rotate-90" : ""
@@ -139,16 +156,16 @@ function LessonRow({
   enrolled,
   isActive,
 }: {
-  lesson: Module["lessons"][number];
+  lesson: CourseLesson;
   index: number;
   enrolled: boolean;
   isActive: boolean;
 }) {
-  const accessible = enrolled || lesson.isPreview;
+  const accessible = enrolled || lesson.is_preview;
   const [progress, setProgress] = useState(0);
   const params = useParams();
   const academySlug = params.academySlug as string;
-  const courseId = params.courseId as string;
+  const courseSlug = params.courseSlug as string;
 
   useEffect(() => {
     setProgress(Math.random() * 100);
@@ -192,13 +209,13 @@ function LessonRow({
               isActive && "font-medium"
             )}
           >
-            {lesson.duration} min
+            {formatDuration(lesson.duration_seconds)}
           </span>
         </span>
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
-        {lesson.isPreview && !enrolled && (
+        {lesson.is_preview && !enrolled && (
           <Badge variant="secondary" className="px-2 py-0 text-xs">
             Preview
           </Badge>
@@ -214,7 +231,7 @@ function LessonRow({
 
   if (accessible) {
     return (
-      <Link href={`/dashboard/courses/${courseId}/lessons/${lesson.id}`}>
+      <Link href={`/dashboard/courses/${courseSlug}/lessons/${lesson.id}`}>
         {content}
       </Link>
     );
