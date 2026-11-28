@@ -180,31 +180,6 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* .scroll-container {
-  overflow-y: scroll;
-  position: relative;
-}
-
-.scroll-container::-webkit-scrollbar {
-  width: 6px;
-}
-
-.scroll-container::-webkit-scrollbar-track {
-  background: transparent;
-  margin-block: 4px; /* adds top/bottom spacing 
-}
-
-.scroll-container::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-
-.scroll-container:hover::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.4);
-} */
-
 /* Scrollbars: thumb color follows the theme foreground, so it is visible on
    both the white light theme and the dark theme (no .light override needed). */
 ::-webkit-scrollbar {
