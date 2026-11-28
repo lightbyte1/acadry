@@ -55,6 +55,7 @@ export type SidebarConfig = {
   content?: ReactNode;
   styles?: CSSVars;
   footer?: ReactNode;
+  footerGroups?: NavigationGroup[];
 };
 
 // ── Active-state ─────────────────────────────────────────

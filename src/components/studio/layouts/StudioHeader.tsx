@@ -1,7 +1,13 @@
 "use client";
 
+import { ExternalLink } from "lucide-react";
+import { useParams } from "next/navigation";
+import { Fragment } from "react";
+
 import DashboardNotificationsButton from "@/components/shared/DashboardNotificationsButton";
 import UserProfile from "@/components/shared/UserProfile";
+
+import { StudioHeaderSlot } from "@/components/studio/layouts/StudioHeaderSlot";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,6 +16,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -18,15 +26,14 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useDashboard } from "@/contexts/dashboard/DashboardContext";
+import { useUserOrganizations } from "@/hooks/queries/studio/orgs";
+import { useOrgTenantBySlug } from "@/hooks/queries/studio/tenants";
+import { Link } from "@/i18n/navigation";
+import { getTenantSiteUrl } from "@/lib/studio/tenant-site-url";
 import {
   useStudioBreadcrumbsStore,
   type StudioBreadcrumbSegment,
 } from "@/store/studio/breadcrumbs";
-import { useUserOrganizations } from "@/hooks/queries/studio/orgs";
-import { useOrgTenantBySlug } from "@/hooks/queries/studio/tenants";
-import { Link } from "@/i18n/navigation";
-import { useParams } from "next/navigation";
-import { Fragment } from "react";
 
 const CRUMB_MAX_WIDTH = "max-w-[160px]";
 
@@ -66,6 +73,13 @@ function SegmentCrumb({
   );
 }
 
+/**
+ * Default studio header (used for the tenant/platform zone).
+ *
+ * Pages can add their own actions (e.g. "Save changes" in the lesson editor)
+ * with <StudioHeaderActions>, and other zones can pass a completely different
+ * header to <StudioShell header={…} />.
+ */
 export default function StudioHeader() {
   const { user, profile } = useDashboard();
   const params = useParams<{ orgSlug?: string; tenantSlug?: string }>();
@@ -79,14 +93,19 @@ export default function StudioHeader() {
   );
 
   const currentOrg = orgs.find((o) => o.slug === params.orgSlug);
+  const siteUrl = getTenantSiteUrl(params.tenantSlug);
 
   return (
-    <div className="flex h-12 w-full shrink-0 items-center justify-between gap-4 px-4">
-      <div className="flex h-5 min-w-0 items-center gap-4">
-        <SidebarTrigger />
+    <header className="bg-background flex h-14 w-full shrink-0 items-center justify-between gap-4 border-b px-4 md:px-6">
+      <div className="flex min-w-0 items-center gap-3">
+        <SidebarTrigger className="text-muted-foreground -ml-1" />
+        <Separator
+          orientation="vertical"
+          className="data-[orientation=vertical]:h-4"
+        />
 
-        <Breadcrumb>
-          <BreadcrumbList className="overflow-hidden text-nowrap">
+        <Breadcrumb className="min-w-0">
+          <BreadcrumbList className="flex-nowrap overflow-hidden text-[13px] text-nowrap">
             {/* Dashboard — always shown */}
             <BreadcrumbItem>
               {params.orgSlug ? (
@@ -114,9 +133,7 @@ export default function StudioHeader() {
                     </BreadcrumbLink>
                   ) : (
                     <BreadcrumbPage>
-                      <CrumbLabel
-                        label={currentOrg?.name ?? "Organization"}
-                      />
+                      <CrumbLabel label={currentOrg?.name ?? "Organization"} />
                     </BreadcrumbPage>
                   )}
                 </BreadcrumbItem>
@@ -158,10 +175,27 @@ export default function StudioHeader() {
         </Breadcrumb>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2">
+        {/* Page-owned actions (Save changes, Publish, …) */}
+        <StudioHeaderSlot />
+
+        {siteUrl && (
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground hidden sm:inline-flex"
+          >
+            <a href={siteUrl} target="_blank" rel="noreferrer">
+              View site
+              <ExternalLink />
+            </a>
+          </Button>
+        )}
+
         <DashboardNotificationsButton />
         <UserProfile profile={profile} context="studio" variant="avatar" />
       </div>
-    </div>
+    </header>
   );
 }
