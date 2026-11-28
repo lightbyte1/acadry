@@ -37,6 +37,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -46,92 +47,39 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 8px);
-  --radius-md: calc(var(--radius) - 2px);
+
+  /* Brand colors from the Figma "Gradients" style → bg-brand-violet, text-brand-blue, … */
+  --color-brand-violet: var(--color-1);
+  --color-brand-blue: var(--color-2);
+  --color-brand-red: var(--color-3);
+
+  /* Radii match the Figma frames: 6px chips, 8px buttons/inputs, 12px cards.
+     shadcn's Card uses rounded-xl, so xl is 12px here (not +4px). */
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
   --font-heading: var(--font-sans);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* :root {
-  --radius: 1.5rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.488 0.243 264.376);
-  --primary-foreground: oklch(0.97 0.014 254.604);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --success: oklch(0.684 0.2073 148.41);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.97 0.014 254.604);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.546 0.245 262.881);
-  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.488 0.243 264.376);
-  --primary-foreground: oklch(0.97 0.014 254.604);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.5412 0.2037 29.65);
-  --destructive-foreground: oklch(0.97 0.014 254.604);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.623 0.214 259.815);
-  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.439 0 0);
-} */
-
+/*
+ * Design tokens — mapped from the Figma "Global Tokens-light" variables.
+ *   Primary/500   #171717 → --primary, --foreground
+ *   Secondary/100 #f5f5f5 → --secondary, --muted, --accent
+ *   Neutral/100   #ffffff → --background, --card, --sidebar
+ *   Neutral/200   #e8e8e8 → --border, --input (hairlines)
+ *   Secondary/500 #5a5a5a → --muted-foreground (secondary text)
+ *   Neutral/700   #777777 → --subtle-foreground (placeholders, icons)
+ * Chart colors come from the Figma "Gradients" paint style (violet → blue → red).
+ */
 :root {
-  --radius: 0.675rem;
-  --lesson-editor-title-font-size: 1.75rem;
-  --lesson-editor-title-line-height: 1.2;
-  --lesson-editor-title-letter-spacing: -0.02em;
+  --radius: 0.75rem;
+  --lesson-editor-title-font-size: 2rem;
+  --lesson-editor-title-line-height: 1.25;
+  --lesson-editor-title-letter-spacing: -0.015em;
   --lesson-editor-status-font-size: 0.8125rem;
   --card: oklch(1 0 0);
   --popover: oklch(1 0 0);
@@ -141,7 +89,8 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.468 0 0);
+  --subtle-foreground: oklch(0.569 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --success: oklch(0.684 0.2073 148.41);
@@ -154,25 +103,33 @@
   --destructive-400: hsl(6.7deg 60% 20.6%);
   --destructive-300: hsl(7.5deg 51.3% 15.3%);
   --destructive-200: hsl(10.9deg 23.4% 9.2%);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: oklch(0.931 0 0);
+  --input: oklch(0.931 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.985 0 0);
+  --color-1: #7b2fff;
+  --color-2: #0066ff;
+  --color-3: #ff2d2d;
+  --gradient-brand: linear-gradient(
+    90deg,
+    var(--color-1),
+    var(--color-2),
+    var(--color-3)
+  );
+  --chart-1: var(--color-1);
+  --chart-2: var(--color-2);
+  --chart-3: var(--color-3);
+  /* 4 = neutral comparison series (e.g. "previous period"), 5 = gridlines.
+     Yellow and lime are on hold. */
+  --chart-4: oklch(0.569 0 0);
+  --chart-5: oklch(0.931 0 0);
+  --sidebar: oklch(1 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-border: oklch(0.931 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  --color-1: #7b2fff;
-  --color-2: #0066ff;
-  --color-3: #ff2d2d;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -191,6 +148,7 @@
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
+  --subtle-foreground: oklch(0.6 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -204,49 +162,26 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
+  --color-1: #7b2fff;
+  --color-2: #0066ff;
+  --color-3: #ff2d2d;
+  --chart-1: var(--color-1);
+  --chart-2: var(--color-2);
+  --chart-3: var(--color-3);
+  --chart-4: oklch(0.708 0 0);
+  --chart-5: oklch(0.269 0 0);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.922 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-  --color-1: #7b2fff;
-  --color-2: #0066ff;
-  --color-3: #ff2d2d;
 }
 
-/* .scroll-container {
-  overflow-y: scroll;
-  position: relative;
-}
-
-.scroll-container::-webkit-scrollbar {
-  width: 6px;
-}
-
-.scroll-container::-webkit-scrollbar-track {
-  background: transparent;
-  margin-block: 4px; /* adds top/bottom spacing 
-}
-
-.scroll-container::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-
-.scroll-container:hover::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.4);
-} */
-
+/* Scrollbars: thumb color follows the theme foreground, so it is visible on
+   both the white light theme and the dark theme (no .light override needed). */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -257,12 +192,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in oklab, var(--foreground) 16%, transparent);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: color-mix(in oklab, var(--foreground) 28%, transparent);
 }
 
 ::-webkit-scrollbar-corner {
@@ -272,19 +207,8 @@
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
-}
-
-.light ::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.9);
-}
-
-.light ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
-}
-
-.light {
-  scrollbar-color: rgba(0, 0, 0, 0.12) transparent;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 16%, transparent)
+    transparent;
 }
 
 @keyframes fadeIn {
@@ -304,6 +228,17 @@
     0 0 15px rgba(255, 255, 255, 0.05);
 }
 
+/* ── Brand gradient (small details only: progress, active tab, scrubber) ── */
+@utility bg-brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+/* shadcn <Progress className="progress-brand" /> → gradient fill */
+.progress-brand [data-slot="progress-indicator"] {
+  background-color: transparent;
+  background-image: var(--gradient-brand);
+}
+
 @layer base {
   * {
     @apply selection:bg-primary selection:text-primary-foreground border-border outline-ring/50 font-sans;
@@ -317,7 +252,7 @@
 }
 
 @layer base {
-  /* Typography Defaults */
+  /* Typography Defaults — weights are 400/500 only */
   h1 {
     @apply scroll-m-20 text-4xl font-medium tracking-tight text-balance md:text-5xl;
   }
@@ -343,7 +278,7 @@
   }
 
   code {
-    @apply bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold;
+    @apply bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-medium;
   }
 
   small {
@@ -366,7 +301,7 @@
 
   /* Large text style - can be applied with a class */
   .large {
-    @apply text-lg font-semibold;
+    @apply text-lg font-medium;
   }
 
   /* Muted text style - can be applied with a class */
@@ -375,7 +310,7 @@
   }
 
   .bold {
-    @apply font-bold;
+    @apply font-medium;
   }
 }
 
@@ -426,8 +361,8 @@
      matches the design system instead of removing focus visibility. */
   outline: 2px solid transparent;
   outline-offset: 2px;
-  font-size: 0.875rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.625;
 }
 
 .lesson-notes-editor .ProseMirror:focus-visible {
@@ -435,7 +370,7 @@
 }
 
 .lesson-notes-editor .ProseMirror p.is-editor-empty:first-child::before {
-  color: var(--muted-foreground);
+  color: var(--subtle-foreground);
   content: attr(data-placeholder);
   float: left;
   height: 0;
@@ -448,7 +383,7 @@
   letter-spacing: -0.01em;
   margin-top: 1.25rem;
   margin-bottom: 0.4rem;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .lesson-notes-editor .ProseMirror h3 {
