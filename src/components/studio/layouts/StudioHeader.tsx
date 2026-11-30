@@ -17,8 +17,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
@@ -41,9 +39,7 @@ function CrumbLabel({ label }: { label: string }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span className={`${CRUMB_MAX_WIDTH} inline-block truncate`}>
-          {label}
-        </span>
+        <span className={`${CRUMB_MAX_WIDTH}`}>{label}</span>
       </TooltipTrigger>
       <TooltipContent side="bottom">{label}</TooltipContent>
     </Tooltip>
@@ -82,7 +78,10 @@ function SegmentCrumb({
  */
 export default function StudioHeader() {
   const { user, profile } = useDashboard();
-  const params = useParams<{ orgSlug?: string; tenantSlug?: string }>();
+  const params = useParams<{
+    orgSlug?: string;
+    tenantSlug?: string;
+  }>();
   const extraSegments = useStudioBreadcrumbsStore((s) => s.segments);
 
   const { data: orgs = [], isLoading: isLoadingOrgs } = useUserOrganizations(
@@ -93,27 +92,33 @@ export default function StudioHeader() {
   );
 
   const currentOrg = orgs.find((o) => o.slug === params.orgSlug);
-  const siteUrl = getTenantSiteUrl(params.tenantSlug);
+  const siteUrl = getTenantSiteUrl(tenant?.subdomain);
+
+  console.log(siteUrl, tenant?.subdomain);
 
   return (
-    <header className="bg-background flex h-14 w-full shrink-0 items-center justify-between gap-4 border-b px-4 md:px-6">
-      <div className="flex min-w-0 items-center gap-3">
-        <SidebarTrigger className="text-muted-foreground -ml-1" />
+    <header className="bg-background flex h-14 w-full shrink-0 items-center justify-between gap-4 border-b px-4 md:px-10">
+      <div className="flex h-full min-w-0 items-center gap-3">
+        {/* <SidebarTrigger className="text-muted-foreground -ml-1" />
         <Separator
           orientation="vertical"
           className="data-[orientation=vertical]:h-4"
-        />
+        /> */}
 
         <Breadcrumb className="min-w-0">
-          <BreadcrumbList className="flex-nowrap overflow-hidden text-[13px] text-nowrap">
+          <BreadcrumbList className="flex-nowrap overflow-hidden text-sm text-nowrap">
             {/* Dashboard — always shown */}
             <BreadcrumbItem>
               {params.orgSlug ? (
                 <BreadcrumbLink asChild>
-                  <Link href="/dashboard">Dashboard</Link>
+                  <Link href="/dashboard" className="text-muted-foreground">
+                    Dashboard
+                  </Link>
                 </BreadcrumbLink>
               ) : (
-                <BreadcrumbPage>Dashboard</BreadcrumbPage>
+                <BreadcrumbPage className="text-muted-foreground">
+                  Dashboard
+                </BreadcrumbPage>
               )}
             </BreadcrumbItem>
 

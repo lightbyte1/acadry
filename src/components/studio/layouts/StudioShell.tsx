@@ -24,7 +24,7 @@ export default function StudioShell({
           {header ?? <StudioHeader />}
 
           <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
-            <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-10 lg:pt-8 lg:pb-16">
+            <div className="mx-auto flex min-h-0 w-full flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-10 lg:pt-8 lg:pb-16">
               {children}
             </div>
           </div>

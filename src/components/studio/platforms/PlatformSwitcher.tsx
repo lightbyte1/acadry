@@ -52,23 +52,34 @@ export function PlatformSwitcher({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton>
-              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-full text-sm font-medium">
+              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-md text-sm font-medium">
                 {activePlatform?.name?.charAt(0).toUpperCase()}
               </div>
-              <span className="truncate font-medium">
-                {activePlatform?.name ?? "Select platform"}
-              </span>
+              <div className="flex flex-col">
+                <span className="truncate font-medium">
+                  {activePlatform?.name ?? "Select platform"}
+                </span>
+                <span className="truncate text-xs font-normal">
+                  {`${activePlatform?.plan?.charAt(0).toUpperCase()}${activePlatform?.plan?.slice(1)} Plan`}
+                </span>
+              </div>
               <ChevronsUpDown className="ml-auto opacity-50" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-64">
+          <DropdownMenuContent
+            align="start"
+            className="flex w-64 flex-col gap-2"
+          >
+            <span className="text-muted-foreground px-2 pt-1 text-xs">
+              Select a Platform
+            </span>
             {platforms.map((platform) => (
               <DropdownMenuItem key={platform.id} asChild>
                 <Link
                   href={`/dashboard/platforms/${platform.slug}`}
                   className="flex items-center gap-2"
                 >
-                  <div className="bg-sidebar-primary text-sidebar-primary-foreground flex size-7 items-center justify-center rounded-full text-sm font-medium">
+                  <div className="bg-sidebar-primary text-sidebar-primary-foreground hover:text-primary! flex size-7 items-center justify-center rounded-md text-sm font-medium">
                     {platform.name.charAt(0).toUpperCase()}
                   </div>
                   <span className="truncate font-medium">{platform.name}</span>

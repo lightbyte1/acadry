@@ -1,5 +1,6 @@
 import { DashboardZoneLayout } from "@/components/studio/layouts/DashboardZoneLayout";
 import { PlatformSwitcher } from "@/components/studio/platforms/PlatformSwitcher";
+import StudioTenantSidebarUserProfile from "@/components/studio/sidebars/StudioTenantSidebarUserProfile";
 import type { SidebarConfig } from "@/components/ui/nav-main";
 import {
   Activity,
@@ -36,10 +37,10 @@ export default async function TenantLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ tenantSlug: string }>;
+  params: Promise<{ locale: string; tenantSlug: string }>;
 }) {
-  const { tenantSlug } = await params;
-  const base = `/dashboard/platforms/${tenantSlug}`;
+  const { locale, tenantSlug } = await params;
+  const base = `/${locale}/dashboard/platforms/${tenantSlug}`;
 
   // Pages that aren't built yet are listed with ` whole
   // product structure is visible. Remove the flag as each page ships.
@@ -222,6 +223,7 @@ export default async function TenantLayout({
         ],
       },
     ],
+    footer: <StudioTenantSidebarUserProfile />,
   };
 
   return <DashboardZoneLayout config={sidebar}>{children}</DashboardZoneLayout>;

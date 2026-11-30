@@ -235,8 +235,8 @@
 
 /* shadcn <Progress className="progress-brand" /> → gradient fill */
 .progress-brand [data-slot="progress-indicator"] {
-  background-color: transparent;
-  background-image: var(--gradient-brand);
+  /* background-image: var(--gradient); */
+  background-color: var(--foreground);
 }
 
 @layer base {

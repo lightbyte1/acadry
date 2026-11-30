@@ -38,6 +38,7 @@ export type NavigationItem = {
   subItems?: NavigationSubItem[];
   subContent?: ReactNode;
   collapsible?: boolean;
+  keywords?: string[];
 };
 
 export type NavigationGroup = {
@@ -126,7 +127,7 @@ function NavItem({
   const label = (
     <>
       {item.icon}
-      <span>{item.title}</span>
+      <span className="">{item.title}</span>
       {item.badge && (
         <Badge
           variant="outline"
@@ -188,7 +189,7 @@ export function NavMain({
 }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
+      {group.title && <SidebarGroupLabel>{group.title}</SidebarGroupLabel>}
       <SidebarMenu className="flex flex-col space-y-0.5">
         {group.items.map((item) => (
           <NavItem key={item.url} item={item} pathname={pathname} />

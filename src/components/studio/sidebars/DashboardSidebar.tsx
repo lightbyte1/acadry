@@ -7,7 +7,9 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
+  SidebarInput,
 } from "@/components/ui/sidebar";
+import { StudioSearch } from "@/components/studio/layouts/StudioSearch";
 import { usePathname } from "next/navigation";
 
 export function DashboardSidebar({ config }: { config: SidebarConfig }) {
@@ -16,12 +18,17 @@ export function DashboardSidebar({ config }: { config: SidebarConfig }) {
 
   return (
     <Sidebar collapsible="icon" dir="ltr" side="left">
-      <SidebarHeader className="p-3">{config.header}</SidebarHeader>
+      <SidebarHeader className="min-h-14 px-2 py-3">
+        {config.header}
+      </SidebarHeader>
 
       <SidebarContent
         className="gap-1 px-1"
         style={{ overscrollBehavior: "contain" }}
       >
+        <div className="p-2">
+          <StudioSearch groups={config.groups!} />
+        </div>
         {config.content
           ? config.content
           : (config.groups ?? []).map((group, i) => (

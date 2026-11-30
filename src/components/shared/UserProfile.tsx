@@ -246,13 +246,17 @@ function ProfilePopoverContent({
 interface UserProfileProps {
   profile: ProfileData;
   variant: "avatar" | "sidebar";
+  description?: string;
   context?: "studio" | "academy";
+  className?: string;
 }
 
 export default function UserProfile({
   profile,
+  description,
   variant,
   context = "academy",
+  className,
 }: UserProfileProps) {
   const params = useParams();
   const locale = typeof params.locale === "string" ? params.locale : undefined;
@@ -289,11 +293,20 @@ export default function UserProfile({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button size="lg" className="cursor-pointer px-1!" variant="ghost">
+        <Button
+          size="lg"
+          className={cn("cursor-pointer px-1!", className)}
+          variant="ghost"
+        >
           <ProfileAvatar profile={profile} size="sm" />
-          <span className="truncate text-sm font-medium">
-            {profile?.full_name || "User"}
-          </span>
+          <div className="flex flex-col">
+            <span className="truncate text-sm font-medium">
+              {profile?.full_name || "User"}
+            </span>
+            <span className="text-muted-foreground truncate text-start text-xs font-normal">
+              {description}
+            </span>
+          </div>
         </Button>
       </PopoverTrigger>
       {popover}
