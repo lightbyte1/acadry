@@ -39,7 +39,7 @@ export function OverviewFunnel() {
               </div>
               <Progress
                 value={Math.max(ratio * 100, 2)}
-                className="progress-brand h-2"
+                className="progress-brand h-1"
               />
             </div>
           );

@@ -22,7 +22,7 @@ export function OverviewPlanUsage({ base }: { base: string }) {
             </div>
             <Progress
               value={(item.used / item.limit) * 100}
-              className="progress-brand h-1.5"
+              className="progress-brand h-1"
             />
           </div>
         ))}

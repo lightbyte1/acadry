@@ -199,7 +199,6 @@ export default function StudioHeader() {
         )}
 
         <DashboardNotificationsButton />
-        <UserProfile profile={profile} context="studio" variant="avatar" />
       </div>
     </header>
   );

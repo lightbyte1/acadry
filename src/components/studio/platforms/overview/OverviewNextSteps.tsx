@@ -22,7 +22,7 @@ export function OverviewNextSteps({ base }: { base: string }) {
         </div>
         <Progress
           value={(done / NEXT_STEPS.length) * 100}
-          className="progress-brand h-1.5"
+          className="progress-brand h-1"
         />
       </CardHeader>
 

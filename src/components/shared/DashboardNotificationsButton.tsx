@@ -9,16 +9,18 @@ export default function DashboardNotificationsButton() {
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" className="relative">
           <Bell />
-          <span
+          {/* <span
             className="absolute top-0 right-0 flex items-center justify-center h-[18px] w-[18px] rounded-full bg-red-500 text-white text-xs font-semibold shadow-lg border-2 border-background"
             aria-label="4 unread notifications"
           >
             4
-          </span>
+          </span> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent>
-        <p className="text-muted-foreground p-2 text-sm">No new notifications</p>
+        <p className="text-muted-foreground p-2 text-sm">
+          No new notifications
+        </p>
       </PopoverContent>
     </Popover>
   );
